@@ -2,13 +2,16 @@
 # www.blender.org
 
 newmtl Drone
+Ns 250.000000
 Ka 1.000000 1.000000 1.000000
-Kd 0.000000 0.000000 0.000000
+Kd 0.800000 0.800000 0.800000
 Ks 1.000000 1.000000 1.000000
+Ke 0.800000 0.800000 0.800000
 Ni 1.500000
 d 1.000000
 illum 3
-map_Ns Drone_Drone_Roughness.png
-map_refl Drone_Drone_Metallic.png
-map_Ke Drone_Drone_Emission.png
-map_Bump -bm 1.000000 Drone_Drone_Normal.png
+map_Kd Enemy5/Drone_Drone_BaseColor.png
+map_Ns Enemy5/Drone_Drone_Roughness.png
+map_refl Enemy5/Drone_Drone_Metallic.png
+map_Ke Enemy5/Drone_Drone_Emission.png
+map_Bump -bm 1.000000 Enemy5/Drone_Drone_Normal.png

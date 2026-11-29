@@ -73,6 +73,9 @@
     <Filter Include="ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy4">
       <UniqueIdentifier>{b9a19886-9405-48cc-9311-580d84650849}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy5">
+      <UniqueIdentifier>{479920d0-057f-4955-bde1-7e38cf8c456b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CApplication.cpp">
@@ -254,6 +257,9 @@
     </ClCompile>
     <ClCompile Include="CEnemy4.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy4</Filter>
+    </ClCompile>
+    <ClCompile Include="CEnemy5.cpp">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy5</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -451,6 +457,9 @@
     </ClInclude>
     <ClInclude Include="CEnemy4.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy4</Filter>
+    </ClInclude>
+    <ClInclude Include="CEnemy5.h">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy5</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
