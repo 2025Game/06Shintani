@@ -4,6 +4,7 @@
 #include"CEnemy1.h"
 #include"CEnemy2.h"
 #include"CEnemy3.h"
+#include"CEnemy4.h"
 enum class EEnemyType
 {
 	ENEMY1,

@@ -2,7 +2,7 @@
 #define ENEMY_SPAWNER
 
 #include "CTaskManager.h"
-#include"CEnemy1.h"
+
 
 class EnemySpawner :public CTaskManager
 {
