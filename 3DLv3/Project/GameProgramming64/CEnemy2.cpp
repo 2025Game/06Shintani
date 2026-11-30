@@ -180,9 +180,8 @@ void CEnemy2::Collision(CCollider* m, CCollider* o)
 				if (o->Tag() == ETag::EBULLET)
 				{
 					//printf("“G2‚É’e‚ª“–‚½‚Á‚½");
-					CGameScene::Ui()->Score(100);
-					mHp--;
-
+					
+					
 				}
 
 			}
@@ -397,6 +396,12 @@ void CEnemy2::Init(CModelX* model)
 void CEnemy2::Render()
 {
 	CCharacter3::Render();
+}
+
+void CEnemy2::EnemyDamage(int hp)
+{
+	CGameScene::Ui()->Score(100);
+	mHp -= hp;
 }
 
 

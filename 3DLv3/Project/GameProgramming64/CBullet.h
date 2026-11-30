@@ -6,6 +6,7 @@
 #include "CTriangle.h"
 #include "CCollider.h"
 #include"CColliderCapsule.h"
+#include"CGameScene.h"
 
 /*
 ’eƒNƒ‰ƒX

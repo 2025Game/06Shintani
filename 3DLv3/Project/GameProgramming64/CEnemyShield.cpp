@@ -107,6 +107,12 @@ void CEnemyShield::Render()
 	CCharacter3::Render();
 }
 
+void CEnemyShield::EnemyDamage(int hp)
+{
+	CGameScene::Ui()->Score(50);
+	mHp -= hp;
+}
+
 void CEnemyShield::Collision(CCollider* m, CCollider* o)
 {
 	//相手のタグがエネミーの時
@@ -154,9 +160,8 @@ void CEnemyShield::Collision(CCollider* m, CCollider* o)
 		{
 			if (o->Tag() == ETag::EBULLET)
 			{
-				printf("シールドに弾が当たった");
-				CGameScene::Ui()->Score(50);
-				mHp--;
+				//printf("シールドに弾が当たった");
+				
 
 			}
 		}

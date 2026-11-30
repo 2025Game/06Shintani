@@ -1,6 +1,6 @@
 #include"CEnemy4.h"
 //#define GRAVITY 0.0625f//重力
-#define VELOCITY 0.01f	//速度
+#define VELOCITY 0.1f	//速度
 #define BULLETTIME 60 //弾のクールタイム
 #define _USE_MATH_DEFINES
 #include<math.h>
@@ -15,7 +15,7 @@ CModel CEnemy4::msModel;
 CEnemy4::CEnemy4(const CVector& pos, const CVector& rot, const CVector& scale)
 	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 2.0f, 5.0f), CVector(0.0f, 3.0f, -5.0f), 3.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
-	, mHP(5)
+	, mHp(5)
 {
 	//モデルデータがなければ読み込み
 	if (msModel.Triangles().empty())
@@ -96,7 +96,7 @@ void CEnemy4::Update()
 	//弾のクールタイム
 	BulletCoolTime--;
 
-	if (mHP <= 0)
+	if (mHp <= 0)
 	{
 		mEnabled = false;
 	}
@@ -138,9 +138,8 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 			{
 				if (o->Tag() == ETag::EBULLET)
 				{
-					//printf("敵1に弾が当たった");
-					CGameScene::Ui()->Score(100);
-					mHP--;
+					//printf("敵4に弾が当たった");
+					
 
 				}
 
@@ -345,5 +344,11 @@ void CEnemy4::Init(CModelX* model)
 void CEnemy4::Render()
 {
 	CCharacter3::Render();
+}
+
+void CEnemy4::EnemyDamage(int hp)
+{
+	CGameScene::Ui()->Score(100);
+	mHp -= hp;
 }
 

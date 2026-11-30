@@ -349,6 +349,7 @@ bool CCollider::CollisionTriangleCapsule(CCollider* triangle, CCollider* c, CVec
 
 }
 
+
 bool CCollider::CollisionCapsuleCapsule(CCollider* m, CCollider* o, CVector* adjust)
 {
 	CVector mp1, mp2;

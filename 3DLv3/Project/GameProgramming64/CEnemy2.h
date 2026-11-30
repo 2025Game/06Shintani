@@ -31,6 +31,7 @@ public:
 	void Init(CModelX* model);
 
 	void Render() override;
+	void EnemyDamage(int hp) override;
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//ó‘Ô‚Ì•Û

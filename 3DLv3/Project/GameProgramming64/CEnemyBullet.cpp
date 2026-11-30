@@ -25,7 +25,19 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 		if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
 		{
 			//プレイヤーと衝突している時は無効にする
-			//printf("プレイヤーに弾が当たった");
+			// //ダメージ処理
+			if (CGameScene::Ui()->Shield() <= 0)
+			{
+				//残っているシールドが０以下だったらHPを減らす
+				CGameScene::Ui()->HpDamage(1);
+			}
+			else
+			{
+				//シールドが残っている場合はシールドを減らす
+				CGameScene::Ui()->ShieldDamage(1);
+			}
+
+			printf("プレイヤーがダメージを食らった");
 			mEnabled = false;
 		}
 	}

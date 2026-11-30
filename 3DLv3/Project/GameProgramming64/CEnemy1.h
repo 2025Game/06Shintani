@@ -29,6 +29,7 @@ public:
 	void Init(CModelX* model);
 
 	void Render() override;
+	void EnemyDamage(int hp) override;
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -43,7 +44,7 @@ private:
 	//モデルのインスタンス
 	static CModel msModel;
 
-	int mHP;//HP
+	int mHp;//HP
 
 	CVector mPoint;	//目標地点
 	

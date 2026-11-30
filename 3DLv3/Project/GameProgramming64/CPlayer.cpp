@@ -209,24 +209,6 @@ void CPlayer::Collision(CCollider* m, CCollider* o)
 
 					return;
 				}
-				//自分のコライダーかつ相手のコライダーが敵の弾だったら
-				if (m->Tag() == ETag::EPLAYER && o->Tag() == ETag::EENEMYBULLET)
-				{
-					//ダメージ処理
-					if (CGameScene::Ui()->Shield() <= 0)
-					{
-						//残っているシールドが０以下だったらHPを減らす
-						CGameScene::Ui()->HpDamage(1);
-					}
-					else
-					{
-						//シールドが残っている場合はシールドを減らす
-						CGameScene::Ui()->ShieldDamage(1);
-					}
-					
-					printf("プレイヤーがダメージを食らった");
-					return;
-				}
 				if (o->Tag() == ETag::EBULLET || o->Tag() == ETag::EATTACKRANGE || o->Tag() == ETag::EPLAYERRANGE)
 				{
 					//相手が自分の弾または相手の索敵範囲または自分の範囲だった場合は衝突処理を行わない

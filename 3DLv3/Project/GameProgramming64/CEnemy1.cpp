@@ -15,7 +15,7 @@ CModel CEnemy1::msModel;
 CEnemy1::CEnemy1(const CVector& pos, const CVector& rot, const CVector& scale)
 	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 2.0f, 5.0f), CVector(0.0f, 3.0f, -8.0f), 2.0f)
 	,mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
-	,mHP(3)
+	,mHp(3)
 {
 	//モデルデータがなければ読み込み
 	if (msModel.Triangles().empty())
@@ -96,7 +96,7 @@ void CEnemy1::Update()
 	//弾のクールタイム
 	BulletCoolTime--;
 
-	if (mHP <= 0)
+	if (mHp <= 0)
 	{
 		mEnabled = false;
 	}
@@ -139,8 +139,7 @@ void CEnemy1::Collision(CCollider* m, CCollider* o)
 					if (o->Tag() == ETag::EBULLET)
 					{
 						//printf("敵1に弾が当たった");
-						CGameScene::Ui()->Score(100);
-						mHP--;
+						
 						
 					}
 
@@ -346,4 +345,10 @@ void CEnemy1::Render()
 {
 	CCharacter3::Render();
 }
+
+void CEnemy1::EnemyDamage(int hp)
+{
+	mHp -= hp;
+}
+
 

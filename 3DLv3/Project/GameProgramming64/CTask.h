@@ -25,7 +25,7 @@ class CTask {
 public:
 	//衝突処理
 	virtual void Collision() {}
-
+	virtual void EnemyDamage(int hp) {};
 	//デフォルトコンストラクタ
 	CTask()
 		: mpNext(nullptr), mpPrev(nullptr), mPriority(0), mEnabled(true),mTag(ETag::ENOME) {}

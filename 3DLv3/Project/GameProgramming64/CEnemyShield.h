@@ -22,6 +22,7 @@ public:
 	void Collision();
 
 	void Render() override;
+	void EnemyDamage(int hp) override;
 private:
 
 	//モデルのインスタンス

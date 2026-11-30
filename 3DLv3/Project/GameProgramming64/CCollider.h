@@ -63,6 +63,7 @@ public:
 		const CVector& t0, const CVector& t1, const CVector& t2,
 		const CVector& cs, const CVector& ce, float cr, CVector* adjust);
 	static bool CollisionTriangleCapsule(CCollider* triangle, CCollider* c, CVector* adjust);
+	
 protected:
 	EType mType;//コライダタイプ
 	//頂点
