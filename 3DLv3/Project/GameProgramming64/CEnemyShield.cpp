@@ -69,6 +69,8 @@ void CEnemyShield::Update()
 {
 	//親クラスの更新
 	CTransform::Update();
+
+	//HP処理
 	if (mHp <= 7 && mHp >= 4)
 	{
 		//HPが７以下4以上の時はシールドの見た目を黄色にする

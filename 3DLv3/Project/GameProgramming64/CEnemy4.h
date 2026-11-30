@@ -45,6 +45,7 @@ private:
 	static CModel msModel;
 
 	int mHp;//HP
+	int mWarpTime;//ワープの間隔
 
 	CVector mPoint;	//目標地点
 

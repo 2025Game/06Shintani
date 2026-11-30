@@ -136,7 +136,7 @@ void CEnemy2::Update()
 	//シールド再生のクールタイム
 	mShieldCoolTime--;
 
-	
+	//HP処理
 	if (mHp <= 0)
 	{
 		mEnabled = false;

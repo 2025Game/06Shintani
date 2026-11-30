@@ -96,6 +96,7 @@ void CEnemy1::Update()
 	//弾のクールタイム
 	BulletCoolTime--;
 
+	//HP処理
 	if (mHp <= 0)
 	{
 		mEnabled = false;

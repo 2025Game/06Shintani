@@ -2,6 +2,7 @@
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.1f	//速度
 #define BULLETTIME 60 //弾のクールタイム
+#define WARP_TIME 300 //ワープ間隔
 #define _USE_MATH_DEFINES
 #include<math.h>
 //ラジアンを度数に変換するための定数
@@ -16,6 +17,7 @@ CEnemy4::CEnemy4(const CVector& pos, const CVector& rot, const CVector& scale)
 	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 2.0f, 5.0f), CVector(0.0f, 3.0f, -5.0f), 3.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
 	, mHp(5)
+	, mWarpTime(WARP_TIME)
 {
 	//モデルデータがなければ読み込み
 	if (msModel.Triangles().empty())
@@ -95,7 +97,8 @@ void CEnemy4::Update()
 	*/
 	//弾のクールタイム
 	BulletCoolTime--;
-
+	
+	//HP処理
 	if (mHp <= 0)
 	{
 		mEnabled = false;
@@ -218,6 +221,9 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 						//Z軸のずれが40.0未満
 						if (0.0f < dz && dz < 40.0f)
 						{
+							//ワープ間隔
+							mWarpTime--;
+
 							if (BulletCoolTime <= 0)
 							{
 								//球を発射します
@@ -228,6 +234,22 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 								bullet->Update();
 								BulletCoolTime = BULLETTIME;
 								//printf("弾発射");
+							}
+							//弾が撃てるぐらいの距離にいるとき
+							if (mWarpTime <= 0)
+							{
+								//プレイヤーの近くにワープする
+								mPosition =
+									player->Position() +
+									CVector
+									(
+										rand() % 40 - 20,
+										rand() % 20 - 10,
+										mPosition.Z()
+										//rand() % 60 - 30
+									);
+
+								mWarpTime = WARP_TIME;
 							}
 
 						}
