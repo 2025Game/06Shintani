@@ -222,7 +222,7 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 							if (BulletCoolTime <= 0)
 							{
 								//‹…‚ð”­ŽË‚µ‚Ü‚·
-								CEnemy1Bullet* bullet = new CEnemy1Bullet();
+								CEnemyBullet* bullet = new CEnemyBullet();
 								bullet->Set(0.1f, 1.5f);
 								bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
 								bullet->Rotation(mRotation);

@@ -1,13 +1,13 @@
-#include "CEnemy1Bullet.h"
+#include "CEnemyBullet.h"
 #include "CCollisionManager.h"
 
 #define MODEL_BULLET "res\\Enemy1\\Enemy1Bullet.obj","res\\Enemy1\\Enemy1Bullet.mtl"
 #define BULLETHP 300 //弾の生存時間
 #define VELOCITY 0.2f
 //静的メンバ変数の定着
-CModel CEnemy1Bullet::msModel;
+CModel CEnemyBullet::msModel;
 
-void CEnemy1Bullet::Collision(CCollider* m, CCollider* o)
+void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 {
 	//コライダのmとoが衝突しているか判定
 	//if (CCollider::Collision(m, o))
@@ -34,7 +34,7 @@ void CEnemy1Bullet::Collision(CCollider* m, CCollider* o)
 	//}
 }
 
-CEnemy1Bullet::CEnemy1Bullet()
+CEnemyBullet::CEnemyBullet()
 	: mLife(BULLETHP)
 	, mColliderCapsule1(this, &mMatrix, CVector(0.0f, 0.0f, 0.0f), CVector(0.0f, 0.0f, 0.01f), 0.5f)
 {
@@ -52,7 +52,7 @@ CEnemy1Bullet::CEnemy1Bullet()
 
 //幅と奥行きの設定
 //Set(幅, 奥行)
-void CEnemy1Bullet::Set(float w, float d) {
+void CEnemyBullet::Set(float w, float d) {
 	//スケール設定
 	mScale = CVector(0.5f, 0.5f, 0.5f);
 	//三角形の頂点設定→ヒント 3
@@ -62,7 +62,7 @@ void CEnemy1Bullet::Set(float w, float d) {
 }
 
 //更新
-void CEnemy1Bullet::Update() {
+void CEnemyBullet::Update() {
 	//	CTransform::Update();
 		//位置更新　進行方向へ１進む→ヒント 17
 		//mPosition = mPosition + CVector(0.0f, 0.0f, 1.0f) * mMatrixRotate;
@@ -93,7 +93,7 @@ void CBullet::Render()
 	//mCollider.Render();
 }
 */
-void CEnemy1Bullet::Collision()
+void CEnemyBullet::Collision()
 {
 	//コライダの優先度変更
 	mColliderCapsule1.ChangePriority();

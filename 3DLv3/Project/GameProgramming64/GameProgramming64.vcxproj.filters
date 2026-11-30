@@ -225,7 +225,7 @@
     <ClCompile Include="CEnemy1.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
     </ClCompile>
-    <ClCompile Include="CEnemy1Bullet.cpp">
+    <ClCompile Include="CEnemyBullet.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
     </ClCompile>
     <ClCompile Include="EnemySpawner.cpp">
@@ -425,7 +425,7 @@
     <ClInclude Include="CEnemy1.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
     </ClInclude>
-    <ClInclude Include="CEnemy1Bullet.h">
+    <ClInclude Include="CEnemyBullet.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
     </ClInclude>
     <ClInclude Include="EnemySpawner.h">

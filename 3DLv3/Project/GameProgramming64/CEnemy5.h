@@ -8,7 +8,7 @@
 #include"CState.h"
 #include"CColliderCapsule.h"
 #include"CInput.h"
-#include"CEnemy1Bullet.h"
+#include"CEnemyBullet.h"
 #include"CGameScene.h"
 #include"CPlayer.h"
 

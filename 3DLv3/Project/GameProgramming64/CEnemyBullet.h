@@ -1,5 +1,5 @@
-#ifndef CENEMY1BULLET_H
-#define CENEMY1BULLET_H
+#ifndef CENEMYBULLET_H
+#define CENEMYBULLET_H
 //キャラクタクラスのインクルード
 #include "CCharacter3.h"
 //三角形クラスのインクルード
@@ -11,7 +11,7 @@
 弾クラス
 三角形を飛ばす
 */
-class CEnemy1Bullet : public CCharacter3 {
+class CEnemyBullet : public CCharacter3 {
 public:
 	void Collision();
 
@@ -19,7 +19,7 @@ public:
 	//Collision(コライダ1, コライダ2)
 	void Collision(CCollider* m, CCollider* o);
 
-	CEnemy1Bullet();
+	CEnemyBullet();
 	//幅と奥行きの設定
 	//Set(幅, 奥行)
 	void Set(float w, float d);
