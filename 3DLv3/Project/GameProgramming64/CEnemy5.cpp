@@ -13,7 +13,7 @@ const float RAD_TO_DEG = 180.0f / (float)M_PI;
 CModel CEnemy5::msModel;
 
 CEnemy5::CEnemy5(const CVector& pos, const CVector& rot, const CVector& scale)
-	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 2.0f, 5.0f), CVector(0.0f, 3.0f, -8.0f), 2.0f)
+	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 5.0f, 6.0f), CVector(0.0f, 5.0f, -6.0f), 4.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
 	, mHp(3)
 {
