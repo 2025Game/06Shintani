@@ -15,6 +15,7 @@ CModel CEnemy3::msModel;
 CEnemy3::CEnemy3(const CVector& pos, const CVector& rot, const CVector& scale)
 	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.5f, 1.5f, 3.0f), CVector(0.5f, 1.5f, -3.0f), 3.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
+	,mExplotionRenge(this, &mCombinedMatrix, CVector(0.0f, 0.0f, 0.0f),25.0f)
 	, mHp(2)
 {
 	//モデルデータがなければ読み込み
@@ -99,8 +100,9 @@ void CEnemy3::Update()
 	if (mHp <= 0)
 	{
 		CGameScene::Ui()->Score(500);
-		new CEffect(mPosition, 5.0f, 5.0f, "Effect\\exp.tga", 4, 4, 2);
-		mEnabled = false;
+		ExplotionFrag = true;
+		new CEffect(mPosition, 50.0f, 50.0f, "Effect\\exp.tga", 4, 4, 2);
+		
 	}
 
 
@@ -109,22 +111,7 @@ void CEnemy3::Update()
 void CEnemy3::Collision(CCollider* m, CCollider* o)
 {
 	//状態クラスの衝突処理
-	//mpState->Collision(m, o);
-	//自身のコライダタイプの判定
-	switch (m->Type())
-	{
-
-
-	case CCollider::EType::ECAPSULE://カプセルコライダ
-
-
-		//相手のタグがエネミーの時
-		if (o->Tag() == ETag::EENEMY || o->Tag() == ETag::EENEMYBULLET || o->Tag() == ETag::EATTACKRANGE)
-		{
-			//衝突しない
-			return;
-		}
-	}
+	
 	//相手のコライダがカプセルコライダの時
 	if (o->Type() == CCollider::EType::ECAPSULE)
 	{
@@ -218,9 +205,10 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 								//シールドが残っている場合はシールドを減らす
 								CGameScene::Ui()->ShieldDamage(1);
 							}
+
+							ExplotionFrag = true;
+							new CEffect(m->Parent()->Position(), 50.0f, 50.0f, "Effect\\exp.tga", 4, 4, 2);
 							
-							new CEffect(m->Parent()->Position(), 5.0f, 5.0f, "Effect\\exp.tga", 4, 4, 2);
-							mEnabled = false;
 						}
 
 					}
@@ -268,12 +256,36 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 
 			}
 		}
+	}
 
-
-
-
-
-
+	
+	//自分のコライダがスフィアで爆発フラグがtrueの時
+	if (m->Type() == CCollider::EType::ESPHERE && ExplotionFrag == true)
+	{
+		if (CCollider::Collision(m, o))
+		{
+			if (o->Tag() == ETag::EENEMY)
+			{
+				o->Parent()->EnemyDamage(20);
+				printf("敵が爆発を食らった");
+			}
+			if (o->Tag() == ETag::EPLAYER)
+			{
+				//ダメージ処理
+				if (CGameScene::Ui()->Shield() <= 0)
+				{
+					//残っているシールドが０以下だったらHPを減らす
+					CGameScene::Ui()->HpDamage(1);
+				}
+				else
+				{
+					//シールドが残っている場合はシールドを減らす
+					CGameScene::Ui()->ShieldDamage(1);
+				}
+				printf("プレイヤーが爆発を食らった");
+			}
+			mEnabled = false;
+		}
 	}
 
 	//相手のコライダが三角コライダの時
@@ -309,7 +321,7 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 			CTransform::Update();
 		}
 	}
-	//break;
+	
 
 }
 
@@ -325,6 +337,10 @@ void CEnemy3::Collision()
 	mAttackRenge.ChangePriority();
 	//衝突処理を実行
 	CCollisionManager::Instance()->Collision(&mAttackRenge, COLLISIONRANGE);
+	//コライダの優先度変更
+	mExplotionRenge.ChangePriority();
+	//衝突処理を実行
+	CCollisionManager::Instance()->Collision(&mExplotionRenge, COLLISIONRANGE);
 }
 
 void CEnemy3::Init(CModelX* model)

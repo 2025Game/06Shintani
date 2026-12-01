@@ -39,9 +39,11 @@ private:
 	CColliderCapsule mColliderCapsule1;//カプセルコライダ
 
 	CColliderCapsule mAttackRenge;//攻撃範囲のコライダ
+	CCollider mExplotionRenge;//爆発範囲のコライダ
 	CInput mInput;
 
 	bool BulletFlag = false;//弾を出したときにフラグを操作する
+	bool ExplotionFrag = false;//爆発フラグ
 	int BulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;
