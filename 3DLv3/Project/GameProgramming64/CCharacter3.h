@@ -13,7 +13,7 @@ class CCollider;
 キャラクタークラス
 ゲームキャラクタの基本的な機能を定義する
 */
-class CCharacter3 : public CTransform, public CTask {
+class CCharacter3 : public CTransform, public CTask ,public CState{
 public:
 	//コンストラクタ
 	CCharacter3(int priority);

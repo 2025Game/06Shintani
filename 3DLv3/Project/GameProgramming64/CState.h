@@ -13,7 +13,12 @@ enum class EState
 	EJUMP,//ジャンプ
 	EDAMAGE//ダメージ
 };
-
+//弾の種類
+enum class EBulletType
+{
+	ENORMAL,//通常
+	EDEBUFF,//デバフ
+};
 class CState
 {
 public:
@@ -27,6 +32,15 @@ public:
 	//衝突処理
 	//Collision(コライダ１、コライダ２)
 	virtual void Collision(CCollider* m, CCollider* o) {};
+	//敵のダメージ処理
+	virtual void EnemyDamage(int hp) {};
+	//弾の種類の設定
+	void BulletType(EBulletType type) { mBulletType = type; }
+	//弾の種類の取得
+	EBulletType& BulletType()
+	{
+		return mBulletType;
+	}
 	//状態の所得
 	EState State() 
 	{
@@ -35,4 +49,6 @@ public:
 protected:
 	EState mState;//状態の種類
 	CCharacter3* mpParent;//親のポインタ
+	EBulletType mBulletType;//弾の種類
+
 };
