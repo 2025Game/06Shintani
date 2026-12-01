@@ -18,6 +18,16 @@ void CPlayerWalk::Start(CCharacter3* parent)
 
 void CPlayerWalk::Update()
 {
+	//プレイヤーがデバフを受けていたら
+	if (CGameScene::Ui()->DebbufFrag() == true)
+	{
+		//移動速度を低下させる
+		mDebuffSpeed = 0.5f;
+	}
+	else
+	{
+		mDebuffSpeed = 1.0f;
+	}
 	//カメラの右方向ベクトルを取得する
 	CVector cx;
 	//カメラの右方向ベクトルを取得する
@@ -56,11 +66,11 @@ void CPlayerWalk::Update()
 		CVector p = mpParent->Position();
 		if (mInput.Key(MK_RBUTTON))
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY*0.5);
+			mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY*0.5*mDebuffSpeed);
 		}
 		else
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY);
+			mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY*mDebuffSpeed);
 		}
 		
 		//Wキーが押されているときは歩く状態にする
@@ -78,11 +88,11 @@ void CPlayerWalk::Update()
 		CVector p = mpParent->Position();
 		if (mInput.Key(MK_RBUTTON))
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY* 0.5);
+			mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY* 0.5 * mDebuffSpeed);
 		}
 		else
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY);
+			mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY * mDebuffSpeed);
 		}
 
 		//Aキーが押されているときは歩く状態にする
@@ -99,11 +109,11 @@ void CPlayerWalk::Update()
 		CVector p = mpParent->Position();
 		if (mInput.Key(MK_RBUTTON))
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorZ()  * -VELOCITY* 0.5);
+			mpParent->Position(p + mpParent->MatrixRotate().VectorZ()  * -VELOCITY* 0.5 * mDebuffSpeed);
 		}
 		else
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorZ()  * -VELOCITY);
+			mpParent->Position(p + mpParent->MatrixRotate().VectorZ()  * -VELOCITY * mDebuffSpeed);
 		}
 
 		//Sキーが押されているときは歩く状態にする
@@ -121,11 +131,11 @@ void CPlayerWalk::Update()
 		CVector p = mpParent->Position();
 		if (mInput.Key(MK_RBUTTON))
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorX()  * -VELOCITY * 0.5);
+			mpParent->Position(p + mpParent->MatrixRotate().VectorX()  * -VELOCITY * 0.5 * mDebuffSpeed);
 		}
 		else
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorX()  * -VELOCITY);
+			mpParent->Position(p + mpParent->MatrixRotate().VectorX()  * -VELOCITY * mDebuffSpeed);
 		}
 
 		//Dキーが押されているときは歩く状態にする

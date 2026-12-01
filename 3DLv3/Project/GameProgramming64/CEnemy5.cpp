@@ -354,5 +354,6 @@ void CEnemy5::EnemyDamage(int hp)
 void CEnemy5::Debuff()
 {
 	//TODO デバフ内容を書く
+	printf("Enemy5がデバフを受けた");
 }
 

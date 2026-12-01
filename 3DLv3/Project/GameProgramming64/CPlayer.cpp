@@ -142,6 +142,7 @@ void CPlayer::Update()
 	//弾のクールタイム
 	BulletCoolTime--;
 
+	
 	//UI設定
 	CGameScene::Ui()->PosX(mPosition.X());
 	CGameScene::Ui()->PosY(mPosition.Y());
@@ -324,5 +325,6 @@ CPlayer* CPlayer::Instance()
 
 void CPlayer::Debuff()
 {
-	//TODO デバフ内容を書く
+	printf("プレイヤーがデバフを受けた");
+	CGameScene::Ui()->DebuffFrag(true);
 }

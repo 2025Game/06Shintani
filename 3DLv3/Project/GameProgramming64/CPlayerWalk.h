@@ -10,4 +10,5 @@ public:
 	void Update()override;
 private:
 	CInput mInput;
+	float mDebuffSpeed;//デバフを受けた際の速度低下倍率
 };

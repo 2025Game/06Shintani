@@ -31,12 +31,16 @@ public:
 	void ShieldDamage(int damage);
 	//現在のシールドを返す
 	int Shield();
+	//現在のデバフフラグを返す
+	bool DebbufFrag();
 
 	CUi();
 	//Time(時間)
 	void Time(int time);
 	//Score
 	void Score(int score);
+	//プレイヤーのデバフUI
+	void DebuffFrag(bool frag);
 	void Render();
 private:
 	float mPosX;	//高度　X座標
@@ -53,10 +57,13 @@ private:
 	int mSec1;//経過時間(秒1桁目)
 	int mSec2;//経過時間(秒2桁目)
 	int mScore; //スコア
+	int mDebuffTime;//デバフ時間
+	bool mPlayerDebuffFrag = false;//プレイヤーのデバフフラグ
 	CFont mFont;
 	CFont mSfFont;//SFフォント
-	CTexture mHpUI;
-	CTexture mScoreUI;
-	CTexture mSkillUI;
-	CTexture mTimeUI;
+	CTexture mHpUI;//HPUI
+	CTexture mScoreUI;//スコアUI
+	CTexture mSkillUI;//スキルUI
+	CTexture mTimeUI;//時間UI
+	CTexture mDebuffUI;//デバフUI
 };

@@ -5,10 +5,12 @@
 #define SCORE_UI "UI\\ScoreUI.png"
 #define SKILL_UI "UI\\SkillUI.png"
 #define TIME_UI "UI\\TimeUI.png"
+#define DEBUFF_UI "UI\\DebuffUI.png"
 #define MAX_HP 5 //プレイヤーのHP
 #define HP_UI_SPPED 0.02f//ダメージを食らった時のHPUIの減少スピード
 #define MAX_SHIELD 5 //プレイヤーのシールド耐久値
 #define MAX_ENEMYCOUNT 10//何体倒せばボスが出るか
+#define DEBBUF_TIME 300//デバフ時間
 
 CUi::CUi()
 	: mTime(0)
@@ -33,7 +35,7 @@ CUi::CUi()
 	mScoreUI.Load(SCORE_UI);//ScoreのUI
 	mSkillUI.Load(SKILL_UI);//SkillのUI
 	mTimeUI.Load(TIME_UI);//TimeのUI
-
+	mDebuffUI.Load(DEBUFF_UI);//DebuffのUI
 }
 void CUi::EnemyCount(int enemy)
 {
@@ -65,6 +67,10 @@ void CUi::ShieldDamage(int damage)
 int CUi::Shield()
 {
 	return mShield;
+}
+bool CUi::DebbufFrag()
+{
+	return mPlayerDebuffFrag;
 }
 void CUi::Time(int time)
 {
@@ -103,6 +109,25 @@ void CUi::Update()
 		{
 			mViewShield = (float)mShield;
 		}
+	}
+	//デバフフラグがtrueだったら
+	if (mPlayerDebuffFrag == true)
+	{
+		mDebuffTime--;
+		//デバフ時間が終わったら
+		if (mDebuffTime <= 0)
+		{
+			//デバフを解除する
+			mPlayerDebuffFrag = false;
+		}
+	}
+}
+void CUi::DebuffFrag(bool frag)
+{
+	mPlayerDebuffFrag = frag;
+	if (mPlayerDebuffFrag == true)
+	{
+		mDebuffTime = DEBBUF_TIME;
 	}
 }
 void CUi::Render()
@@ -220,6 +245,14 @@ void CUi::Render()
 	
 	// 色を白にする
 	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+	//デバフUIの表示
+	//プレイヤーがデバフにかかっていたら
+	if (mPlayerDebuffFrag == true)
+	{
+		//デバフUIを表示させる
+		mDebuffUI.DrawImage(250.0f, 300.0f, 45.0f, 85.0f, 220, 1100, 990, 150);
+	}
+	
 	//HPUIの表示
 	mHpUI.DrawImage(0.0f, 350.0f, 0.0f, 50.0f, 60, 2130, 520, 230);
 	//Scoreの表示
