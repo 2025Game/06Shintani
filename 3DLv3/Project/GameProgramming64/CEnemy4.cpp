@@ -239,15 +239,11 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 							if (mWarpTime <= 0)
 							{
 								//プレイヤーの近くにワープする
-								mPosition =
-									player->Position() +
-									CVector
-									(
-										rand() % 40 - 20,
-										rand() % 20 - 10,
-										mPosition.Z()
-										//rand() % 60 - 30
-									);
+								mPosition = mPosition + CVector
+								(
+									rand() % 20 - 10,
+									rand() % 30 - 15,
+									rand() % 20 - 10);
 
 								mWarpTime = WARP_TIME;
 							}
@@ -373,4 +369,5 @@ void CEnemy4::EnemyDamage(int hp)
 	CGameScene::Ui()->Score(100);
 	mHp -= hp;
 }
+
 
