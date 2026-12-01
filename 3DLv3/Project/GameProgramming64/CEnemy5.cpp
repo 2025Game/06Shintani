@@ -1,6 +1,6 @@
 #include"CEnemy5.h"
 //#define GRAVITY 0.0625f//重力
-#define VELOCITY 0.01f	//速度
+#define VELOCITY 0.025f	//速度
 #define BULLETTIME 60 //弾のクールタイム
 #define _USE_MATH_DEFINES
 #include<math.h>
@@ -160,7 +160,7 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 			if ((o->Tag() == ETag::EPLAYER && m->Tag() == ETag::EATTACKRANGE))
 			{
 				//if (o->Tag() == ETag::EBULLET || (o->Tag() == ETag::EPLAYERRANGE)) return;
-
+				
 
 
 				//printf("攻撃する");
@@ -205,7 +205,7 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 				if (0.0f < dz && dz > 30.0f)
 				{
 					//機体前方へ移動する
-					mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
+					//mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
 				}
 
 				//X軸のずれが2.0未満
@@ -215,8 +215,15 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 					if (-2.0f < dy && dy < 2.0f)
 					{
 						//Z軸のずれが40.0未満
-						if (0.0f < dz && dz < 40.0f)
+						if (0.0f < dz && dz < 60.0f)
 						{
+							//さらに後方へ移動する
+							mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;
+
+						}
+						else
+						{
+							//距離が取れたら弾を撃つ
 							if (BulletCoolTime <= 0)
 							{
 								//球を発射します
@@ -228,7 +235,6 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 								BulletCoolTime = BULLETTIME;
 								//printf("弾発射");
 							}
-
 						}
 
 					}
