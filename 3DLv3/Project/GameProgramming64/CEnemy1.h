@@ -30,6 +30,7 @@ public:
 
 	void Render() override;
 	void EnemyDamage(int hp) override;
+	void Debuff()override;
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//ó‘Ô‚Ì•Û

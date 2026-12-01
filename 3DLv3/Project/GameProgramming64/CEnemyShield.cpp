@@ -20,7 +20,6 @@ CEnemyShield::CEnemyShield(CCharacter3* parent)
 	if (msModel.Triangles().empty())
 	{
 		msModel.Load(MODEL_SHIELD);
-		//msModel.Load(MODEL_SHIELDYELLOW);
 	}
 	if (msModelYellow.Triangles().empty())
 	{

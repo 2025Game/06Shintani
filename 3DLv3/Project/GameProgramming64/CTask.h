@@ -15,6 +15,12 @@ enum class ETag
 	EATTACKRANGE,//攻撃範囲
 	EPLAYERRANGE,//プレイヤーの範囲
 };
+//弾の種類
+enum class EBulletType
+{
+	ENORMAL,//通常
+	EDEBUFF,//デバフ
+};
 /*
 タスククラス
 タスクリストの要素
@@ -26,6 +32,7 @@ public:
 	//衝突処理
 	virtual void Collision() {}
 	virtual void EnemyDamage(int hp) {};
+	virtual void Debuff() {};
 	//デフォルトコンストラクタ
 	CTask()
 		: mpNext(nullptr), mpPrev(nullptr), mPriority(0), mEnabled(true),mTag(ETag::ENOME) {}
@@ -40,9 +47,15 @@ public:
 	{ 
 		return mTag;
 	}
+	//弾の種類の取得
+	EBulletType& BulletType()
+	{
+		return mBulletType;
+	}
 	//タグの設定
 	//tag:識別タグ
 	void Tag(ETag tag) { mTag = tag; }
+	void BulletType(EBulletType type) { mBulletType = type; }
 	//有効状態を設定
 	void SetEnable(bool enable) { mEnabled = enable; }
 protected:
@@ -52,6 +65,7 @@ private:
 	CTask* mpNext;//次のポインタ
 	CTask* mpPrev;//前のポインタ
 	ETag mTag;//識別タグ
+	EBulletType mBulletType;//弾の種類
 };
 
 

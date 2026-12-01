@@ -34,6 +34,8 @@ public:
 	
 	//プレイヤーのポインタの取得
 	static CPlayer* Instance();
+
+	void Debuff()override;
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持

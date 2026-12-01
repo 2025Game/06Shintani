@@ -7,6 +7,13 @@
 #include "CCollider.h"
 #include"CColliderCapsule.h"
 #include"CGameScene.h"
+#include"CEnemy1.h"
+#include"CEnemy2.h"
+#include"CEnemy3.h"
+#include"CEnemy4.h"
+#include"CEnemy5.h"
+
+
 
 /*
 弾クラス
@@ -20,7 +27,7 @@ public:
 	//Collision(コライダ1, コライダ2)
 	void Collision(CCollider* m, CCollider* o);
 
-	CEnemyBullet();
+	CEnemyBullet(EBulletType type);
 	//幅と奥行きの設定
 	//Set(幅, 奥行)
 	void Set(float w, float d);
@@ -40,6 +47,7 @@ private:
 
 	//モデルのインスタンス
 	static CModel msModel;
+	static CModel msDebuffModel;
 	CColliderCapsule mColliderCapsule1;//カプセルコライダ
 };
 

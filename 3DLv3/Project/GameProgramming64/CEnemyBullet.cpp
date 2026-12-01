@@ -1,11 +1,14 @@
 #include "CEnemyBullet.h"
 #include "CCollisionManager.h"
 
-#define MODEL_BULLET "res\\Enemy1\\Enemy1Bullet.obj","res\\Enemy1\\Enemy1Bullet.mtl"
+#define MODEL_BULLET "res\\Bullet\\EnemyBullet.obj","res\\Bullet\\EnemyBullet.mtl"
+#define MODEL_DEBUFF_BULLET "res\\Bullet\\EnemyDebuffBullet.obj","res\\Bullet\\EnemyDebuffBullet.mtl"
+#define BULLETHP 300 //弾の生存時間
 #define BULLETHP 300 //弾の生存時間
 #define VELOCITY 0.2f
 //静的メンバ変数の定着
 CModel CEnemyBullet::msModel;
+CModel CEnemyBullet::msDebuffModel;
 
 void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 {
@@ -25,6 +28,13 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 		if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
 		{
 			//プレイヤーと衝突している時は無効にする
+			
+			//デバフ処理
+			if (m->Parent()->BulletType() == EBulletType::EDEBUFF)
+			{
+				//printf("デバフを与えた");
+				o->Parent()->Debuff();
+			}
 			// //ダメージ処理
 			if (CGameScene::Ui()->Shield() <= 0)
 			{
@@ -37,7 +47,7 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 				CGameScene::Ui()->ShieldDamage(1);
 			}
 
-			printf("プレイヤーがダメージを食らった");
+			
 			mEnabled = false;
 		}
 	}
@@ -46,17 +56,39 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 	//}
 }
 
-CEnemyBullet::CEnemyBullet()
+CEnemyBullet::CEnemyBullet(EBulletType type)
 	: mLife(BULLETHP)
 	, mColliderCapsule1(this, &mMatrix, CVector(0.0f, 0.0f, 0.0f), CVector(0.0f, 0.0f, 0.01f), 0.5f)
 {
-	//モデルデータがなければ読み込み
-	if (msModel.Triangles().empty())
+	//指定した相手がこのタイプだったら
+	if (type == EBulletType::ENORMAL)
 	{
-		msModel.Load(MODEL_BULLET);
+		//通常の弾のモデルを呼ぶ
+		//モデルデータがなければ読み込み
+		if (msModel.Triangles().empty())
+		{
+			msModel.Load(MODEL_BULLET);
+
+		}
+		//モデルポインタの設定
+		mpModel = &msModel;
+		//弾のタイプを設定
+		BulletType(EBulletType::ENORMAL);
 	}
-	//モデルポインタの設定
-	mpModel = &msModel;
+	if (type == EBulletType::EDEBUFF)
+	{
+		//デバフの弾のモデルを呼ぶ
+		//モデルデータがなければ読み込み
+		if (msDebuffModel.Triangles().empty())
+		{
+			msDebuffModel.Load(MODEL_DEBUFF_BULLET);
+		}
+		//モデルポインタの設定
+		mpModel = &msDebuffModel;
+		//弾のタイプを設定
+		BulletType(EBulletType::EDEBUFF);
+	}
+
 	Tag(ETag::EENEMYBULLET);
 	mColliderCapsule1.Tag(ETag::EENEMYBULLET);
 }
@@ -67,7 +99,7 @@ CEnemyBullet::CEnemyBullet()
 void CEnemyBullet::Set(float w, float d) {
 	//スケール設定
 	mScale = CVector(0.5f, 0.5f, 0.5f);
-	//三角形の頂点設定→ヒント 3
+	//三角形の頂点設定
 	mT.Vertex(CVector(w, 0.0f, 0.0f), CVector(0.0f, 0.0f, -d), CVector(-w, 0.0f, 0.0f));
 	//三角形の法線設定
 	mT.Normal(CVector(0.0f, 1.0f, 0.0f));
@@ -76,7 +108,7 @@ void CEnemyBullet::Set(float w, float d) {
 //更新
 void CEnemyBullet::Update() {
 	//	CTransform::Update();
-		//位置更新　進行方向へ１進む→ヒント 17
+		//位置更新　進行方向へ１進む
 		//mPosition = mPosition + CVector(0.0f, 0.0f, 1.0f) * mMatrixRotate;
 		//生存時間の判定
 	if (mLife-- > 0) {
@@ -100,7 +132,7 @@ void CBullet::Render()
 	//DIFFUSE黄色設定
 	float c[] = { 1.0f, 1.0f, 0.0f, 1.0f };
 	glMaterialfv(GL_FRONT, GL_DIFFUSE, c);
-	//三角形描画→ヒント 12
+	//三角形描画
 	mT.Render(mMatrix);
 	//mCollider.Render();
 }

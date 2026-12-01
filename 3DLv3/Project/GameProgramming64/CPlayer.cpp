@@ -235,8 +235,8 @@ void CPlayer::Collision(CCollider* m, CCollider* o)
 				}
 				//行列の更新
 				CTransform::Update();
-				printf("%d", o->Tag());
-				printf("当たった");
+				//printf("%d", o->Tag());
+				//printf("当たった");
 
 			}
 		}
@@ -320,4 +320,9 @@ void CPlayer::Render()
 CPlayer* CPlayer::Instance()
 {
 	return spInstance;
+}
+
+void CPlayer::Debuff()
+{
+	//TODO デバフ内容を書く
 }

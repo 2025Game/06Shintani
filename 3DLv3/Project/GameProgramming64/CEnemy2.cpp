@@ -404,5 +404,10 @@ void CEnemy2::EnemyDamage(int hp)
 	mHp -= hp;
 }
 
+void CEnemy2::Debuff()
+{
+	//TODO デバフ内容を書く
+}
+
 
 

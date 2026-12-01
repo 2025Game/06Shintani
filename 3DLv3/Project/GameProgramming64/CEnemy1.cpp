@@ -222,7 +222,7 @@ void CEnemy1::Collision(CCollider* m, CCollider* o)
 									if (BulletCoolTime <= 0)
 									{
 										//球を発射します
-										CEnemyBullet* bullet = new CEnemyBullet();
+										CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
 										bullet->Set(0.1f, 1.5f);
 										bullet->Position(CVector(0.0f, 0.0f, 2.0f)* mMatrix);
 										bullet->Rotation(mRotation);
@@ -350,6 +350,11 @@ void CEnemy1::Render()
 void CEnemy1::EnemyDamage(int hp)
 {
 	mHp -= hp;
+}
+
+void CEnemy1::Debuff()
+{
+	//TODO デバフ内容を書く
 }
 
 
