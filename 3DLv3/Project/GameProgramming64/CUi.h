@@ -58,7 +58,9 @@ private:
 	int mSec2;//経過時間(秒2桁目)
 	int mScore; //スコア
 	int mDebuffTime;//デバフ時間
-	bool mPlayerDebuffFrag = false;//プレイヤーのデバフフラグ
+	int mDebuffFrashTime;//点滅時間
+	bool PlayerDebuffFrag = false;//プレイヤーのデバフフラグ
+	bool DebuffTimeFrag = false;//デバフUIの点滅時間用
 	CFont mFont;
 	CFont mSfFont;//SFフォント
 	CTexture mHpUI;//HPUI

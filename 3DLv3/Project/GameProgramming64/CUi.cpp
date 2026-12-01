@@ -14,6 +14,7 @@
 
 CUi::CUi()
 	: mTime(0)
+	, mDebuffFrashTime(0)
 	, mMin(0)
 	, mSec1(0)
 	, mSec2(0)
@@ -70,7 +71,7 @@ int CUi::Shield()
 }
 bool CUi::DebbufFrag()
 {
-	return mPlayerDebuffFrag;
+	return PlayerDebuffFrag;
 }
 void CUi::Time(int time)
 {
@@ -111,21 +112,21 @@ void CUi::Update()
 		}
 	}
 	//デバフフラグがtrueだったら
-	if (mPlayerDebuffFrag == true)
+	if (PlayerDebuffFrag == true)
 	{
 		mDebuffTime--;
 		//デバフ時間が終わったら
 		if (mDebuffTime <= 0)
 		{
 			//デバフを解除する
-			mPlayerDebuffFrag = false;
+			PlayerDebuffFrag = false;
 		}
 	}
 }
 void CUi::DebuffFrag(bool frag)
 {
-	mPlayerDebuffFrag = frag;
-	if (mPlayerDebuffFrag == true)
+	PlayerDebuffFrag = frag;
+	if (PlayerDebuffFrag == true)
 	{
 		mDebuffTime = DEBBUF_TIME;
 	}
@@ -242,17 +243,35 @@ void CUi::Render()
 	glVertex2f(hp_x, hp_y + hp_height);
 
 	glEnd();
-	
+
 	// 色を白にする
 	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
 	//デバフUIの表示
-	//プレイヤーがデバフにかかっていたら
-	if (mPlayerDebuffFrag == true)
+
+	if (PlayerDebuffFrag == true)
 	{
-		//デバフUIを表示させる
-		mDebuffUI.DrawImage(250.0f, 300.0f, 45.0f, 85.0f, 220, 1100, 990, 150);
+		if (DebuffTimeFrag == false)
+		{
+			//デバフUIを表示させる
+			mDebuffUI.DrawImage(250.0f, 300.0f, 45.0f, 85.0f, 220, 1100, 990, 150);
+		}
+		
 	}
-	
+	if (mDebuffTime <= 120)
+	{
+		
+		mDebuffFrashTime++;
+		if (mDebuffFrashTime >= 20)
+		{
+			mDebuffFrashTime = 0;
+			DebuffTimeFrag = !DebuffTimeFrag;
+		}
+	}
+	else
+	{
+		mDebuffFrashTime = 0;
+		DebuffTimeFrag = false;
+	}
 	//HPUIの表示
 	mHpUI.DrawImage(0.0f, 350.0f, 0.0f, 50.0f, 60, 2130, 520, 230);
 	//Scoreの表示
