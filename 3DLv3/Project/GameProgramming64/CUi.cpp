@@ -257,9 +257,10 @@ void CUi::Render()
 		}
 		
 	}
-	if (mDebuffTime <= 120)
+	//デバフ時間が残り3分の1になったら
+	if (mDebuffTime <= DEBBUF_TIME/3)
 	{
-		
+		//デバフUIを点滅させる
 		mDebuffFrashTime++;
 		if (mDebuffFrashTime >= 20)
 		{
