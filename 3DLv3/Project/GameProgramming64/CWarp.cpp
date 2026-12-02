@@ -1,13 +1,13 @@
-#include"Warp.h"
+#include"CWarp.h"
 
 #define MODEL_WARP "res\\Gate\\Gate.obj","res\\Gate\\Gate.mtl"
 #define GATE_TIME 120 //ゲートが完全に開くまでの時間
 #define GATE_IDLETIME 120 //ゲートが完全に開いてから閉じるまでの時間
 
 //静的メンバ変数の定着
-CModel Warp::msModel;
+CModel CWarp::msModel;
 
-Warp::Warp(EEnemyType type)
+CWarp::CWarp(EEnemyType type)
 	:gatetime(0)
 	,mEnemyType(type)
 {
@@ -17,7 +17,7 @@ Warp::Warp(EEnemyType type)
 	
 }
 
-void Warp::Update()
+void CWarp::Update()
 {
 	if (MaxGateFrag == false)
 	{
@@ -60,14 +60,16 @@ void Warp::Update()
 			}
 			case EEnemyType::ENEMY4:
 			{
-
+				CEnemy4* enemy = new CEnemy4(CVector(0.0f, 0.0f, 0.0f));
+				enemy->Position(mPosition);
 				MaxGateFrag = true;
 				gatetime = 0;
 				break;
 			}
 			case EEnemyType::ENEMY5:
 			{
-
+				CEnemy5* enemy = new CEnemy5(CVector(0.0f, 0.0f, 0.0f));
+				enemy->Position(mPosition);
 				MaxGateFrag = true;
 				gatetime = 0;
 				break;
@@ -104,10 +106,10 @@ void Warp::Update()
 		if (GateIdleFrag == true)
 		{
 			//ゲートが最大まで開いたら閉じて消えるようにする
-			if (GATE_TIME / 2 >= gatetime)
+			if (GATE_TIME / 2.1 >= gatetime)
 			{
 				//ゲートが最大まで開いていなかったら広げる
-				mScale = mScale + CVector(-0.1f, -0.1f, -0.1f);
+				mScale = mScale + CVector(-0.2f, -0.2f, -0.2f);
 				gatetime++;
 
 			}
@@ -123,7 +125,7 @@ void Warp::Update()
 	mRotation = mRotation + (CVector(0.0f, 0.0f, 1.0f));
 }
 
-void Warp::LoadModel()
+void CWarp::LoadModel()
 {
 	//モデルデータがなければ読み込み
 	if (msModel.Triangles().empty())

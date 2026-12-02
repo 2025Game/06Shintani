@@ -1,5 +1,5 @@
-#ifndef  WARP_H
-#define WARP_H
+#ifndef  CWARP_H
+#define CWARP_H
 #include"CCharacter3.h"
 #include"CEnemy1.h"
 #include"CEnemy2.h"
@@ -16,11 +16,11 @@ enum class EEnemyType
 	BOSS,
 };
 
-class Warp:public CCharacter3
+class CWarp:public CCharacter3
 {
 public:
 
-	Warp(EEnemyType type);
+	CWarp(EEnemyType type);
 	//更新
 	void Update();
 	//モデルロード

@@ -76,6 +76,9 @@
     <Filter Include="ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy5">
       <UniqueIdentifier>{479920d0-057f-4955-bde1-7e38cf8c456b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Game\Character\Enemys\Boss">
+      <UniqueIdentifier>{be7cfaaa-00cf-45ca-b4ec-2e47283b545f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CApplication.cpp">
@@ -228,10 +231,10 @@
     <ClCompile Include="CEnemyBullet.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
     </ClCompile>
-    <ClCompile Include="EnemySpawner.cpp">
+    <ClCompile Include="CEnemySpawner.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClCompile>
-    <ClCompile Include="Warp.cpp">
+    <ClCompile Include="CWarp.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClCompile>
     <ClCompile Include="CCube.cpp">
@@ -428,10 +431,10 @@
     <ClInclude Include="CEnemyBullet.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
     </ClInclude>
-    <ClInclude Include="EnemySpawner.h">
+    <ClInclude Include="CEnemySpawner.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClInclude>
-    <ClInclude Include="Warp.h">
+    <ClInclude Include="CWarp.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClInclude>
     <ClInclude Include="CPaladinIdle.h">

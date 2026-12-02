@@ -12,8 +12,8 @@
 #include"CEnemy3.h"
 #include"CEnemy4.h"
 #include"CEnemy5.h"
-#include"EnemySpawner.h"
-#include"Warp.h"
+#include"CEnemySpawner.h"
+#include"CWarp.h"
 #include"CEnemyShield.h"
 //背景モデルデータの指定
 #define MODEL_BACKGROUND "res\\Stage\\SpaceStage1.obj", "res\\Stage\\SpaceStage1.mtl"
@@ -52,7 +52,7 @@ void CGameScene::Load()
 	//シールドモデルの読み込み
 	CEnemyShield::LoadModel();
 	//ワープの読み込み
-	Warp::LoadModel();
+	CWarp::LoadModel();
 	/*
 	モデルの読み込み終了
 	*/
@@ -101,7 +101,7 @@ void CGameScene::Load()
 	//カメラ位置の設定
 	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -12.0f));
 	//スポナーの生成
-	EnemySpawner::Instance();
+	CEnemySpawner::Instance();
 	
 }
 
@@ -119,7 +119,7 @@ void CGameScene::Update()
 	//カメラの更新
 	CCamera::Instance()->Update();
 	//スポナーの更新
-	EnemySpawner::Instance()->Update();
+	CEnemySpawner::Instance()->Update();
 	//全キャラクタの描画
 	CTaskManager::Instance()->Render();
 	static bool isRenderCollision = true;

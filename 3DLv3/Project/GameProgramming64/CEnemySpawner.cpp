@@ -1,30 +1,30 @@
-#include"EnemySpawner.h"
-#include"Warp.h"
+#include"CEnemySpawner.h"
+#include"CWarp.h"
 #include <iostream>
 #define SPAWNTIME 600//生成の間隔時間
 
 
 //スポナーのインスタンス
-EnemySpawner* EnemySpawner::mpInstance = nullptr;
+CEnemySpawner* CEnemySpawner::mpInstance = nullptr;
 
 
-EnemySpawner::EnemySpawner()
+CEnemySpawner::CEnemySpawner()
 	:Time(SPAWNTIME)
 {
 	
 }
 // インスタンスの取得
-EnemySpawner * EnemySpawner::Instance()
+CEnemySpawner * CEnemySpawner::Instance()
 {
 	if (mpInstance == nullptr)
 	{
-		mpInstance = new EnemySpawner();
+		mpInstance = new CEnemySpawner();
 		//printf("追加");
 	}
 	return mpInstance;
 }
 
-void EnemySpawner::Update()
+void CEnemySpawner::Update()
 {
 	if (Time <= 0)
 	{
@@ -36,7 +36,7 @@ void EnemySpawner::Update()
 	Time--;
 }
 
-void EnemySpawner::Spawn()
+void CEnemySpawner::Spawn()
 {
 	int r= rand() % 99+1;//1～100のランダムな数字を呼び出す
 	
@@ -44,7 +44,7 @@ void EnemySpawner::Spawn()
 	{
 		
 		//ワープ先でEnemy1を呼ぶ
-		Warp* warp = new Warp(EEnemyType::ENEMY1);
+		CWarp* warp = new CWarp(EEnemyType::ENEMY1);
 		warp->Scale(CVector(5.0f, 5.0f, 5.0f));
 		warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
 		CVector warpPos = warp->Position();
@@ -55,7 +55,7 @@ void EnemySpawner::Spawn()
 	if (r >= 21 && r <= 40)//数字が21から40だった場合は
 	{
 		//ワープ先でEnemy2を呼ぶ
-		Warp* warp = new Warp(EEnemyType::ENEMY2);
+		CWarp* warp = new CWarp(EEnemyType::ENEMY2);
 		warp->Scale(CVector(5.0f, 5.0f, 5.0f));
 		warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
 		CVector warpPos = warp->Position();
@@ -66,7 +66,7 @@ void EnemySpawner::Spawn()
 	if (r >= 41 && r <= 60)//数字が41から60だった場合は
 	{
 		//ワープ先でEnemy3を呼ぶ
-		Warp* warp = new Warp(EEnemyType::ENEMY3);
+		CWarp* warp = new CWarp(EEnemyType::ENEMY3);
 		warp->Scale(CVector(5.0f, 5.0f, 5.0f));
 		warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
 		CVector warpPos = warp->Position();
@@ -77,10 +77,10 @@ void EnemySpawner::Spawn()
 	if (r >= 61 && r <= 80)//数字が61から80だった場合は
 	{
 		//ワープ先でEnemy4を呼ぶ
-		//Warp* warp = new Warp(EEnemyType::ENEMY4);
-		//warp->Scale(CVector(5.0f, 5.0f, 5.0f));
-		//warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
-		//CVector warpPos = warp->Position();
+		CWarp* warp = new CWarp(EEnemyType::ENEMY4);
+		warp->Scale(CVector(5.0f, 5.0f, 5.0f));
+		warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
+		CVector warpPos = warp->Position();
 		
 		//printf("Enemy4が呼ばれた:%d\n",r);
 		
@@ -88,10 +88,10 @@ void EnemySpawner::Spawn()
 	if (r >= 81 && r <= 100)//数字が81から100だった場合は
 	{
 		//ワープ先でEnemy5を呼ぶ
-		//Warp* warp = new Warp(EEnemyType::ENEMY5);
-		//warp->Scale(CVector(5.0f, 5.0f, 5.0f));
-		//warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
-		//CVector warpPos = warp->Position();
+		CWarp* warp = new CWarp(EEnemyType::ENEMY5);
+		warp->Scale(CVector(5.0f, 5.0f, 5.0f));
+		warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
+		CVector warpPos = warp->Position();
 		
 		//printf("Enemy5が呼ばれた:%d\n",r);
 	}

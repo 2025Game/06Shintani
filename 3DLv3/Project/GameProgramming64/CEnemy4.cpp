@@ -1,7 +1,7 @@
 #include"CEnemy4.h"
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.1f	//速度
-#define BULLETTIME 60 //弾のクールタイム
+#define BULLETTIME 45 //弾のクールタイム
 #define WARP_TIME 300 //ワープ間隔
 #define _USE_MATH_DEFINES
 #include<math.h>
