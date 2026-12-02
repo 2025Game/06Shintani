@@ -257,14 +257,31 @@ void CEnemy2::Collision(CCollider* m, CCollider* o)
 						{
 							if (mBulletCoolTime <= 0)
 							{
-								//‹…‚ð”­ŽË‚µ‚Ü‚·
-								//CEnemy1Bullet* bullet = new CEnemy1Bullet();
-								//bullet->Set(0.1f, 1.5f);
-								//bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
-								//bullet->Rotation(mRotation);
-								//bullet->Update();
-								//BulletCoolTime = BULLETTIME;
-								//printf("’e”­ŽË");
+								if (BulletFlag == false)
+								{
+									//‹…‚ð”­ŽË‚µ‚Ü‚·
+									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
+									bullet->Set(0.1f, 1.5f);
+									bullet->Position(CVector(-16.0f, 3.0f, -5.0f)* mMatrix);
+									bullet->Rotation(mRotation+CVector(0.0f,8.0f,0.0f));
+									bullet->Update();
+									BulletFlag = true;
+									mBulletCoolTime = BULLETTIME;
+									//printf("’e”­ŽË");
+								}
+								else if (BulletFlag == true)
+								{
+									//‹…‚ð”­ŽË‚µ‚Ü‚·
+									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
+									bullet->Set(0.1f, 1.5f);
+									bullet->Position(CVector(13.0f, 3.0f, -5.0f) * mMatrix);
+									bullet->Rotation(mRotation + CVector(0.0f, -8.0f, 0.0f));
+									bullet->Update();
+									BulletFlag = false;
+									mBulletCoolTime = BULLETTIME;
+									//printf("’e”­ŽË");
+								}
+								
 							}
 
 						}
