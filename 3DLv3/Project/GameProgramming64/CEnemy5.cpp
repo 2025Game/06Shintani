@@ -90,7 +90,7 @@ void CEnemy5::Update()
 	}
 	*/
 	//弾のクールタイム
-	BulletCoolTime--;
+	mBulletCoolTime--;
 
 	if (mHp <= 0)
 	{
@@ -220,7 +220,7 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 						else
 						{
 							//距離が取れたら弾を撃つ
-							if (BulletCoolTime <= 0)
+							if (mBulletCoolTime <= 0)
 							{
 								//球を発射します
 								CEnemyBullet* bullet = new CEnemyBullet(EBulletType::EDEBUFF);
@@ -228,7 +228,7 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 								bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
 								bullet->Rotation(mRotation);
 								bullet->Update();
-								BulletCoolTime = BULLETTIME;
+								mBulletCoolTime = BULLETTIME;
 								//printf("弾発射");
 							}
 						}

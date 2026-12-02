@@ -90,7 +90,7 @@ void CEnemy3::Update()
 	}
 	*/
 	//弾のクールタイム
-	BulletCoolTime--;
+	mBulletCoolTime--;
 
 	//HP処理
 	if (mHp <= 0)

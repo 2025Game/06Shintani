@@ -92,7 +92,7 @@ void CEnemy4::Update()
 	}
 	*/
 	//弾のクールタイム
-	BulletCoolTime--;
+	mBulletCoolTime--;
 	
 	//HP処理
 	if (mHp <= 0)
@@ -220,16 +220,33 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 							//ワープ間隔
 							mWarpTime--;
 
-							if (BulletCoolTime <= 0)
+							if (mBulletCoolTime <= 0)
 							{
-								//球を発射します
-								CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
-								bullet->Set(0.1f, 1.5f);
-								bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
-								bullet->Rotation(mRotation);
-								bullet->Update();
-								BulletCoolTime = BULLETTIME;
-								//printf("弾発射");
+								if (BulletFlag == false)
+								{
+									//球を発射します
+									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
+									bullet->Set(0.1f, 1.5f);
+									bullet->Position(CVector(-3.0f, 1.0f, 0.0f) * mMatrix);
+									bullet->Rotation(mRotation + CVector(0.0f, 8.0f, 0.0f));
+									bullet->Update();
+									BulletFlag = true;
+									mBulletCoolTime = BULLETTIME;
+									//printf("弾発射");
+								}
+								else if (BulletFlag == true)
+								{
+									//球を発射します
+									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
+									bullet->Set(0.1f, 1.5f);
+									bullet->Position(CVector(3.0f, 1.0f, 0.0f)* mMatrix);
+									bullet->Rotation(mRotation + CVector(0.0f, -8.0f, 0.0f));
+									bullet->Update();
+									BulletFlag = false ;
+									mBulletCoolTime = BULLETTIME;
+									//printf("弾発射");
+								}
+								
 							}
 							//弾が撃てるぐらいの距離にいるとき
 							if (mWarpTime <= 0)

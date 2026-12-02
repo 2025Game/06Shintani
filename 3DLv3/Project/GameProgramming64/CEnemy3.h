@@ -48,7 +48,7 @@ private:
 
 	bool BulletFlag = false;//弾を出したときにフラグを操作する
 	bool ExplotionFrag = false;//爆発フラグ
-	int BulletCoolTime = 0;
+	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;
 
