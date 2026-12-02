@@ -22,7 +22,6 @@ public:
 
 private:
 	CModel mBackGround;//背景モデル
-	CModelX mPlayer;
 	CColliderMesh mColliderMesh;//メッシュコライダ
 	static CUi* spUi;	//UIクラスのポインタ
 	int mTime=1; //経過時間(フレーム)

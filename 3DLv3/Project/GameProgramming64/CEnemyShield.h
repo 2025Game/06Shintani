@@ -22,7 +22,10 @@ public:
 	void Collision();
 
 	void Render() override;
+	//ダメージ処理
 	void EnemyDamage(int hp) override;
+	//モデルロード
+	static void LoadModel();
 private:
 
 	//モデルのインスタンス

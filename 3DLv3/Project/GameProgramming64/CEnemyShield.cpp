@@ -16,20 +16,7 @@ CEnemyShield::CEnemyShield(CCharacter3* parent)
 	//親のポインタを保存
 	SetParent(parent);
 	
-	//モデルデータがなければ読み込み
-	if (msModel.Triangles().empty())
-	{
-		msModel.Load(MODEL_SHIELD);
-	}
-	if (msModelYellow.Triangles().empty())
-	{
-		msModelYellow.Load(MODEL_SHIELDYELLOW);
-		
-	}
-	if (msModelRed.Triangles().empty())
-	{
-		msModelRed.Load(MODEL_SHIELDRED);
-	}
+	
 	//モデルポインタの設定
 	CCharacter3::mpModel = &msModel;
 	mScale = CVector(10.00f, 10.00f, 10.00f);
@@ -202,4 +189,22 @@ void CEnemyShield::Collision()
 	//衝突処理を実行
 	CCollisionManager::Instance()->Collision(&mCollider[5], COLLISIONRANGE);
 	
+}
+
+void CEnemyShield::LoadModel()
+{
+	//モデルデータがなければ読み込み
+	if (msModel.Triangles().empty())
+	{
+		msModel.Load(MODEL_SHIELD);
+	}
+	if (msModelYellow.Triangles().empty())
+	{
+		msModelYellow.Load(MODEL_SHIELDYELLOW);
+
+	}
+	if (msModelRed.Triangles().empty())
+	{
+		msModelRed.Load(MODEL_SHIELDRED);
+	}
 }

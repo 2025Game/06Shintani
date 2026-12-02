@@ -11,11 +11,7 @@ Warp::Warp(EEnemyType type)
 	:gatetime(0)
 	,mEnemyType(type)
 {
-	//モデルデータがなければ読み込み
-	if (msModel.Triangles().empty())
-	{
-		msModel.Load(MODEL_WARP);
-	}
+	
 	//モデルポインタの設定
 	mpModel = &msModel;
 	
@@ -125,4 +121,13 @@ void Warp::Update()
 	
 	CTransform::Update();
 	mRotation = mRotation + (CVector(0.0f, 0.0f, 1.0f));
+}
+
+void Warp::LoadModel()
+{
+	//モデルデータがなければ読み込み
+	if (msModel.Triangles().empty())
+	{
+		msModel.Load(MODEL_WARP);
+	}
 }

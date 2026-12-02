@@ -34,8 +34,10 @@ public:
 	
 	//プレイヤーのポインタの取得
 	static CPlayer* Instance();
-
+	//デバフ処理
 	void Debuff()override;
+	//モデルロード
+	static void LoadModel();
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持

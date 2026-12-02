@@ -23,7 +23,8 @@ public:
 	Warp(EEnemyType type);
 	//更新
 	void Update();
-	
+	//モデルロード
+	static void LoadModel();
 private:
 	
 	//モデルのインスタンス

@@ -30,8 +30,12 @@ public:
 	void Init(CModelX* model);
 
 	void Render() override;
+	//ダメージ処理
 	void EnemyDamage(int hp) override;
+	//デバフ処理
 	void Debuff()override;
+	//モデルロード
+	static void LoadModel();
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持

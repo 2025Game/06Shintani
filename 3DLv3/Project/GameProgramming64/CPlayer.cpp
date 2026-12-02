@@ -21,11 +21,7 @@ CPlayer::CPlayer()
 	//, mColliderCapsule3(this, &mMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 0.4f)
 	, mPlayerRenge(this, &mMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 20.0f)
 {
-	//モデルデータがなければ読み込み
-	if (msModel.Triangles().empty())
-	{
-		msModel.Load(MODEL_PATH);
-	}
+	
 	//モデルポインタの設定
 	CCharacter3::mpModel = &msModel;
 	mScale = CVector(0.20f, 0.20f, 0.20f);
@@ -327,4 +323,12 @@ void CPlayer::Debuff()
 {
 	printf("プレイヤーがデバフを受けた");
 	CGameScene::Ui()->DebuffFrag(true);
+}
+void CPlayer::LoadModel()
+{
+	//モデルデータがなければ読み込み
+	if (msModel.Triangles().empty())
+	{
+		msModel.Load(MODEL_PATH);
+	}
 }

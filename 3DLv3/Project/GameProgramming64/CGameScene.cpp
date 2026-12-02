@@ -33,10 +33,30 @@ CUi* CGameScene::Ui()
 
 void CGameScene::Load()
 {
+	/*
+	モデルの読み込み
+	*/
 	//背景データの読み込み
 	mBackGround.Load(MODEL_BACKGROUND);
-	//Xファイルの読み込み
-	mPlayer.Load(MODEL_FILE);
+	//プレイヤーモデルの読み込み
+	CPlayer::LoadModel();
+	//エネミーモデルの読み込み
+	CEnemy1::LoadModel();
+	CEnemy2::LoadModel();
+	CEnemy3::LoadModel();
+	CEnemy4::LoadModel();
+	CEnemy5::LoadModel();
+	//弾モデルの読み込み
+	CBullet::LoadModel();
+	CEnemyBullet::LoadModel();
+	//シールドモデルの読み込み
+	CEnemyShield::LoadModel();
+	//ワープの読み込み
+	Warp::LoadModel();
+	/*
+	モデルの読み込み終了
+	*/
+
 	spUi = new CUi();	//UIクラスの生成
 	//キャラのインスタンス作成
 	CCharacter3* character = new CCharacter3();
@@ -48,6 +68,9 @@ void CGameScene::Load()
 	character->Model(&mBackGround);
 	mColliderMesh.Set(nullptr, nullptr, &mBackGround);
 	
+	
+
+
 	//CXCharacter* shield = new CEnemyShield(nullptr);
 	//shield->Position(CVector(0.0f, 10.0f, -30.0f));
 

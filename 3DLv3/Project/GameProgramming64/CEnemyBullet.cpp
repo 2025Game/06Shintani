@@ -64,12 +64,7 @@ CEnemyBullet::CEnemyBullet(EBulletType type)
 	if (type == EBulletType::ENORMAL)
 	{
 		//通常の弾のモデルを呼ぶ
-		//モデルデータがなければ読み込み
-		if (msModel.Triangles().empty())
-		{
-			msModel.Load(MODEL_BULLET);
-
-		}
+		
 		//モデルポインタの設定
 		mpModel = &msModel;
 		//弾のタイプを設定
@@ -78,11 +73,7 @@ CEnemyBullet::CEnemyBullet(EBulletType type)
 	if (type == EBulletType::EDEBUFF)
 	{
 		//デバフの弾のモデルを呼ぶ
-		//モデルデータがなければ読み込み
-		if (msDebuffModel.Triangles().empty())
-		{
-			msDebuffModel.Load(MODEL_DEBUFF_BULLET);
-		}
+		
 		//モデルポインタの設定
 		mpModel = &msDebuffModel;
 		//弾のタイプを設定
@@ -143,4 +134,18 @@ void CEnemyBullet::Collision()
 	mColliderCapsule1.ChangePriority();
 	//衝突処理を実行
 	CCollisionManager::Instance()->Collision(&mColliderCapsule1, COLLISIONRANGE);
+}
+
+void CEnemyBullet::LoadModel()
+{
+	//モデルデータがなければ読み込み
+	if (msModel.Triangles().empty())
+	{
+		msModel.Load(MODEL_BULLET);
+	}
+	//モデルデータがなければ読み込み
+	if (msDebuffModel.Triangles().empty())
+	{
+		msDebuffModel.Load(MODEL_DEBUFF_BULLET);
+	}
 }

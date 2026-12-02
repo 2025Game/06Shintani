@@ -46,11 +46,7 @@ CBullet::CBullet()
 	: mLife(100)
 	, mColliderCapsule1(this, &mMatrix, CVector(0.0f, 1.0f, -1.05f), CVector(0.0f, 1.0f, 1.05f), 0.3f)
 {
-	//モデルデータがなければ読み込み
-	if (msModel.Triangles().empty())
-	{
-		msModel.Load(MODEL_BULLET);
-	}
+	
 	//モデルポインタの設定
 	mpModel = &msModel;
 	Tag(ETag::EBULLET);
@@ -106,4 +102,12 @@ void CBullet::Collision()
 	mColliderCapsule1.ChangePriority();
 	//衝突処理を実行
 	CCollisionManager::Instance()->Collision(&mColliderCapsule1, COLLISIONRANGE);
+}
+void CBullet::LoadModel()
+{
+	//モデルデータがなければ読み込み
+	if (msModel.Triangles().empty())
+	{
+		msModel.Load(MODEL_BULLET);
+	}
 }

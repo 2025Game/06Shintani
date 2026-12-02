@@ -17,11 +17,7 @@ CEnemy5::CEnemy5(const CVector& pos, const CVector& rot, const CVector& scale)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
 	, mHp(3)
 {
-	//モデルデータがなければ読み込み
-	if (msModel.Triangles().empty())
-	{
-		msModel.Load(MODEL_PATH);
-	}
+	
 	//モデルポインタの設定
 	CCharacter3::mpModel = &msModel;
 	mScale = CVector(1.00f, 1.00f, 1.00f);
@@ -201,7 +197,7 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 					mRotation = mRotation + CVector(1.0f, 0.0f, 0.0f);
 				}
 
-				//Z軸のずれが30.0未満の時
+				//Z軸のずれが30.0以上の時
 				if (0.0f < dz && dz > 30.0f)
 				{
 					//機体前方へ移動する
@@ -261,31 +257,6 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 
 
 		}
-		else
-		{
-			//カプセルとカプセルの衝突判定
-			if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
-			{
-				/*
-				//衝突している場合、プレイヤーの位置を調整する
-				mPosition = CVector() * mMatrix + adjust;
-				//親子関係がある場合
-				if (m->Parent() && m->Parent()->Parent())
-				{
-					//親のローカル座標へ変換
-					mPosition = mPosition * m->Parent()->Parent()->CombinedMatrix().Inverse();
-				}
-
-				//行列の更新
-				CTransform::Update();
-				*/
-
-			}
-		}
-
-
-
-
 
 
 	}
@@ -363,3 +334,11 @@ void CEnemy5::Debuff()
 	printf("Enemy5がデバフを受けた");
 }
 
+void CEnemy5::LoadModel()
+{
+	//モデルデータがなければ読み込み
+	if (msModel.Triangles().empty())
+	{
+		msModel.Load(MODEL_PATH);
+	}
+}

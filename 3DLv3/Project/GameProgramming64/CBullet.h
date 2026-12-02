@@ -28,6 +28,8 @@ public:
 	void Update();
 	//描画
 	//void Render();
+	//モデルロード
+	static void LoadModel();
 private:
 	//コライダ
 	CCollider mCollider;
