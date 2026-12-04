@@ -118,7 +118,7 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 		//カプセルとカプセルの衝突判定
 		if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
 		{
-
+			/*
 			if (m->Tag() != ETag::EATTACKRANGE)
 			{
 				if (o->Tag() == ETag::EBULLET)
@@ -128,6 +128,7 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 				}
 
 			}
+			*/
 
 			//相手のタグがプレイヤーかつ自分のタグが索敵範囲の時
 			if ((o->Tag() == ETag::EPLAYER && m->Tag() == ETag::EATTACKRANGE))

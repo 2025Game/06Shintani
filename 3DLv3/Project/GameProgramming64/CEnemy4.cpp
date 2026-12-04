@@ -132,7 +132,7 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 		//カプセルとカプセルの衝突判定
 		if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
 		{
-
+			/*
 			if (m->Tag() != ETag::EATTACKRANGE)
 			{
 				if (o->Tag() == ETag::EBULLET)
@@ -143,6 +143,7 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 				}
 
 			}
+			*/
 
 
 

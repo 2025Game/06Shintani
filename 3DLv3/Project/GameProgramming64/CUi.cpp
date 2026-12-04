@@ -122,6 +122,11 @@ void CUi::Update()
 			PlayerDebuffFrag = false;
 		}
 	}
+
+	if (mEnemy >= 0)
+	{
+		//TODO ƒ{ƒX‚ğo‚·
+	}
 }
 void CUi::DebuffFrag(bool frag)
 {

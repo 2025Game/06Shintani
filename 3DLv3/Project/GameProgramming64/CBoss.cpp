@@ -1,7 +1,7 @@
 #include"CBoss.h"
 //#define GRAVITY 0.0625f//重力
-#define VELOCITY 0.01f	//速度
-#define BULLETTIME 60 //弾のクールタイム
+#define VELOCITY 0.03f	//速度
+#define BULLETTIME 20 //弾のクールタイム
 #define _USE_MATH_DEFINES
 #include<math.h>
 //ラジアンを度数に変換するための定数
@@ -13,7 +13,8 @@ const float RAD_TO_DEG = 180.0f / (float)M_PI;
 CModel CBoss::msModel;
 
 CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
-	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 2.0f, 5.0f), CVector(0.0f, 3.0f, -8.0f), 2.0f)
+	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 1.0f, 20.0f), CVector(0.0f, 0.0f, -20.0f), 3.0f)
+	, mColliderCapsule2(this, &mCombinedMatrix, CVector(21.0f, 1.0f, 4.0f), CVector(-21.0f, 0.0f, 4.0f), 3.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
 	, mHp(3)
 {
@@ -29,6 +30,7 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	//タグの設定
 	Tag(ETag::EENEMY);
 	mColliderCapsule1.Tag(ETag::EENEMY);
+	mColliderCapsule2.Tag(ETag::EENEMY);
 	mAttackRenge.Tag(ETag::EATTACKRANGE);
 	//目標地点の設定
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
@@ -37,9 +39,10 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 
 CBoss::~CBoss()
 {
-	CGameScene::Ui()->Score(500);
+	CGameScene::Ui()->Score(10000);
+	//TODO CLEAR処理を入れる
 	//倒すべき敵の数を１減らす
-	CGameScene::Ui()->EnemyCount(1);
+	//CGameScene::Ui()->EnemyCount(1);
 }
 
 void CBoss::Update()
@@ -79,6 +82,7 @@ void CBoss::Update()
 	CTransform::Update();
 	//カプセルコライダの更新
 	mColliderCapsule1.Update();
+	mColliderCapsule2.Update();
 	mAttackRenge.Update();
 
 
@@ -130,7 +134,7 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 		//カプセルとカプセルの衝突判定
 		if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
 		{
-
+			/*
 			if (m->Tag() != ETag::EATTACKRANGE)
 			{
 				if (o->Tag() == ETag::EBULLET)
@@ -141,7 +145,7 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 				}
 
 			}
-
+			*/
 
 
 
@@ -180,23 +184,23 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 				if (dx > margin)
 				{
 					//左へ回転
-					mRotation = mRotation + CVector(0.0f, 1.0f, 0.0f);
+					mRotation = mRotation + CVector(0.0f, 0.4f, 0.0f);
 				}
 				else if (dx < -margin)
 				{
 					// //右へ回転
-					mRotation = mRotation + CVector(0.0f, -1.0f, 0.0f);
+					mRotation = mRotation + CVector(0.0f, -0.4f, 0.0f);
 				}
 				//上下方向へ回転
 				if (dy > margin)
 				{
 					//上へ回転
-					mRotation = mRotation + CVector(-1.0f, 0.0f, 0.0f);
+					mRotation = mRotation + CVector(-0.4f, 0.0f, 0.0f);
 				}
 				else if (dy < -margin)
 				{
 					//下へ回転
-					mRotation = mRotation + CVector(1.0f, 0.0f, 0.0f);
+					mRotation = mRotation + CVector(0.4f, 0.0f, 0.0f);
 				}
 
 				//Z軸のずれが30.0以上の時
@@ -207,13 +211,13 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 				}
 
 				//X軸のずれが2.0未満
-				if (-2.0f < dx && dx < 2.0f)
+				if (-4.0f < dx && dx < 4.0f)
 				{
 					//Y軸のずれが2.0未満
-					if (-2.0f < dy && dy < 2.0f)
+					if (-4.0f < dy && dy < 4.0f)
 					{
 						//Z軸のずれが40.0未満
-						if (0.0f < dz && dz < 40.0f)
+						if (0.0f < dz && dz < 60.0f)
 						{
 							if (mBulletCoolTime <= 0)
 							{
@@ -234,16 +238,17 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 				}
 				CTransform::Update();//行列更新
 
-				//プレイヤーが存在しているとき
-				if (player != nullptr)
-				{
-					//プレイヤーの座標を取得する
-					mPoint = player->Position();
-				}
-				else
-				{
-					mPoint = mPoint * CMatrix().RotateY(45);
-				}
+					//プレイヤーが存在しているとき
+					if (player != nullptr)
+					{
+						//プレイヤーの座標を取得する
+						mPoint = player->Position();
+					}
+					else
+					{
+						mPoint = mPoint * CMatrix().RotateY(45);
+					}
+			
 
 				//プレイヤーを追いかける
 
@@ -303,6 +308,11 @@ void CBoss::Collision()
 	CCollisionManager::Instance()->Collision(&mColliderCapsule1, COLLISIONRANGE);
 
 	//コライダの優先度変更
+	mColliderCapsule2.ChangePriority();
+	//衝突処理を実行
+	CCollisionManager::Instance()->Collision(&mColliderCapsule2, COLLISIONRANGE);
+
+	//コライダの優先度変更
 	mAttackRenge.ChangePriority();
 	//衝突処理を実行
 	CCollisionManager::Instance()->Collision(&mAttackRenge, COLLISIONRANGE);
@@ -326,7 +336,7 @@ void CBoss::EnemyDamage(int hp)
 void CBoss::Debuff()
 {
 	//TODO デバフ内容を書く
-	printf("Enemy1がデバフを受けた");
+	printf("Bossがデバフを受けた");
 }
 
 void CBoss::LoadModel()

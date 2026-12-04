@@ -130,6 +130,7 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 		if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
 		{
 
+			/*
 			if (m->Tag() != ETag::EATTACKRANGE)
 			{
 				if (o->Tag() == ETag::EBULLET)
@@ -139,6 +140,7 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 				}
 
 			}
+			*/
 
 
 
