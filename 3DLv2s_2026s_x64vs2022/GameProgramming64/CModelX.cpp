@@ -542,10 +542,8 @@ CSkinWeights::CSkinWeights(CModelX* model)
 	{
 		printf("%d %f\n", mpIndex[i], mpWeight[i]);
 	}
-	for (int i = 0; i < 16; i++)
-	{
-		mOffset.Print();
-	}
+	mOffset.Print();
+
 #endif // DEBUG
 }
 
