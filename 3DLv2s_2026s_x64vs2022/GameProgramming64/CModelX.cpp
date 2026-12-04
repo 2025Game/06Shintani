@@ -35,6 +35,10 @@ CModelX::~CModelX()
 	{
 		delete mFrame[0];
 	}
+	for (size_t i = 0; i < mAnimationSet.size(); i++)
+	{
+		delete mAnimationSet[i];
+	}
 }
 CModelX::CModelX()
 	:mpPointer(nullptr)
@@ -77,11 +81,9 @@ void CModelX::Load(const char* file)
 			new CModelXFrame(this);
 		}
 		//単語がAnimationSetの場合
-		if (strcmp(mToken, "AnimationSet") == 0)
+		else if (strcmp(mToken, "AnimationSet") == 0)
 		{
-			printf("%s ", mToken);//AnimationSet出力
-			GetToken();//Frame名を取得
-			printf("%s\n", mToken);//AnimationSet名を出力
+			new CAnimationSet(this);
 		}
 	}
 	fclose(fp);//ファイルをクローズする
@@ -552,4 +554,39 @@ CSkinWeights::~CSkinWeights()
 	SAFE_DELETE_ARRAY(mpFrameName);
 	SAFE_DELETE_ARRAY(mpIndex);
 	SAFE_DELETE_ARRAY(mpWeight);
+}
+
+/*
+CAnimationSet
+*/
+
+CAnimationSet::CAnimationSet(CModelX* model)
+	:mpName(nullptr)
+{
+	model->mAnimationSet.push_back(this);
+	model->GetToken();//Animation Name
+	//アニメーションセット名を退避
+	mpName = new char[strlen(model->Token()) + 1];
+	strcpy(mpName, model->Token());
+	model->GetToken();//{
+	while (!model->EOT())
+	{
+		model->GetToken();//}or Animation
+		if (strchr(model->Token(), '}')) break;
+		if (strcmp(model->Token(), "Animation") == 0)
+		{
+			//とりあえず読み飛ばし
+			model->SkipNode();
+		}
+	}
+
+	//デバッグバージョンのみ有効
+#ifdef _DEBUG
+	printf("AnimationSet:%s\n",mpName);
+#endif // DEBUG
+}
+
+CAnimationSet::~CAnimationSet()
+{
+	SAFE_DELETE_ARRAY(mpName);
 }
