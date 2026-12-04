@@ -52,8 +52,8 @@ CPlayer::CPlayer()
 	spInstance = this;
 	//マウスを非表示にする
 	mInput.MouseShowCursor(false);
-	//CGameScene::Ui()->Hp(MAX_HP);
-	//CGameScene::Ui()->Shield(MAX_SHIELD);
+	CGameScene::Ui()->SetHp(EHpType::PLAYER_HP,MAX_HP);
+	CGameScene::Ui()->SetPlayerShield(MAX_SHIELD);
 }
 
 void CPlayer::Update()

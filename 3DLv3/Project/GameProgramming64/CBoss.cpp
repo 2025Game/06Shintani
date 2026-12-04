@@ -34,7 +34,7 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	mAttackRenge.Tag(ETag::EATTACKRANGE);
 	//–Ú•W’n“_‚ÌÝ’è
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
-
+	CGameScene::Ui()->SetHp(EHpType::BOSS_HP, 100);
 }
 
 CBoss::~CBoss()

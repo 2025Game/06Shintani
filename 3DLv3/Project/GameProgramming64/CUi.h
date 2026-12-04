@@ -5,6 +5,11 @@
 * CUi
 * ユーザーインタフェースクラス
 */
+enum class EHpType
+{
+	PLAYER_HP,
+	BOSS_HP,
+};
 class CUi
 {
 public:
@@ -25,10 +30,14 @@ public:
 	void EnemyCount(int enemy);
 	//プレイヤーのHPダメージ処理
 	void HpDamage(int damage);
-	//現在のHPを返す
-	int Hp();
+	//HPをセットする
+	void SetHp(EHpType type,int hp);
+	//現在のプレイヤーのHPを返す
+	int PlayerHp();
 	//プレイヤーのシールドダメージ処理
 	void ShieldDamage(int damage);
+	//プレイヤーのシールドをセットする
+	void SetPlayerShield(int shield);
 	//現在のシールドを返す
 	int Shield();
 	//現在のデバフフラグを返す
@@ -48,11 +57,14 @@ private:
 	float mPosZ;	//高度　Z回転値
 
 	int mEnemy;	//敵の数
-	int mHp;//HP実数
-	float mViewHp;//UI用のHP
-	int mShield;//シールド
-	float mViewShield;//UI用のシールド
+	int mPlayerHp;//プレイヤーのHP実数
+	int mMaxPlayerHp;//プレイヤーの最大HP
+	float mViewPlayerHp;//プレイヤーのUI用のHP
+	int mPlayerShield;//プレイヤーのシールド実数
+	int mMaxPlayerShield;//プレイヤーの最大HP
+	float mViewPlayerShield;//プレイヤーのUI用のシールド
 	int mBossHp;//ボスHP実数
+	int mMaxBossHp;//ボスの最大HP
 	float mViewBossHp;//UI用のボスHP
 	int mTime;	//経過時間(フレーム)
 	int mMin;//経過時間(分)
