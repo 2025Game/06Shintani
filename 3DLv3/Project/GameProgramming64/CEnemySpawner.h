@@ -15,9 +15,12 @@ public:
 	static CEnemySpawner* Instance();
 	//敵をスポーンさせる
 	void Spawn();
+	//スポーンフラグのセット
+	void SetSpawnFrag(bool frag);
 private:
 	//スポナーのインスタンス
 	static CEnemySpawner* mpInstance;
+	bool mSpawnFrag;
 	int Time;//スポーン間隔
 	
 };

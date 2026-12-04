@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "CUi.h"
 #include "CCamera.h"
+#include"CWarp.h"
+#include"CEnemySpawner.h"
 #define HP_UI "UI\\HPUI.png"
 #define SCORE_UI "UI\\ScoreUI.png"
 #define SKILL_UI "UI\\SkillUI.png"
@@ -123,9 +125,20 @@ void CUi::Update()
 		}
 	}
 
-	if (mEnemy >= 0)
+	if (mEnemy <= 0)
 	{
-		//TODO ボスを出す
+		static bool BossFlag = false;
+		if (!BossFlag)
+		{
+			CWarp* warp = new CWarp(EEnemyType::BOSS);
+			warp->Scale(CVector(5.0f, 5.0f, 5.0f));
+			warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
+			CVector warpPos = warp->Position();
+			CEnemySpawner::Instance()->SetSpawnFrag(true);
+			BossFlag = true;
+			//TODO ボスを出す
+		}
+		
 	}
 }
 void CUi::DebuffFrag(bool frag)

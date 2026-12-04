@@ -28,9 +28,13 @@ void CEnemySpawner::Update()
 {
 	if (Time <= 0)
 	{
-		Spawn();
-		Time = SPAWNTIME;
-		//printf("敵がスポーンした");
+		if (mSpawnFrag == false)
+		{
+			Spawn();
+			Time = SPAWNTIME;
+			//printf("敵がスポーンした");
+		}
+		
 	}
 
 	Time--;
@@ -96,5 +100,10 @@ void CEnemySpawner::Spawn()
 		//printf("Enemy5が呼ばれた:%d\n",r);
 	}
 	
+}
+
+void CEnemySpawner::SetSpawnFrag(bool frag)
+{
+	mSpawnFrag = frag;
 }
 

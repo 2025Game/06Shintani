@@ -200,7 +200,7 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 				else if (dy < -margin)
 				{
 					//‰º‚Ö‰ñ“]
-					mRotation = mRotation + CVector(0.4f, 0.0f, 0.0f);
+					mRotation = mRotation + CVector(0.5f, 0.0f, 0.0f);
 				}
 
 				//ZŽ²‚Ì‚¸‚ê‚ª30.0ˆÈã‚ÌŽž

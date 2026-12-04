@@ -23,9 +23,19 @@ void CWarp::Update()
 	{
 		if (GATE_TIME >= gatetime)
 		{
-			//ゲートが最大まで開いていなかったら広げる
-			mScale = mScale + CVector(0.05f, 0.05f, 0.05f);
-			gatetime++;
+			if (mEnemyType==EEnemyType::BOSS)
+			{
+				//ゲートが最大まで開いていなかったら広げる
+				mScale = mScale + CVector(0.3f, 0.3f, 0.3f);
+				gatetime++;
+			}
+			else
+			{
+				//ゲートが最大まで開いていなかったら広げる
+				mScale = mScale + CVector(0.05f, 0.05f, 0.05f);
+				gatetime++;
+			}
+			
 
 		}
 		else
@@ -76,7 +86,8 @@ void CWarp::Update()
 			}
 			case EEnemyType::BOSS:
 			{
-
+				CBoss* enemy = new CBoss(CVector(0.0f, 0.0f, 0.0f));
+				enemy->Position(mPosition);
 				MaxGateFrag = true;
 				gatetime = 0;
 				break;
@@ -105,18 +116,37 @@ void CWarp::Update()
 		}
 		if (GateIdleFrag == true)
 		{
-			//ゲートが最大まで開いたら閉じて消えるようにする
-			if (GATE_TIME / 2.1 >= gatetime)
+			if (mEnemyType == EEnemyType::BOSS)
 			{
-				//ゲートが最大まで開いていなかったら広げる
-				mScale = mScale + CVector(-0.2f, -0.2f, -0.2f);
-				gatetime++;
+				//ゲートが最大まで開いたら閉じて消えるようにする
+				if (GATE_TIME / 4.2 >= gatetime)
+				{
+					//ゲートが最大まで開いていなかったら広げる
+					mScale = mScale + CVector(-1.0f, -1.0f, -1.0f);
+					gatetime++;
 
+				}
+				else
+				{
+					mEnabled = false;
+				}
 			}
 			else
 			{
-				mEnabled = false;
+				//ゲートが最大まで開いたら閉じて消えるようにする
+				if (GATE_TIME / 2.1 >= gatetime)
+				{
+					//ゲートが最大まで開いていなかったら広げる
+					mScale = mScale + CVector(-0.2f, -0.2f, -0.2f);
+					gatetime++;
+
+				}
+				else
+				{
+					mEnabled = false;
+				}
 			}
+			
 		}
 		
 	}

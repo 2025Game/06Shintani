@@ -25,6 +25,7 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 			{
 				//“G‚ÆÕ“Ë‚µ‚Ä‚¢‚é‚Í–³Œø‚É‚·‚é
 				printf("’e‚ª“–‚½‚Á‚½");
+				CGameScene::Ui()->Score(100);
 				o->Parent()->EnemyDamage(1);
 				
 				mEnabled = false;
@@ -33,6 +34,7 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 			{
 				//“G‚ÆÕ“Ë‚µ‚Ä‚¢‚é‚Í–³Œø‚É‚·‚é
 				printf("’e‚ª“–‚½‚Á‚½");
+				CGameScene::Ui()->Score(50);
 				o->Parent()->EnemyDamage(1);
 				mEnabled = false;
 			}
