@@ -101,27 +101,27 @@ void CPlayer::Update()
 	//左クリックで弾発射
 	if (mInput.Key(VK_LBUTTON))
 	{
-		if (BulletCoolTime <= 0)
+		if (mBulletCoolTime <= 0)
 		{
-			if (BulletFlag == false)
+			if (mBulletFlag == false)
 			{
 				CBullet* bullet = new CBullet();
 				bullet->Set(0.1f, 1.5f);
 				bullet->Position(CVector(1.5f, -3.0f, 35.0f) * mMatrix);
 				bullet->Rotation(mRotation);
 				bullet->Update();
-				BulletFlag = true;
-				BulletCoolTime = 20;
+				mBulletFlag = true;
+				mBulletCoolTime = 20;
 			}
-			else if (BulletFlag == true)
+			else if (mBulletFlag == true)
 			{
 				CBullet* bullet = new CBullet();
 				bullet->Set(0.1f, 1.5f);
 				bullet->Position(CVector(-1.5f, -3.0f, 35.0f) * mMatrix);
 				bullet->Rotation(mRotation);
 				bullet->Update();
-				BulletFlag = false;
-				BulletCoolTime = 20;
+				mBulletFlag = false;
+				mBulletCoolTime = 20;
 			}
 
 			//CApplication::TaskManager()->Add(bullet);
@@ -136,7 +136,7 @@ void CPlayer::Update()
 	}
 	*/
 	//弾のクールタイム
-	BulletCoolTime--;
+	mBulletCoolTime--;
 
 	
 	//UI設定

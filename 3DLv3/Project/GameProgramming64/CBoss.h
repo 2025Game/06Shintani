@@ -44,7 +44,7 @@ private:
 	CColliderCapsule mAttackRenge;//攻撃範囲のコライダ
 	CInput mInput;
 
-	bool BulletFlag = false;//弾を出したときにフラグを操作する
+	bool mBulletFlag = false;//弾を出したときにフラグを操作する
 	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;

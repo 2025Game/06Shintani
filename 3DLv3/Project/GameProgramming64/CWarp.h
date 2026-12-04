@@ -32,11 +32,11 @@ private:
 	static CModel msModel;
 	EEnemyType mEnemyType;
 	//ゲートの時間
-	int gatetime;
+	int mGateTime;
 	//ゲートが最大まで開いたかを確認する
-	bool MaxGateFrag = false;
+	bool mMaxGateFrag = false;
 	//最大まで開いた後しばらく開いたままにするフラグ
-	bool GateIdleFrag = false;
+	bool mGateIdleFrag = false;
 };
 #endif // ! WARP_H
 

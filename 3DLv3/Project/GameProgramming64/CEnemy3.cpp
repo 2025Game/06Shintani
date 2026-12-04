@@ -96,7 +96,7 @@ void CEnemy3::Update()
 	if (mHp <= 0)
 	{
 		CGameScene::Ui()->Score(500);
-		ExplotionFrag = true;
+		mExplotionFrag = true;
 		new CEffect(mPosition, 50.0f, 50.0f, "Effect\\exp.tga", 4, 4, 2);
 		
 	}
@@ -203,7 +203,7 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 								CGameScene::Ui()->ShieldDamage(1);
 							}
 
-							ExplotionFrag = true;
+							mExplotionFrag = true;
 							new CEffect(m->Parent()->Position(), 50.0f, 50.0f, "Effect\\exp.tga", 4, 4, 2);
 							
 						}
@@ -237,7 +237,7 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 
 	
 	//自分のコライダがスフィアで爆発フラグがtrueの時
-	if (m->Type() == CCollider::EType::ESPHERE && ExplotionFrag == true)
+	if (m->Type() == CCollider::EType::ESPHERE && mExplotionFrag == true)
 	{
 		if (CCollider::Collision(m, o))
 		{

@@ -52,6 +52,8 @@ private:
 	float mViewHp;//UI用のHP
 	int mShield;//シールド
 	float mViewShield;//UI用のシールド
+	int mBossHp;//ボスHP実数
+	float mViewBossHp;//UI用のボスHP
 	int mTime;	//経過時間(フレーム)
 	int mMin;//経過時間(分)
 	int mSec1;//経過時間(秒1桁目)
@@ -59,8 +61,8 @@ private:
 	int mScore; //スコア
 	int mDebuffTime;//デバフ時間
 	int mDebuffFrashTime;//点滅時間
-	bool PlayerDebuffFrag = false;//プレイヤーのデバフフラグ
-	bool DebuffTimeFrag = false;//デバフUIの点滅時間用
+	bool mPlayerDebuffFrag = false;//プレイヤーのデバフフラグ
+	bool mDebuffTimeFrag = false;//デバフUIの点滅時間用
 	CFont mFont;
 	CFont mSfFont;//SFフォント
 	CTexture mHpUI;//HPUI

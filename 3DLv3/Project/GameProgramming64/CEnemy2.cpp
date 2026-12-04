@@ -257,7 +257,7 @@ void CEnemy2::Collision(CCollider* m, CCollider* o)
 						{
 							if (mBulletCoolTime <= 0)
 							{
-								if (BulletFlag == false)
+								if (mBulletFlag == false)
 								{
 									//‹…‚ð”­ŽË‚µ‚Ü‚·
 									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
@@ -265,11 +265,11 @@ void CEnemy2::Collision(CCollider* m, CCollider* o)
 									bullet->Position(CVector(-16.0f, 3.0f, -5.0f)* mMatrix);
 									bullet->Rotation(mRotation+CVector(0.0f,8.0f,0.0f));
 									bullet->Update();
-									BulletFlag = true;
+									mBulletFlag = true;
 									mBulletCoolTime = BULLETTIME;
 									//printf("’e”­ŽË");
 								}
-								else if (BulletFlag == true)
+								else if (mBulletFlag == true)
 								{
 									//‹…‚ð”­ŽË‚µ‚Ü‚·
 									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
@@ -277,7 +277,7 @@ void CEnemy2::Collision(CCollider* m, CCollider* o)
 									bullet->Position(CVector(13.0f, 3.0f, -5.0f) * mMatrix);
 									bullet->Rotation(mRotation + CVector(0.0f, -8.0f, 0.0f));
 									bullet->Update();
-									BulletFlag = false;
+									mBulletFlag = false;
 									mBulletCoolTime = BULLETTIME;
 									//printf("’e”­ŽË");
 								}

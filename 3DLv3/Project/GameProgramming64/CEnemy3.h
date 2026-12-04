@@ -46,8 +46,8 @@ private:
 	CCollider mExplotionRenge;//爆発範囲のコライダ
 	CInput mInput;
 
-	bool BulletFlag = false;//弾を出したときにフラグを操作する
-	bool ExplotionFrag = false;//爆発フラグ
+	bool mBulletFlag = false;//弾を出したときにフラグを操作する
+	bool mExplotionFrag = false;//爆発フラグ
 	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;

@@ -52,8 +52,8 @@ private:
 	CColliderCapsule mPlayerRenge;//範囲のコライダ
 	CInput mInput;
 
-	bool BulletFlag = false;//弾を出したときにフラグを操作する
-	int BulletCoolTime = 0;
+	bool mBulletFlag = false;//弾を出したときにフラグを操作する
+	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;
 	//プレイヤーのインスタンス

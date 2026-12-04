@@ -9,7 +9,7 @@ CEnemySpawner* CEnemySpawner::mpInstance = nullptr;
 
 
 CEnemySpawner::CEnemySpawner()
-	:Time(SPAWNTIME)
+	:mTime(SPAWNTIME)
 {
 	
 }
@@ -26,18 +26,18 @@ CEnemySpawner * CEnemySpawner::Instance()
 
 void CEnemySpawner::Update()
 {
-	if (Time <= 0)
+	if (mTime <= 0)
 	{
 		if (mSpawnFrag == false)
 		{
 			Spawn();
-			Time = SPAWNTIME;
+			mTime = SPAWNTIME;
 			//printf("“G‚ªƒXƒ|[ƒ“‚µ‚½");
 		}
 		
 	}
 
-	Time--;
+	mTime--;
 }
 
 void CEnemySpawner::Spawn()

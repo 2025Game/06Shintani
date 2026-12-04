@@ -21,7 +21,7 @@ private:
 	//スポナーのインスタンス
 	static CEnemySpawner* mpInstance;
 	bool mSpawnFrag;
-	int Time;//スポーン間隔
+	int mTime;//スポーン間隔
 	
 };
 
