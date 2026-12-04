@@ -1,0 +1,50 @@
+# Blender 5.1.1 MTL File: 'None'
+# www.blender.org
+
+newmtl Material.002
+Ns 1000.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.800000 0.800000 0.800000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Boss/TexturesCom_SolarCells_512_metallic.png
+
+newmtl Material.007
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Boss/vaisseau_color.png
+
+newmtl Material.009
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.800000 0.800000 0.800000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Boss/propulseur.png
+
+newmtl Material.011
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Boss/TexturesCom_SolarCells_512_albedo.png
+map_Ns Boss/TexturesCom_SolarCells_512_roughness.png
+map_Ke Boss/TexturesCom_SolarCells_512_metallic.png
+map_refl Boss/TexturesCom_SolarCells_512_metallic.png
+map_Bump -bm 1.000000 Boss/TexturesCom_SolarCells_512_normal.png

@@ -12,6 +12,7 @@
 #include"CEnemy3.h"
 #include"CEnemy4.h"
 #include"CEnemy5.h"
+#include"CBoss.h"
 #include"CEnemySpawner.h"
 #include"CWarp.h"
 #include"CEnemyShield.h"
@@ -46,6 +47,7 @@ void CGameScene::Load()
 	CEnemy3::LoadModel();
 	CEnemy4::LoadModel();
 	CEnemy5::LoadModel();
+	CBoss::LoadModel();
 	//弾モデルの読み込み
 	CBullet::LoadModel();
 	CEnemyBullet::LoadModel();
@@ -86,11 +88,14 @@ void CGameScene::Load()
 	//CCharacter3* enemy3 = new CEnemy3(CVector(0.0f, 0.0f, 0.0f));
 	//enemy3->Position(CVector(0.0f, 10.0f, -30.0f));
 	//エネミー4のインスタンスを生成
-	CCharacter3* enemy4 = new CEnemy4(CVector(0.0f, 0.0f, 0.0f));
-	enemy4->Position(CVector(0.0f, 10.0f, -30.0f));
+	//CCharacter3* enemy4 = new CEnemy4(CVector(0.0f, 0.0f, 0.0f));
+	//enemy4->Position(CVector(0.0f, 10.0f, -30.0f));
     //エネミー5のインスタンスを生成
 	//CCharacter3* enemy5 = new CEnemy5(CVector(0.0f, 0.0f, 0.0f));
 	//enemy5->Position(CVector(0.0f, 10.0f, -30.0f));
+	//Bossのインスタンスを生成
+	CCharacter3* boss = new CBoss(CVector(0.0f, 0.0f, 0.0f));
+	boss->Position(CVector(0.0f, 10.0f, -30.0f));
 	//Warp* warp = new Warp(EEnemyType::ENEMY1);
 	//warp->Scale(CVector(0.1f, 0.1f, 0.1f));
 	//warp->Position(CVector(0.0f, 10.0f, -30.0f));

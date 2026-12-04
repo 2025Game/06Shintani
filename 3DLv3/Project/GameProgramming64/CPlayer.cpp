@@ -43,8 +43,8 @@ CPlayer::CPlayer()
 	//カメラの親をプレイヤーにする
 	CCamera::Instance()->SetParent(this);
 	//タグの設定
-	Tag(ETag::EPLAYER);
-	mColliderCapsule1.Tag(ETag::EPLAYER);
+	Tag(ETag::EENEMY);
+	mColliderCapsule1.Tag(ETag::EENEMY);
 	//mColliderCapsule2.Tag(ETag::EPLAYER);
 	//mColliderCapsule3.Tag(ETag::EPLAYER);
 	mPlayerRenge.Tag(ETag::EPLAYERRANGE);

@@ -1,0 +1,57 @@
+#pragma once
+#ifndef CBOSS_E
+#define CBOSS_E
+
+#include "CXCharacter.h"
+#include"CColliderLine.h"
+#include"CCollisionManager.h"
+#include"CState.h"
+#include"CColliderCapsule.h"
+#include"CInput.h"
+#include"CEnemyBullet.h"
+#include"CGameScene.h"
+#include"CPlayer.h"
+
+class CBoss :public CCharacter3
+{
+public:
+	CBoss(const CVector& pos, const CVector& rot = CVector(), const CVector& scale = CVector(2.5f, 2.5f, 2.5f));
+	~CBoss();
+	void Update() override;
+	//衝突処理
+	//Collision(コライダ１,コライダ２)
+	void Collision(CCollider* m, CCollider* o);
+	//衝突処理
+	void Collision();
+
+	const CMatrix& FrameCombinedMatrix(const char* name);
+
+	void Init(CModelX* model);
+
+	void Render() override;
+	//ダメージ処理
+	void EnemyDamage(int hp) override;
+	//デバフ処理
+	void Debuff()override;
+	//モデルロード
+	static void LoadModel();
+private:
+	CColliderLine mColliderLine;
+	//EState mState;//状態の保持
+	CState* mpState;//状態待機
+	CColliderCapsule mColliderCapsule1;//カプセルコライダ
+
+	CColliderCapsule mAttackRenge;//攻撃範囲のコライダ
+	CInput mInput;
+
+	bool BulletFlag = false;//弾を出したときにフラグを操作する
+	int mBulletCoolTime = 0;
+	//モデルのインスタンス
+	static CModel msModel;
+
+	int mHp;//HP
+
+	CVector mPoint;	//目標地点
+
+};
+#endif // !CBOSS_E

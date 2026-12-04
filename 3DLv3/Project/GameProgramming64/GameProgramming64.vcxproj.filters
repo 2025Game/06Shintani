@@ -264,6 +264,9 @@
     <ClCompile Include="CEnemy5.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy5</Filter>
     </ClCompile>
+    <ClCompile Include="CBoss.cpp">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -463,6 +466,9 @@
     </ClInclude>
     <ClInclude Include="CEnemy5.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy5</Filter>
+    </ClInclude>
+    <ClInclude Include="CBoss.h">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
