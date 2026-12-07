@@ -2,6 +2,7 @@
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.03f	//速度
 #define BULLETTIME 20 //弾のクールタイム
+#define HP 100
 #define _USE_MATH_DEFINES
 #include<math.h>
 //ラジアンを度数に変換するための定数
@@ -16,7 +17,7 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 1.0f, 20.0f), CVector(0.0f, 0.0f, -20.0f), 3.0f)
 	, mColliderCapsule2(this, &mCombinedMatrix, CVector(21.0f, 1.0f, 4.0f), CVector(-21.0f, 0.0f, 4.0f), 3.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
-	, mHp(3)
+	, mHp(HP)
 {
 
 	//モデルポインタの設定
@@ -28,13 +29,13 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	//mpState->Start(this);
 	//mState = mpState->State();
 	//タグの設定
-	Tag(ETag::EENEMY);
+	Tag(ETag::EBOSS);
 	mColliderCapsule1.Tag(ETag::EENEMY);
 	mColliderCapsule2.Tag(ETag::EENEMY);
 	mAttackRenge.Tag(ETag::EATTACKRANGE);
 	//目標地点の設定
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
-	CGameScene::Ui()->SetHp(EHpType::BOSS_HP, 100);
+	CGameScene::Ui()->SetHp(EHpType::BOSS_HP, HP);
 }
 
 CBoss::~CBoss()

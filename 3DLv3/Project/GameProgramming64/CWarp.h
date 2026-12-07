@@ -37,6 +37,7 @@ private:
 	bool mMaxGateFrag = false;
 	//最大まで開いた後しばらく開いたままにするフラグ
 	bool mGateIdleFrag = false;
+	
 };
 #endif // ! WARP_H
 

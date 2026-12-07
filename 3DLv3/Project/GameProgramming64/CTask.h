@@ -9,6 +9,7 @@ enum class ETag
 {
 	ENOME,//未設定
 	EPLAYER,//プレイヤー
+	EBOSS,//ボス
 	EBULLET,//弾
 	EENEMY,//敵
 	EENEMYBULLET,//敵の弾

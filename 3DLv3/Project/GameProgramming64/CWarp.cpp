@@ -120,11 +120,10 @@ void CWarp::Update()
 			{
 				//ゲートが最大まで開いたら閉じて消えるようにする
 				if (GATE_TIME / 4.2 >= mGateTime)
-				{
-					//ゲートが最大まで開いていなかったら広げる
+					{
+					//ゲートを閉じる
 					mScale = mScale + CVector(-1.0f, -1.0f, -1.0f);
 					mGateTime++;
-
 				}
 				else
 				{
@@ -136,7 +135,7 @@ void CWarp::Update()
 				//ゲートが最大まで開いたら閉じて消えるようにする
 				if (GATE_TIME / 2.1 >= mGateTime)
 				{
-					//ゲートが最大まで開いていなかったら広げる
+					//ゲートを閉じる
 					mScale = mScale + CVector(-0.2f, -0.2f, -0.2f);
 					mGateTime++;
 
@@ -163,3 +162,4 @@ void CWarp::LoadModel()
 		msModel.Load(MODEL_WARP);
 	}
 }
+

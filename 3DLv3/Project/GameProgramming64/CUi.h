@@ -28,8 +28,8 @@ public:
 	void Update();
 	//Enemy(倒すべき敵の残り数)
 	void EnemyCount(int enemy);
-	//プレイヤーのHPダメージ処理
-	void HpDamage(int damage);
+	//HPダメージ処理
+	void HpDamage(EHpType type,int damage);
 	//HPをセットする
 	void SetHp(EHpType type,int hp);
 	//現在のプレイヤーのHPを返す
@@ -57,24 +57,33 @@ private:
 	float mPosZ;	//高度　Z回転値
 
 	int mEnemy;	//敵の数
+
 	int mPlayerHp;//プレイヤーのHP実数
 	int mMaxPlayerHp;//プレイヤーの最大HP
 	float mViewPlayerHp;//プレイヤーのUI用のHP
 	int mPlayerShield;//プレイヤーのシールド実数
 	int mMaxPlayerShield;//プレイヤーの最大HP
 	float mViewPlayerShield;//プレイヤーのUI用のシールド
+
 	int mBossHp;//ボスHP実数
 	int mMaxBossHp;//ボスの最大HP
 	float mViewBossHp;//UI用のボスHP
+
 	int mTime;	//経過時間(フレーム)
 	int mMin;//経過時間(分)
 	int mSec1;//経過時間(秒1桁目)
 	int mSec2;//経過時間(秒2桁目)
+
 	int mScore; //スコア
+
 	int mDebuffTime;//デバフ時間
 	int mDebuffFrashTime;//点滅時間
 	bool mPlayerDebuffFrag = false;//プレイヤーのデバフフラグ
 	bool mDebuffTimeFrag = false;//デバフUIの点滅時間用
+
+	bool mBossFrag = false;//ボス出現フラグ
+	bool mBossHpStopFrag = false;//ボス登場時のHP演出のストップ
+
 	CFont mFont;
 	CFont mSfFont;//SFフォント
 	CTexture mHpUI;//HPUI

@@ -9,9 +9,8 @@
 #define TIME_UI "UI\\TimeUI.png"
 #define DEBUFF_UI "UI\\DebuffUI.png"
 #define HP_UI_SPPED 0.02f//ダメージを食らった時のHPUIの減少スピード
-#define MAX_ENEMYCOUNT 10//何体倒せばボスが出るか
+#define MAX_ENEMYCOUNT 1//何体倒せばボスが出るか
 #define DEBBUF_TIME 300//デバフ時間
-
 CUi::CUi()
 	: mTime(0)
 	, mDebuffFrashTime(0)
@@ -27,7 +26,7 @@ CUi::CUi()
 	, mViewPlayerShield(0)
 	, mEnemy(MAX_ENEMYCOUNT)
 	, mBossHp(0)
-	, mMaxBossHp(0)
+	, mMaxBossHp(100)
 	, mViewBossHp(0)
 	, mScore(0)
 	, mPosX(0.0f)
@@ -49,14 +48,27 @@ void CUi::EnemyCount(int enemy)
 	mEnemy -= enemy;
 }
 
-void CUi::HpDamage(int damage)
+void CUi::HpDamage(EHpType type,int damage)
 {
-	printf("ダメージを食らった");
-	mPlayerHp -= damage;
-	if (mPlayerHp < 0)
+	
+	if (type == EHpType::PLAYER_HP)
 	{
-		mPlayerHp = 0;
+		printf("ダメージを食らった");
+		mPlayerHp -= damage;
+		if (mPlayerHp < 0)
+		{
+			mPlayerHp = 0;
+		}
 	}
+	if (type == EHpType::BOSS_HP)
+	{
+		mBossHp -= damage;
+		if (mBossHp < 0)
+		{
+			mPlayerHp = 0;
+		}
+	}
+	
 }
 
 void CUi::SetHp( EHpType type,int hp)
@@ -69,9 +81,9 @@ void CUi::SetHp( EHpType type,int hp)
 	}
 	if (type == EHpType::BOSS_HP)
 	{
-		mBossHp = hp;
+		//mBossHp = hp;
 		mMaxBossHp = hp;
-		mViewBossHp = hp;
+		//mViewBossHp = hp;
 	}
 	
 }
@@ -133,7 +145,7 @@ void CUi::Update()
 	//ボスのHP
 	if (mViewBossHp > mBossHp)
 	{
-		mViewBossHp -= HP_UI_SPPED;
+		mViewBossHp -= HP_UI_SPPED*3;
 
 		if (mViewBossHp < mBossHp)
 		{
@@ -164,16 +176,15 @@ void CUi::Update()
 
 	if (mEnemy <= 0)
 	{
-		static bool BossFlag = false;
-		if (!BossFlag)
+		
+		if (mBossFrag==false)
 		{
-			CWarp* warp = new CWarp(EEnemyType::BOSS);
+			CWarp*warp= new CWarp(EEnemyType::BOSS);
 			warp->Scale(CVector(5.0f, 5.0f, 5.0f));
 			warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
 			CVector warpPos = warp->Position();
 			CEnemySpawner::Instance()->SetSpawnFrag(true);
-			BossFlag = true;
-			//TODO ボスを出す
+			mBossFrag = true;
 		}
 		
 	}
@@ -242,19 +253,87 @@ void CUi::Render()
 
 	glEnd();
 
-	//ボス
-	glBegin(GL_QUADS);
-	float boss_hp_x = 250.0f;
-	float boss_hp_y = 500.0f;
+	if (mBossFrag == true)
+	{
+		if (mViewBossHp <= mMaxBossHp)
+		{
+			if (mBossHpStopFrag == false)
+			{
+				mViewBossHp += 0.5;
+			}
 
-	float boss_hp_width = 300.0f;
-	float boss_hp_height = 15.0f;
-	glVertex2f(boss_hp_x, boss_hp_y);
-	glVertex2f(boss_hp_x + boss_hp_width, boss_hp_y);
-	glVertex2f(boss_hp_x + boss_hp_width, boss_hp_y + boss_hp_height);
-	glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+		}
+		else
+		{
+			if (mBossHpStopFrag == false)
+			{
+				mBossHp = mMaxBossHp;
+				mBossHpStopFrag = true;
+			}
 
-	glEnd();
+		}
+
+		//ボスのHPUI
+		glBegin(GL_QUADS);
+		float boss_hp_x = 250.0f;
+		float boss_hp_y = 500.0f;
+
+		float boss_hp_width = 300.0f;
+		float boss_hp_height = 15.0f;
+		glVertex2f(boss_hp_x, boss_hp_y);
+		glVertex2f(boss_hp_x + boss_hp_width, boss_hp_y);
+		glVertex2f(boss_hp_x + boss_hp_width, boss_hp_y + boss_hp_height);
+		glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+
+		glEnd();
+		//ボスのHP減少UI
+		float view_boss_hp_rate = mViewBossHp / mMaxBossHp;
+
+		// 色をオレンジ色にする
+		glColor4f(1.0f, 0.5f, 0.0f, 1.0f);
+
+		glBegin(GL_QUADS);
+
+		glVertex2f(boss_hp_x, boss_hp_y);
+		glVertex2f(boss_hp_x + boss_hp_width * view_boss_hp_rate, boss_hp_y);
+		glVertex2f(boss_hp_x + boss_hp_width * view_boss_hp_rate, boss_hp_y + boss_hp_height);
+		glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+
+		glEnd();
+		// 色を緑にする
+		glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+		// ボスのHPによって色変更
+		if (boss_hp_rate > 0.7f)
+		{
+			glColor3f(0.0f, 1.0f, 0.0f); // 緑
+		}
+		else if (boss_hp_rate > 0.3f)
+		{
+			glColor3f(1.0f, 1.0f, 0.0f); // 黄
+		}
+		else
+		{
+			glColor3f(1.0f, 0.0f, 0.0f); // 赤
+		}
+		// HPバー描画
+		glBegin(GL_QUADS);
+
+		glVertex2f(boss_hp_x, boss_hp_y);
+		glVertex2f(boss_hp_x + boss_hp_width * boss_hp_rate, boss_hp_y);
+		glVertex2f(boss_hp_x + boss_hp_width * boss_hp_rate, boss_hp_y + boss_hp_height);
+		glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+
+		glEnd();
+		// 色を白にする
+		glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+
+		//ボスの名前UIの表示
+		//文字列の設定
+		sprintf(buf, "BOSS:ADOON");
+		//文字列の描画
+		mFont.Draw(340, 530, 7, 14, buf);
+		glEnd();
+	}
 
 	//プレイヤーのシールドの耐久値減少用UI
 	float view_shield_rate = mViewPlayerShield / mMaxPlayerShield;
@@ -286,20 +365,7 @@ void CUi::Render()
 
 	glEnd();
 
-	//ボス
-	float view_boss_hp_rate = mViewBossHp / mMaxBossHp;
-
-	// 色をオレンジ色にする
-	glColor4f(1.0f, 0.5f, 0.0f, 1.0f);
-
-	glBegin(GL_QUADS);
-
-	glVertex2f(boss_hp_x, boss_hp_y);
-	glVertex2f(boss_hp_x + boss_hp_width * view_boss_hp_rate, boss_hp_y);
-	glVertex2f(boss_hp_x + boss_hp_width * view_boss_hp_rate, boss_hp_y + boss_hp_height);
-	glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
-
-	glEnd();
+	
 	// プレイヤーのシールドバー描画
 	// 色を青にする
 	glColor4f(0.0f, 1.0f, 1.0f, 1.0f);
@@ -336,33 +402,12 @@ void CUi::Render()
 
 	glEnd();
 
-	// 色を緑にする
-	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-	// ボスのHPによって色変更
-	if (boss_hp_rate > 0.7f)
-	{
-		glColor3f(0.0f, 1.0f, 0.0f); // 緑
-	}
-	else if (boss_hp_rate > 0.3f)
-	{
-		glColor3f(1.0f, 1.0f, 0.0f); // 黄
-	}
-	else
-	{
-		glColor3f(1.0f, 0.0f, 0.0f); // 赤
-	}
-	// HPバー描画
-	glBegin(GL_QUADS);
-
-	glVertex2f(boss_hp_x, boss_hp_y);
-	glVertex2f(boss_hp_x + boss_hp_width * boss_hp_rate, boss_hp_y);
-	glVertex2f(boss_hp_x + boss_hp_width * boss_hp_rate, boss_hp_y + boss_hp_height);
-	glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
-
-	glEnd();
+	
 
 	// 色を白にする
 	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+
+	
 	//デバフUIの表示
 
 	if (mPlayerDebuffFrag == true)

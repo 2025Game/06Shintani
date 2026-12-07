@@ -39,7 +39,7 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 			if (CGameScene::Ui()->Shield() <= 0)
 			{
 				//残っているシールドが０以下だったらHPを減らす
-				CGameScene::Ui()->HpDamage(1);
+				CGameScene::Ui()->HpDamage(EHpType::PLAYER_HP,1);
 			}
 			else
 			{
