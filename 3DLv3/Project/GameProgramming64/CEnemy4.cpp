@@ -1,7 +1,7 @@
 #include"CEnemy4.h"
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.1f	//速度
-#define BULLETTIME 45 //弾のクールタイム
+#define BULLET_TIME 45 //弾のクールタイム
 #define WARP_TIME 300 //ワープ間隔
 #define _USE_MATH_DEFINES
 #include<math.h>
@@ -84,13 +84,8 @@ void CEnemy4::Update()
 	mAttackRenge.Update();
 
 
-	/*
-	else
-	{
-		//撃ってなかったらクールタイムをなくす
-		BulletCoolTime = 0;
-	}
-	*/
+	
+	
 	//弾のクールタイム
 	mBulletCoolTime--;
 	
@@ -232,7 +227,7 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 									bullet->Rotation(mRotation + CVector(0.0f, 8.0f, 0.0f));
 									bullet->Update();
 									mBulletFlag = true;
-									mBulletCoolTime = BULLETTIME;
+									mBulletCoolTime = BULLET_TIME;
 									//printf("弾発射");
 								}
 								else if (mBulletFlag == true)
@@ -244,7 +239,7 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 									bullet->Rotation(mRotation + CVector(0.0f, -8.0f, 0.0f));
 									bullet->Update();
 									mBulletFlag = false ;
-									mBulletCoolTime = BULLETTIME;
+									mBulletCoolTime = BULLET_TIME;
 									//printf("弾発射");
 								}
 								

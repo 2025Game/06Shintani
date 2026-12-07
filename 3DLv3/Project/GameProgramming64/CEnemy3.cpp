@@ -1,7 +1,7 @@
 #include"CEnemy3.h"
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.03f	//速度
-#define BULLETTIME 60 //弾のクールタイム
+#define BULLET_TIME 60 //弾のクールタイム
 #define _USE_MATH_DEFINES
 #include<math.h>
 //ラジアンを度数に変換するための定数
@@ -82,13 +82,6 @@ void CEnemy3::Update()
 	mAttackRenge.Update();
 
 
-	/*
-	else
-	{
-		//撃ってなかったらクールタイムをなくす
-		BulletCoolTime = 0;
-	}
-	*/
 	//弾のクールタイム
 	mBulletCoolTime--;
 

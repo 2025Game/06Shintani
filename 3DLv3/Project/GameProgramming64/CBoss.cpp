@@ -1,8 +1,9 @@
 #include"CBoss.h"
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.03f	//速度
-#define BULLETTIME 20 //弾のクールタイム
+#define BULLET_TIME 20 //弾のクールタイム
 #define HP 100
+#define SKILL_TIME 180
 #define _USE_MATH_DEFINES
 #include<math.h>
 //ラジアンを度数に変換するための定数
@@ -16,8 +17,9 @@ CModel CBoss::msModel;
 CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 1.0f, 20.0f), CVector(0.0f, 0.0f, -20.0f), 3.0f)
 	, mColliderCapsule2(this, &mCombinedMatrix, CVector(21.0f, 1.0f, 4.0f), CVector(-21.0f, 0.0f, 4.0f), 3.0f)
-	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
+	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 40.0f)
 	, mHp(HP)
+	, mSkillTime(0)
 {
 
 	//モデルポインタの設定
@@ -87,13 +89,7 @@ void CBoss::Update()
 	mAttackRenge.Update();
 
 
-	/*
-	else
-	{
-		//撃ってなかったらクールタイムをなくす
-		BulletCoolTime = 0;
-	}
-	*/
+	
 	//弾のクールタイム
 	mBulletCoolTime--;
 
@@ -103,7 +99,34 @@ void CBoss::Update()
 		mEnabled = false;
 	}
 
+	//技
+	
+	if (mSkillTime >= SKILL_TIME)
+	{
+		mSkillTime = 0;
+		int random= rand() % 4+1;//1～５の数をランダムに出す
 
+		if (random == 1)
+		{
+			//TODO 追従ミサイルを数発出す
+		}
+		else if (random == 2)
+		{
+			//TODO レーザーを出す
+		}
+		else if (random == 3)
+		{
+			//TODO 雑魚敵を呼び出す
+		}
+		else if (random == 4)
+		{
+			//TODO シールドを貼る
+		}
+		else
+		{
+			//無し
+		}
+	}
 }
 
 void CBoss::Collision(CCollider* m, CCollider* o)
@@ -168,7 +191,8 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 
 				//printf("攻撃する");
 					//printf("索敵範囲に入った");
-
+				//索敵範囲内にいるとき技のクールタイムをすすめる
+				mSkillTime++;
 					//プレイヤーのポインタが0以外の時
 				CPlayer* player = CPlayer::Instance();
 				//目標地点までのベクトルを求める
@@ -228,7 +252,7 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 								bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
 								bullet->Rotation(mRotation);
 								bullet->Update();
-								mBulletCoolTime = BULLETTIME;
+								mBulletCoolTime = BULLET_TIME;
 								//printf("弾発射");
 							}
 

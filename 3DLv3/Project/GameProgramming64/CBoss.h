@@ -50,7 +50,7 @@ private:
 	static CModel msModel;
 
 	int mHp;//HP
-
+	int mSkillTime;//技を繰り出すまでの時間
 	CVector mPoint;	//目標地点
 
 };
