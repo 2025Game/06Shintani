@@ -5,7 +5,6 @@
 #define MODEL_DEBUFF_BULLET "res\\Bullet\\EnemyDebuffBullet.obj","res\\Bullet\\EnemyDebuffBullet.mtl"
 #define MODEL_CHASE_BULLET "res\\Bullet\\EnemyChaseBullet.obj","res\\Bullet\\EnemyChaseBullet.mtl"
 #define BULLETHP 300 //’e‚Ì¶‘¶ŠÔ
-#define BULLETHP 300 //’e‚Ì¶‘¶ŠÔ
 #define VELOCITY 0.2f
 //Ã“Iƒƒ“ƒo•Ï”‚Ì’è’…
 CModel CEnemyBullet::msModel;
@@ -54,8 +53,6 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 		}
 	}
 
-
-	//}
 }
 
 CEnemyBullet::CEnemyBullet(EBulletType type)

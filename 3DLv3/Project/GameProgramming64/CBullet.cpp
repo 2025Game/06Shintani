@@ -83,7 +83,8 @@ void CBullet::Update() {
 		mPosition = mPosition + CVector(0.0f, 0.0f, 0.5f) * mMatrixRotate;;
 		mColliderCapsule1.Update();
 	}
-	else {
+	else 
+	{
 		//–³Œø‚É‚·‚é
 		mEnabled = false;
 	}

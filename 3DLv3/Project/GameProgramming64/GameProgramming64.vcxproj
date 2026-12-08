@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CAimLine.cpp" />
     <ClCompile Include="CApplication.cpp" />
     <ClCompile Include="CApplication3.cpp" />
     <ClCompile Include="CBillBoard.cpp" />
@@ -83,6 +84,7 @@
     <ClCompile Include="CWarp.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="CAimLine.h" />
     <ClInclude Include="CApplication.h" />
     <ClInclude Include="CApplication3.h" />
     <ClInclude Include="CBillBoard.h" />

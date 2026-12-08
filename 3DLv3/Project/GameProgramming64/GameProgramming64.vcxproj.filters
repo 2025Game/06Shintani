@@ -267,6 +267,9 @@
     <ClCompile Include="CEnemyBullet.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClCompile>
+    <ClCompile Include="CAimLine.cpp">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -469,6 +472,9 @@
     </ClInclude>
     <ClInclude Include="CEnemyBullet.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
+    </ClInclude>
+    <ClInclude Include="CAimLine.h">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

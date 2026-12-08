@@ -11,6 +11,7 @@
 #include"CEnemyBullet.h"
 #include"CGameScene.h"
 #include"CPlayer.h"
+#include"CAimLine.h"
 
 class CBoss :public CCharacter3
 {
@@ -37,6 +38,8 @@ public:
 	static void LoadModel();
 	//ミサイル
 	void Missile();
+	//レーザー
+	void Laser();
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -54,7 +57,7 @@ private:
 
 	int mHp;//HP
 	int mSkillTime;//技を繰り出すまでの時間
-	int mChaseTime;
+	int mChaseBulletTime;//次の追従弾までの時間
 	CVector mPoint;	//目標地点
 
 };

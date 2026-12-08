@@ -21,6 +21,7 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 40.0f)
 	, mHp(HP)
 	, mSkillTime(0)
+	, mChaseBulletTime(0)
 {
 
 	//モデルポインタの設定
@@ -39,6 +40,24 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	//目標地点の設定
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
 	CGameScene::Ui()->SetHp(EHpType::BOSS_HP, HP);
+	CAimLine* aim1 = new CAimLine(this);
+	aim1->Set(0.01f, 10.0f);
+	aim1->Position(CVector(0.0f, 0.0f, 50.0f) * mMatrix);
+	aim1->Rotation(mRotation);
+	aim1->Update();
+	aim1->Render();
+	CAimLine* aim2 = new CAimLine(this);
+	aim2->Set(0.01f, 10.0f);
+	aim2->Position(CVector(-20.0f, 0.0f, 72.0f) * mMatrix);
+	aim2->Rotation(mRotation + CVector(0.0f, -50.0f, 0.0f));
+	aim2->Update();
+	aim2->Render();
+	CAimLine* aim3 = new CAimLine(this);
+	aim3->Set(0.01f, 10.0f);
+	aim3->Position(CVector(20.0f, 0.0f, 72.0f) * mMatrix);
+	aim3->Rotation(mRotation + CVector(0.0f, 50.0f, 0.0f));
+	aim3->Update();
+	aim3->Render();
 }
 
 CBoss::~CBoss()
@@ -105,7 +124,7 @@ void CBoss::Update()
 	if (mSkillTime >= SKILL_TIME)
 	{
 		mSkillTime = 0;
-		int random= rand() % 1+1;//1～５の数をランダムに出す
+		int random= rand() % 1+2;//1～５の数をランダムに出す
 
 		if (random == 1)
 		{
@@ -115,6 +134,7 @@ void CBoss::Update()
 		else if (random == 2)
 		{
 			//TODO レーザーを出す
+			Laser();
 		}
 		else if (random == 3)
 		{
@@ -133,10 +153,10 @@ void CBoss::Update()
 	if (mChaseFrag == true)
 	{
 		//２発目を撃つ準備をする
-		mChaseTime++;
+		mChaseBulletTime++;
 	}
 	//１秒経ったら
-	if (mChaseTime >= 60)
+	if (mChaseBulletTime >= 60)
 	{
 		//２発目を撃つ
 		Missile();
@@ -192,7 +212,7 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 			{
 				//プレイヤーに近すぎるので
 				//機体を後方へ移動する
-				mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;
+				//mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;
 				//printf("攻撃しない");
 				return;
 			}
@@ -242,11 +262,16 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 					mRotation = mRotation + CVector(0.5f, 0.0f, 0.0f);
 				}
 
-				//Z軸のずれが30.0以上の時
-				if (0.0f < dz && dz > 30.0f)
+				//Z軸のずれが50.0以上の時
+				if (0.0f < dz && dz > 50.0f)
 				{
 					//機体前方へ移動する
 					mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
+				}
+
+				else if (0.0f < dz && dz < 40.0f)
+				{
+					mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;
 				}
 
 				//X軸のずれが2.0未満
@@ -450,9 +475,14 @@ void CBoss::Missile()
 		chasebullet4->Update();
 		//フラグをオンにする
 		mChaseFrag = false;
-		mChaseTime = 0;
+		mChaseBulletTime = 0;
 	}
 	
+}
+
+void CBoss::Laser()
+{
+
 }
 
 

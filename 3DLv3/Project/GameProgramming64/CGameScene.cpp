@@ -16,6 +16,8 @@
 #include"CEnemySpawner.h"
 #include"CWarp.h"
 #include"CEnemyShield.h"
+#include"CAimLine.h"
+
 //背景モデルデータの指定
 #define MODEL_BACKGROUND "res\\Stage\\SpaceStage1.obj", "res\\Stage\\SpaceStage1.mtl"
 //#define MODEL_BACKGROUND "res\\sky.obj", "res\\sky.mtl"
@@ -55,6 +57,8 @@ void CGameScene::Load()
 	CEnemyShield::LoadModel();
 	//ワープの読み込み
 	CWarp::LoadModel();
+	//予測線の読み込み
+	CAimLine::LoadModel();
 	/*
 	モデルの読み込み終了
 	*/
