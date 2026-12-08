@@ -3,9 +3,10 @@
 #define VELOCITY 0.03f	//速度
 #define BULLET_TIME 20 //弾のクールタイム
 #define HP 100
-#define SKILL_TIME 180
+#define SKILL_TIME 300
 #define _USE_MATH_DEFINES
 #include<math.h>
+
 //ラジアンを度数に変換するための定数
 const float RAD_TO_DEG = 180.0f / (float)M_PI;
 
@@ -104,11 +105,12 @@ void CBoss::Update()
 	if (mSkillTime >= SKILL_TIME)
 	{
 		mSkillTime = 0;
-		int random= rand() % 4+1;//1～５の数をランダムに出す
+		int random= rand() % 1+1;//1～５の数をランダムに出す
 
 		if (random == 1)
 		{
 			//TODO 追従ミサイルを数発出す
+			Missile();
 		}
 		else if (random == 2)
 		{
@@ -126,6 +128,18 @@ void CBoss::Update()
 		{
 			//無し
 		}
+	}
+	//１回目のミサイルが撃たれたことが確認出来たら
+	if (mChaseFrag == true)
+	{
+		//２発目を撃つ準備をする
+		mChaseTime++;
+	}
+	//１秒経ったら
+	if (mChaseTime >= 60)
+	{
+		//２発目を撃つ
+		Missile();
 	}
 }
 
@@ -247,12 +261,14 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 							if (mBulletCoolTime <= 0)
 							{
 								//球を発射します
+								/*
 								CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
 								bullet->Set(0.1f, 1.5f);
 								bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
 								bullet->Rotation(mRotation);
 								bullet->Update();
 								mBulletCoolTime = BULLET_TIME;
+								*/
 								//printf("弾発射");
 							}
 
@@ -371,6 +387,72 @@ void CBoss::LoadModel()
 	{
 		msModel.Load(MODEL_PATH);
 	}
+}
+
+void CBoss::Missile()
+{
+	if (mChaseFrag == false)
+	{
+		//球を発射します
+		//1発目
+		CEnemyBullet* chasebullet1 = new CEnemyBullet(EBulletType::ECHASE);
+		chasebullet1->Set(0.1f, 1.5f);
+		chasebullet1->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+		chasebullet1->Rotation(mRotation + CVector(-70.0f, 90.0f, 0.0f));
+		chasebullet1->Update();
+		//２発目
+		CEnemyBullet* chasebullet2 = new CEnemyBullet(EBulletType::ECHASE);
+		chasebullet2->Set(0.1f, 1.5f);
+		chasebullet2->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+		chasebullet2->Rotation(mRotation + CVector(-70.0f, -90.0f, 0.0f));
+		chasebullet2->Update();
+		//３発目
+		CEnemyBullet* chasebullet3 = new CEnemyBullet(EBulletType::ECHASE);
+		chasebullet3->Set(0.1f, 1.5f);
+		chasebullet3->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+		chasebullet3->Rotation(mRotation + CVector(-50.0f, 90.0f, 0.0f));
+		chasebullet3->Update();
+		//４発目
+		CEnemyBullet* chasebullet4 = new CEnemyBullet(EBulletType::ECHASE);
+		chasebullet4->Set(0.1f, 1.5f);
+		chasebullet4->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+		chasebullet4->Rotation(mRotation + CVector(-30.0f, -90.0f, 0.0f));
+		chasebullet4->Update();
+		//フラグをオンにする
+		mChaseFrag = true;
+	}
+	else
+	{
+		//球を発射します
+		//1発目
+		CEnemyBullet* chasebullet1 = new CEnemyBullet(EBulletType::ECHASE);
+		chasebullet1->Set(0.1f, 1.5f);
+		chasebullet1->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+		chasebullet1->Rotation(mRotation + CVector(-70.0f, 90.0f, 0.0f));
+		chasebullet1->Update();
+		//２発目
+		CEnemyBullet* chasebullet2 = new CEnemyBullet(EBulletType::ECHASE);
+		chasebullet2->Set(0.1f, 1.5f);
+		chasebullet2->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+		chasebullet2->Rotation(mRotation + CVector(-70.0f, -90.0f, 0.0f));
+		chasebullet2->Update();
+		//３発目
+		CEnemyBullet* chasebullet3 = new CEnemyBullet(EBulletType::ECHASE);
+		chasebullet3->Set(0.1f, 1.5f);
+		chasebullet3->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+		chasebullet3->Rotation(mRotation + CVector(-50.0f, 90.0f, 0.0f));
+		chasebullet3->Update();
+		//４発目
+		CEnemyBullet* chasebullet4 = new CEnemyBullet(EBulletType::ECHASE);
+		chasebullet4->Set(0.1f, 1.5f);
+		chasebullet4->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+		chasebullet4->Rotation(mRotation + CVector(-30.0f, -90.0f, 0.0f));
+		chasebullet4->Update();
+		//フラグをオンにする
+		mChaseFrag = false;
+		mChaseTime = 0;
+	}
+	
 }
 
 

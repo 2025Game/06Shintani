@@ -43,13 +43,16 @@ private:
 
 	//生存時間
 	int mLife;
-
+	//追従時間
+	int mChaseTime;
 	//三角形
 	CTriangle mT;
 
 	//モデルのインスタンス
 	static CModel msModel;
 	static CModel msDebuffModel;
+	static CModel msChaseModel;
+	CVector mPoint;	//目標地点
 	CColliderCapsule mColliderCapsule1;//カプセルコライダ
 };
 

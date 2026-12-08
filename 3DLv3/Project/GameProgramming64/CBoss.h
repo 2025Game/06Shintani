@@ -35,6 +35,8 @@ public:
 	void Debuff()override;
 	//モデルロード
 	static void LoadModel();
+	//ミサイル
+	void Missile();
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -45,12 +47,14 @@ private:
 	CInput mInput;
 
 	bool mBulletFlag = false;//弾を出したときにフラグを操作する
+	bool mChaseFrag = false;//追従弾を出たことを感知する
 	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;
 
 	int mHp;//HP
 	int mSkillTime;//技を繰り出すまでの時間
+	int mChaseTime;
 	CVector mPoint;	//目標地点
 
 };

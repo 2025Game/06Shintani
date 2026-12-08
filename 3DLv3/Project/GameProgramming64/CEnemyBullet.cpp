@@ -3,12 +3,14 @@
 
 #define MODEL_BULLET "res\\Bullet\\EnemyBullet.obj","res\\Bullet\\EnemyBullet.mtl"
 #define MODEL_DEBUFF_BULLET "res\\Bullet\\EnemyDebuffBullet.obj","res\\Bullet\\EnemyDebuffBullet.mtl"
+#define MODEL_CHASE_BULLET "res\\Bullet\\EnemyChaseBullet.obj","res\\Bullet\\EnemyChaseBullet.mtl"
 #define BULLETHP 300 //弾の生存時間
 #define BULLETHP 300 //弾の生存時間
 #define VELOCITY 0.2f
 //静的メンバ変数の定着
 CModel CEnemyBullet::msModel;
 CModel CEnemyBullet::msDebuffModel;
+CModel CEnemyBullet::msChaseModel;
 
 void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 {
@@ -58,6 +60,7 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 
 CEnemyBullet::CEnemyBullet(EBulletType type)
 	: mLife(BULLETHP)
+	, mChaseTime(0)
 	, mColliderCapsule1(this, &mMatrix, CVector(0.0f, 0.0f, 0.0f), CVector(0.0f, 0.0f, 0.01f), 0.5f)
 {
 	//指定した相手がこのタイプだったら
@@ -78,6 +81,17 @@ CEnemyBullet::CEnemyBullet(EBulletType type)
 		mpModel = &msDebuffModel;
 		//弾のタイプを設定
 		BulletType(EBulletType::EDEBUFF);
+	}
+	if (type == EBulletType::ECHASE)
+	{
+		//追従弾のモデルを呼ぶ
+
+		//モデルポインタの設定
+		mpModel = &msChaseModel;
+		//弾のタイプを設定
+		BulletType(EBulletType::ECHASE);
+		//追従弾は生存時間を少し伸ばす
+		mLife = BULLETHP*1.5;
 	}
 
 	Tag(ETag::EENEMYBULLET);
@@ -113,6 +127,70 @@ void CEnemyBullet::Update() {
 		//無効にする
 		mEnabled = false;
 	}
+
+	if (BulletType() == EBulletType::ECHASE)
+	{
+		mChaseTime++;
+		//１秒経ったら追従し始める
+		if (mChaseTime >= 60)
+		{
+			//４秒経ったら追従をやめる
+			if (mChaseTime <= 240)
+			{
+				//プレイヤーのポインタが0以外の時
+				CPlayer* player = CPlayer::Instance();
+				//目標地点までのベクトルを求める
+				CVector vp = mPoint - mPosition;
+
+				//左ベクトルとの内積を求める
+				float dx = vp.Dot(mMatrixRotate.VectorX());
+				//上ベクトルとの内積を求める
+				float dy = vp.Dot(mMatrixRotate.VectorY());
+				//前ベクトルとの内積を求める
+				float dz = vp.Dot(mMatrixRotate.VectorZ());
+				const float margin = 0.1f;
+				//左方向へ回転
+				if (dx > margin)
+				{
+					//左へ回転
+					mRotation = mRotation + CVector(0.0f, 2.0f, 0.0f);
+				}
+				else if (dx < -margin)
+				{
+					// //右へ回転
+					mRotation = mRotation + CVector(0.0f, -2.0f, 0.0f);
+				}
+				//上下方向へ回転
+				if (dy > margin)
+				{
+					//上へ回転
+					mRotation = mRotation + CVector(-2.0f, 0.0f, 0.0f);
+				}
+				else if (dy < -margin)
+				{
+					//下へ回転
+					mRotation = mRotation + CVector(2.0f, 0.0f, 0.0f);
+				}
+
+
+				CTransform::Update();//行列更新
+
+				//プレイヤーが存在しているとき
+				if (player != nullptr)
+				{
+					//プレイヤーの座標を取得する
+					mPoint = player->Position();
+				}
+				else
+				{
+					mPoint = mPoint * CMatrix().RotateY(45);
+				}
+				//プレイヤーを追いかける
+			}
+			
+		}
+		
+	}
 }
 
 //描画
@@ -147,5 +225,10 @@ void CEnemyBullet::LoadModel()
 	if (msDebuffModel.Triangles().empty())
 	{
 		msDebuffModel.Load(MODEL_DEBUFF_BULLET);
+	}
+	//モデルデータがなければ読み込み
+	if (msChaseModel.Triangles().empty())
+	{
+		msChaseModel.Load(MODEL_CHASE_BULLET);
 	}
 }

@@ -18,6 +18,7 @@ enum class EBulletType
 {
 	ENORMAL,//í èÌ
 	EDEBUFF,//ÉfÉoÉt
+	ECHASE,//í«è]
 };
 class CState
 {

@@ -228,9 +228,6 @@
     <ClCompile Include="CEnemy1.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
     </ClCompile>
-    <ClCompile Include="CEnemyBullet.cpp">
-      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
-    </ClCompile>
     <ClCompile Include="CEnemySpawner.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClCompile>
@@ -266,6 +263,9 @@
     </ClCompile>
     <ClCompile Include="CBoss.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="CEnemyBullet.cpp">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -431,9 +431,6 @@
     <ClInclude Include="CEnemy1.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
     </ClInclude>
-    <ClInclude Include="CEnemyBullet.h">
-      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Enemy1</Filter>
-    </ClInclude>
     <ClInclude Include="CEnemySpawner.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClInclude>
@@ -469,6 +466,9 @@
     </ClInclude>
     <ClInclude Include="CBoss.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="CEnemyBullet.h">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
