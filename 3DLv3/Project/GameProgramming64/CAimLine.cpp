@@ -11,6 +11,7 @@ CModel CAimLine::msModel;
 CAimLine::CAimLine(CCharacter3* parent)
 	: mLife(BULLETHP)
 	, mChaseTime(0)
+	, mBlinkTimer(0)
 {
 	//親のポインタを保存
 	SetParent(parent);
@@ -47,7 +48,7 @@ void CAimLine::Update()
 	//mPosition = mPosition + CVector(0.0f, 0.0f, 1.0f) * mMatrixRotate;
 	//生存時間の判定
 	if (mLife-- > 0) {
-		CTransform::Update();
+		//CTransform::Update();
 		//位置更新
 		//mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
 	}
@@ -56,22 +57,36 @@ void CAimLine::Update()
 		//無効にする
 		//mEnabled = false;
 	}
+	mBlinkTimer++;
+	if (mBlinkTimer >= 180)
+	{
+		if (mBlinkTimer % 10 == 0)
+		{
+			mVisible = !mVisible;
+		}
+	}
+	else
+	{
+		if (mBlinkTimer % 30 == 0)
+		{
+			mVisible = !mVisible;
+		}
+	}
 	
 }
 
 //描画
-/*
-void CBullet::Render()
-{
 
-	//DIFFUSE黄色設定
-	float c[] = { 1.0f, 1.0f, 0.0f, 1.0f };
-	glMaterialfv(GL_FRONT, GL_DIFFUSE, c);
-	//三角形描画
-	mT.Render(mMatrix);
-	//mCollider.Render();
+void CAimLine::Render()
+{
+	if (!mVisible)
+	{
+		return;
+	}
+
+	mpModel->Render(mMatrix);
 }
-*/
+
 
 void CAimLine::LoadModel()
 {

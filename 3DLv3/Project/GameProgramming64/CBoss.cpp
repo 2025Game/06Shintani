@@ -40,24 +40,7 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	//目標地点の設定
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
 	CGameScene::Ui()->SetHp(EHpType::BOSS_HP, HP);
-	CAimLine* aim1 = new CAimLine(this);
-	aim1->Set(0.01f, 10.0f);
-	aim1->Position(CVector(0.0f, 0.0f, 50.0f) * mMatrix);
-	aim1->Rotation(mRotation);
-	aim1->Update();
-	aim1->Render();
-	CAimLine* aim2 = new CAimLine(this);
-	aim2->Set(0.01f, 10.0f);
-	aim2->Position(CVector(-20.0f, 0.0f, 72.0f) * mMatrix);
-	aim2->Rotation(mRotation + CVector(0.0f, -50.0f, 0.0f));
-	aim2->Update();
-	aim2->Render();
-	CAimLine* aim3 = new CAimLine(this);
-	aim3->Set(0.01f, 10.0f);
-	aim3->Position(CVector(20.0f, 0.0f, 72.0f) * mMatrix);
-	aim3->Rotation(mRotation + CVector(0.0f, 50.0f, 0.0f));
-	aim3->Update();
-	aim3->Render();
+	
 }
 
 CBoss::~CBoss()
@@ -480,9 +463,30 @@ void CBoss::Missile()
 	
 }
 
+//レーザー
 void CBoss::Laser()
 {
 
+	CAimLine* aim1 = new CAimLine(this);
+	aim1->Set(0.01f, 10.0f);
+	aim1->Position(CVector(0.0f, 0.0f, 90.0f) * mMatrix);
+	aim1->Rotation(mRotation);
+	aim1->Update();
+	aim1->Render();
+	/*
+	CAimLine* aim2 = new CAimLine(this);
+	aim2->Set(0.01f, 10.0f);
+	aim2->Position(CVector(-20.0f, 0.0f, 72.0f) * mMatrix);
+	aim2->Rotation(mRotation + CVector(0.0f, -50.0f, 0.0f));
+	aim2->Update();
+	aim2->Render();
+	CAimLine* aim3 = new CAimLine(this);
+	aim3->Set(0.01f, 10.0f);
+	aim3->Position(CVector(20.0f, 0.0f, 72.0f) * mMatrix);
+	aim3->Rotation(mRotation + CVector(0.0f, 50.0f, 0.0f));
+	aim3->Update();
+	aim3->Render();
+	*/
 }
 
 

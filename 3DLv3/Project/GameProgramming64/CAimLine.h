@@ -24,7 +24,7 @@ public:
 	//更新
 	void Update();
 	//描画
-	//void Render();
+	void Render();
 	//モデルロード
 	static void LoadModel();
 private:
@@ -39,6 +39,8 @@ private:
 	//モデルのインスタンス
 	static CModel msModel;
 	CVector mPoint;	//目標地点
+	int mBlinkTimer = 0;
+	bool mVisible = true;
 };
 
 #endif
