@@ -11,8 +11,9 @@
 #include"CEnemyBullet.h"
 #include"CGameScene.h"
 #include"CPlayer.h"
-#include"CAimLine.h"
 
+
+class CAimLine;
 class CBoss :public CCharacter3
 {
 public:
@@ -38,8 +39,15 @@ public:
 	static void LoadModel();
 	//ミサイル
 	void Missile();
+	//予測線
+	void AimLine();
 	//レーザー
 	void Laser();
+	//インスタンスを取得
+	static CBoss* Instance();
+	//aimを返す
+	CAimLine* GetAimLine(int index);
+	
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -54,11 +62,11 @@ private:
 	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;
-
+	static CBoss* spBoss;	//Bossクラスのポインタ
 	int mHp;//HP
 	int mSkillTime;//技を繰り出すまでの時間
 	int mChaseBulletTime;//次の追従弾までの時間
 	CVector mPoint;	//目標地点
-
+	CAimLine *aim[3];
 };
 #endif // !CBOSS_E

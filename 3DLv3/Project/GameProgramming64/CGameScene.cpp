@@ -98,8 +98,9 @@ void CGameScene::Load()
 	//CCharacter3* enemy5 = new CEnemy5(CVector(0.0f, 0.0f, 0.0f));
 	//enemy5->Position(CVector(0.0f, 10.0f, -30.0f));
 	//Bossのインスタンスを生成
-	CCharacter3* boss = new CBoss(CVector(0.0f, 0.0f, 0.0f));
-	boss->Position(CVector(0.0f, 10.0f, -30.0f));
+	CBoss::Instance();
+	//CCharacter3* boss = new CBoss(CVector(0.0f, 0.0f, 0.0f));
+	//boss->Position(CVector(0.0f, 10.0f, -30.0f));
 	//Warp* warp = new Warp(EEnemyType::ENEMY1);
 	//warp->Scale(CVector(0.1f, 0.1f, 0.1f));
 	//warp->Position(CVector(0.0f, 10.0f, -30.0f));

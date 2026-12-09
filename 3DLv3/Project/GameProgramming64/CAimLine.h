@@ -8,12 +8,14 @@
 #include"CColliderCapsule.h"
 #include"CGameScene.h"
 #include"CPlayer.h"
+#include"CBoss.h"
 
 /*
 予測線クラス
 弾の予測線を出す
 */
-class CAimLine : public CCharacter3 {
+class CAimLine : public CCharacter3 
+{
 public:
 	
 	CAimLine(CCharacter3* parent);
@@ -27,6 +29,8 @@ public:
 	void Render();
 	//モデルロード
 	static void LoadModel();
+	//レーザーの予測線のフラグ操作
+	void SetBoolLaser(bool frag);
 private:
 
 	//生存時間
@@ -40,7 +44,8 @@ private:
 	static CModel msModel;
 	CVector mPoint;	//目標地点
 	int mBlinkTimer = 0;
-	bool mVisible = true;
+	bool mVisibleFrag = true;
+	bool mLaserFrag = false;
 };
 
 #endif

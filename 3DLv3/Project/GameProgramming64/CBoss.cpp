@@ -1,4 +1,5 @@
 #include"CBoss.h"
+#include"CAimLine.h"
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.03f	//速度
 #define BULLET_TIME 20 //弾のクールタイム
@@ -15,6 +16,21 @@ const float RAD_TO_DEG = 180.0f / (float)M_PI;
 //静的メンバ変数の定着
 CModel CBoss::msModel;
 
+CBoss* CBoss::spBoss = nullptr;
+
+CBoss* CBoss::Instance()
+{
+	if (spBoss == nullptr)
+	{
+		spBoss = new CBoss(CVector(0.0f, 10.0f, -30.0f));
+	}
+	return spBoss;	//インスタンスのポインタを返す
+}
+//aimを返す
+CAimLine* CBoss::GetAimLine(int index)
+{
+	return aim[index];
+}
 CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 1.0f, 20.0f), CVector(0.0f, 0.0f, -20.0f), 3.0f)
 	, mColliderCapsule2(this, &mCombinedMatrix, CVector(21.0f, 1.0f, 4.0f), CVector(-21.0f, 0.0f, 4.0f), 3.0f)
@@ -40,7 +56,25 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	//目標地点の設定
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
 	CGameScene::Ui()->SetHp(EHpType::BOSS_HP, HP);
-	
+	//レーザーの予測線を生成しておく
+	aim[0] = new CAimLine(this);
+	aim[0]->Position(CVector(0.0f, 0.0f, 50.0f) * mMatrix);
+	aim[0]->Rotation(mRotation);
+	aim[0]->Update();
+	//aim[0]->Render();
+
+	aim[1] = new CAimLine(this);
+	aim[1]->Position(CVector(-20.0f, 0.0f, 72.0f) * mMatrix);
+	aim[1]->Rotation(mRotation + CVector(0.0f, -50.0f, 0.0f));
+	aim[1]->Update();
+	//aim[1]->Render();
+
+	aim[2] = new CAimLine(this);
+	aim[2]->Position(CVector(20.0f, 0.0f, 72.0f) * mMatrix);
+	aim[2]->Rotation(mRotation + CVector(0.0f, 50.0f, 0.0f));
+	aim[2]->Update();
+	//aim[2]->Render();
+
 }
 
 CBoss::~CBoss()
@@ -117,7 +151,7 @@ void CBoss::Update()
 		else if (random == 2)
 		{
 			//TODO レーザーを出す
-			Laser();
+			AimLine();
 		}
 		else if (random == 3)
 		{
@@ -463,30 +497,18 @@ void CBoss::Missile()
 	
 }
 
-//レーザー
+//予測線
+void CBoss::AimLine()
+{
+	aim[0]->SetBoolLaser(true);
+	aim[1]->SetBoolLaser(true);
+	aim[2]->SetBoolLaser(true);
+}
+
 void CBoss::Laser()
 {
+	printf("レーザー発射");
 
-	CAimLine* aim1 = new CAimLine(this);
-	aim1->Set(0.01f, 10.0f);
-	aim1->Position(CVector(0.0f, 0.0f, 90.0f) * mMatrix);
-	aim1->Rotation(mRotation);
-	aim1->Update();
-	aim1->Render();
-	/*
-	CAimLine* aim2 = new CAimLine(this);
-	aim2->Set(0.01f, 10.0f);
-	aim2->Position(CVector(-20.0f, 0.0f, 72.0f) * mMatrix);
-	aim2->Rotation(mRotation + CVector(0.0f, -50.0f, 0.0f));
-	aim2->Update();
-	aim2->Render();
-	CAimLine* aim3 = new CAimLine(this);
-	aim3->Set(0.01f, 10.0f);
-	aim3->Position(CVector(20.0f, 0.0f, 72.0f) * mMatrix);
-	aim3->Rotation(mRotation + CVector(0.0f, 50.0f, 0.0f));
-	aim3->Update();
-	aim3->Render();
-	*/
 }
 
 

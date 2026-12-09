@@ -18,8 +18,9 @@ CAimLine::CAimLine(CCharacter3* parent)
 	//モデルポインタの設定
 	mpModel = &msModel;
 	
-
-	Tag(ETag::EENEMYBULLET);
+	//スケール設定
+	mScale = CVector(1.0f, 1.0f, 50.0f);
+	Tag(ETag::ENOME);
 }
 
 CAimLine::~CAimLine()
@@ -27,17 +28,6 @@ CAimLine::~CAimLine()
 
 }
 
-
-//幅と奥行きの設定
-//Set(幅, 奥行)
-void CAimLine::Set(float w, float d) {
-	//スケール設定
-	mScale = CVector(1.0f, 1.0f, 50.0f);
-	//三角形の頂点設定
-	mT.Vertex(CVector(w, 0.0f, 0.0f), CVector(0.0f, 0.0f, -d), CVector(-w, 0.0f, 0.0f));
-	//三角形の法線設定
-	mT.Normal(CVector(0.0f, 1.0f, 0.0f));
-}
 
 //更新
 void CAimLine::Update()
@@ -57,19 +47,42 @@ void CAimLine::Update()
 		//無効にする
 		//mEnabled = false;
 	}
-	mBlinkTimer++;
-	if (mBlinkTimer >= 180)
+	//ボスがレーザーを出そうとしたら
+	if (mLaserFrag == true)
 	{
+		//タイマーを進める
+		mBlinkTimer++;
+	}
+
+	//タイマーが5秒に達したら
+	if (mBlinkTimer >= 300)
+	{
+		//ビームを撃つことを親（ボス）に知らせ、予測線を非表示にする
+		//TODO ビームを撃つようボスに言う
+		//ビームを一回だけ撃たせたいので配列１だけ通す
+		if (this==CBoss::Instance()->GetAimLine(0))
+		{
+			CBoss::Instance()->Laser();
+		}
+		mBlinkTimer = 0;
+		mVisibleFrag = true;
+	}
+	//タイマーが3秒に達したら
+	else if (mBlinkTimer >= 180)
+	{
+		//10f毎に予測線を点滅させる
 		if (mBlinkTimer % 10 == 0)
 		{
-			mVisible = !mVisible;
+			mVisibleFrag = !mVisibleFrag;
 		}
 	}
-	else
+	//タイマーが3秒立つ前は
+	else if(mBlinkTimer>=1)
 	{
+		//30f毎に予測線を点滅させる
 		if (mBlinkTimer % 30 == 0)
 		{
-			mVisible = !mVisible;
+			mVisibleFrag = !mVisibleFrag;
 		}
 	}
 	
@@ -79,7 +92,7 @@ void CAimLine::Update()
 
 void CAimLine::Render()
 {
-	if (!mVisible)
+	if (mVisibleFrag==true)
 	{
 		return;
 	}
@@ -96,4 +109,9 @@ void CAimLine::LoadModel()
 		msModel.Load(MODEL_BULLET);
 	}
 	
+}
+
+void CAimLine::SetBoolLaser(bool frag)
+{
+	mLaserFrag = frag;
 }
