@@ -19,6 +19,7 @@ enum class EBulletType
 	ENORMAL,//通常
 	EDEBUFF,//デバフ
 	ECHASE,//追従
+	ELASER,//レーザー
 };
 class CState
 {
@@ -36,7 +37,7 @@ public:
 	//敵のダメージ処理
 	virtual void EnemyDamage(int hp) {};
 	//弾の種類の設定
-	void BulletType(EBulletType type) { mBulletType = type; }
+	void SetBulletType(EBulletType type) { mBulletType = type; }
 	//弾の種類の取得
 	EBulletType& BulletType()
 	{

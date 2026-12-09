@@ -4,12 +4,15 @@
 #define MODEL_BULLET "res\\Bullet\\EnemyBullet.obj","res\\Bullet\\EnemyBullet.mtl"
 #define MODEL_DEBUFF_BULLET "res\\Bullet\\EnemyDebuffBullet.obj","res\\Bullet\\EnemyDebuffBullet.mtl"
 #define MODEL_CHASE_BULLET "res\\Bullet\\EnemyChaseBullet.obj","res\\Bullet\\EnemyChaseBullet.mtl"
+#define MODEL_LASER_BULLET "res\\Bullet\\EnemyLaser.obj","res\\Bullet\\EnemyLaser.mtl"
+
 #define BULLETHP 300 //弾の生存時間
 #define VELOCITY 0.2f
 //静的メンバ変数の定着
 CModel CEnemyBullet::msModel;
 CModel CEnemyBullet::msDebuffModel;
 CModel CEnemyBullet::msChaseModel;
+CModel CEnemyBullet::msLaserModel;
 
 void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 {
@@ -68,7 +71,7 @@ CEnemyBullet::CEnemyBullet(EBulletType type)
 		//モデルポインタの設定
 		mpModel = &msModel;
 		//弾のタイプを設定
-		BulletType(EBulletType::ENORMAL);
+		SetBulletType(EBulletType::ENORMAL);
 	}
 	if (type == EBulletType::EDEBUFF)
 	{
@@ -77,7 +80,7 @@ CEnemyBullet::CEnemyBullet(EBulletType type)
 		//モデルポインタの設定
 		mpModel = &msDebuffModel;
 		//弾のタイプを設定
-		BulletType(EBulletType::EDEBUFF);
+		SetBulletType(EBulletType::EDEBUFF);
 	}
 	if (type == EBulletType::ECHASE)
 	{
@@ -86,11 +89,19 @@ CEnemyBullet::CEnemyBullet(EBulletType type)
 		//モデルポインタの設定
 		mpModel = &msChaseModel;
 		//弾のタイプを設定
-		BulletType(EBulletType::ECHASE);
+		SetBulletType(EBulletType::ECHASE);
 		//追従弾は生存時間を少し伸ばす
 		mLife = BULLETHP*1.5;
 	}
+	if (type == EBulletType::ELASER)
+	{
+		//デバフの弾のモデルを呼ぶ
 
+		//モデルポインタの設定
+		mpModel = &msLaserModel;
+		//弾のタイプを設定
+		SetBulletType(EBulletType::ELASER);
+	}
 	Tag(ETag::EENEMYBULLET);
 	mColliderCapsule1.Tag(ETag::EENEMYBULLET);
 }
@@ -98,9 +109,18 @@ CEnemyBullet::CEnemyBullet(EBulletType type)
 
 //幅と奥行きの設定
 //Set(幅, 奥行)
-void CEnemyBullet::Set(float w, float d) {
+void CEnemyBullet::Set(float w, float d) 
+{
 	//スケール設定
-	mScale = CVector(0.5f, 0.5f, 0.5f);
+	if (BulletType() == EBulletType::ELASER)
+	{
+		mScale = CVector(0.5f, 0.5f, 20.0f);
+	}
+	else
+	{
+		mScale = CVector(0.5f, 0.5f, 0.5f);
+	}
+	
 	//三角形の頂点設定
 	mT.Vertex(CVector(w, 0.0f, 0.0f), CVector(0.0f, 0.0f, -d), CVector(-w, 0.0f, 0.0f));
 	//三角形の法線設定
@@ -115,8 +135,17 @@ void CEnemyBullet::Update() {
 		//生存時間の判定
 	if (mLife-- > 0) {
 		CTransform::Update();
-		//位置更新
-		mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
+		if (BulletType() == EBulletType::ELASER)
+		{
+			//位置更新
+			mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY*20;
+		}
+		else
+		{
+			//位置更新
+			mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
+		}
+		
 		mColliderCapsule1.Update();
 	}
 	else 
@@ -227,5 +256,10 @@ void CEnemyBullet::LoadModel()
 	if (msChaseModel.Triangles().empty())
 	{
 		msChaseModel.Load(MODEL_CHASE_BULLET);
+	}
+	//モデルデータがなければ読み込み
+	if (msLaserModel.Triangles().empty())
+	{
+		msLaserModel.Load(MODEL_LASER_BULLET);
 	}
 }

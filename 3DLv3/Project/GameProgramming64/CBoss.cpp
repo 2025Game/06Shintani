@@ -60,19 +60,19 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	aim[0] = new CAimLine(this);
 	aim[0]->Position(CVector(0.0f, 0.0f, 50.0f) * mMatrix);
 	aim[0]->Rotation(mRotation);
-	aim[0]->Update();
+	
 	//aim[0]->Render();
 
 	aim[1] = new CAimLine(this);
 	aim[1]->Position(CVector(-20.0f, 0.0f, 72.0f) * mMatrix);
 	aim[1]->Rotation(mRotation + CVector(0.0f, -50.0f, 0.0f));
-	aim[1]->Update();
+	
 	//aim[1]->Render();
 
 	aim[2] = new CAimLine(this);
 	aim[2]->Position(CVector(20.0f, 0.0f, 72.0f) * mMatrix);
 	aim[2]->Rotation(mRotation + CVector(0.0f, 50.0f, 0.0f));
-	aim[2]->Update();
+	
 	//aim[2]->Render();
 
 }
@@ -125,7 +125,9 @@ void CBoss::Update()
 	mColliderCapsule2.Update();
 	mAttackRenge.Update();
 
-
+	//aim[0]->Update();
+	//aim[1]->Update();
+	//aim[2]->Update();
 	
 	//弾のクールタイム
 	mBulletCoolTime--;
@@ -507,8 +509,26 @@ void CBoss::AimLine()
 
 void CBoss::Laser()
 {
-	printf("レーザー発射");
+	//1発目
+	CEnemyBullet* laserbullet1 = new CEnemyBullet(EBulletType::ELASER);
+	laserbullet1->Set(0.1f, 1.5f);
+	laserbullet1->Position(CVector(0.0f, 0.0f, 40.0f) * mMatrix);
+	laserbullet1->Rotation(mRotation);
+	laserbullet1->Update();
+	//2発目
+	CEnemyBullet* laserbullet2 = new CEnemyBullet(EBulletType::ELASER);
+	laserbullet2->Set(0.1f, 1.5f);
+	laserbullet2->Position(CVector(6.0f, 0.0f, 50.0f) * mMatrix);
+	laserbullet2->Rotation(mRotation + CVector(0.0f, -52.0f, 0.0f));
+	laserbullet2->Update();
+	//3発目
+	CEnemyBullet* laserbullet3 = new CEnemyBullet(EBulletType::ELASER);
+	laserbullet3->Set(0.1f, 1.5f);
+	laserbullet3->Position(CVector(-6.0f, 0.0f, 50.0f) * mMatrix);
+	laserbullet3->Rotation(mRotation + CVector(0.0f, 52.0f, 0.0f));
+	laserbullet3->Update();
 
+	printf("レーザー発射");
 }
 
 

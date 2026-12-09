@@ -52,6 +52,7 @@ private:
 	static CModel msModel;
 	static CModel msDebuffModel;
 	static CModel msChaseModel;
+	static CModel msLaserModel;
 	CVector mPoint;	//目標地点
 	CColliderCapsule mColliderCapsule1;//カプセルコライダ
 };
