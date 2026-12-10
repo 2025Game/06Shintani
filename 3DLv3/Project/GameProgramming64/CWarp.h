@@ -26,6 +26,8 @@ public:
 	void Update();
 	//モデルロード
 	static void LoadModel();
+	
+
 private:
 	
 	//モデルのインスタンス

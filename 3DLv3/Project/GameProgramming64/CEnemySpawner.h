@@ -17,6 +17,9 @@ public:
 	void Spawn();
 	//スポーンフラグのセット
 	void SetSpawnFrag(bool frag);
+	//ボスの技用スポーン
+	void BossSkillSpawn();
+
 private:
 	//スポナーのインスタンス
 	static CEnemySpawner* mpInstance;

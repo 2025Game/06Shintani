@@ -92,7 +92,7 @@ void CWarp::Update()
 				mGateTime = 0;
 				break;
 			}
-
+			
 			return;
 			}
 		}

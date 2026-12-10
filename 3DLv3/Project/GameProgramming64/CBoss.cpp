@@ -143,7 +143,7 @@ void CBoss::Update()
 	if (mSkillTime >= SKILL_TIME)
 	{
 		mSkillTime = 0;
-		int random= rand() % 1+2;//1`‚T‚Ì”‚ðƒ‰ƒ“ƒ_ƒ€‚Éo‚·
+		int random= rand() % 1+3;//1`‚T‚Ì”‚ðƒ‰ƒ“ƒ_ƒ€‚Éo‚·
 
 		if (random == 1)
 		{
@@ -158,6 +158,7 @@ void CBoss::Update()
 		else if (random == 3)
 		{
 			//TODO ŽG‹›“G‚ðŒÄ‚Ño‚·
+			CEnemySpawner::Instance()->BossSkillSpawn();
 		}
 		else if (random == 4)
 		{
