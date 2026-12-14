@@ -180,6 +180,7 @@ void CBoss::Update()
 		//２発目を撃つ
 		Missile();
 	}
+	
 }
 
 void CBoss::Collision(CCollider* m, CCollider* o)
@@ -489,7 +490,14 @@ void CBoss::RemoveChild(CTransform* child)
 	{
 		//シールドのポインタを空にする
 		mpShield = nullptr;
+		//シールドが壊れたのでダウンする
+		BossDown();
 	}
+}
+
+void CBoss::BossDown()
+{
+
 }
 
 void CBoss::Missile()

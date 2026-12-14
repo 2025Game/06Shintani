@@ -52,6 +52,8 @@ public:
 	void SetLaserFrag(bool frag);
 	//子供を解除する
 	void RemoveChild(CTransform* child) override;
+	//シールドが壊されたときにダウンする
+	void BossDown();
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持

@@ -60,7 +60,7 @@ void CEnemyShield::Update()
 
 	//‰½Š„c‚Á‚Ä‚¢‚é‚©”»’è‚·‚é
 	float rate = (float)mHp / (float)mMaxHp;
-	printf("%f\n", rate);
+	//printf("%f\n", rate);
 	//HPˆ—
 	
 	if (rate<=0.0)
