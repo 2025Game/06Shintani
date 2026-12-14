@@ -13,6 +13,7 @@
 #include"CPlayer.h"
 #include"CEnemySpawner.h"
 #include"CEnemyShield.h"
+#include"CDown.h"
 
 class CAimLine;
 class CBoss :public CCharacter3
@@ -66,6 +67,7 @@ private:
 	bool mBulletFlag = false;//弾を出したときにフラグを操作する
 	bool mChaseFrag = false;//追従弾を出たことを感知する
 	bool mLaserFrag = false;//レーザーを出すことを検知する
+	bool mDownFrag = false;//ボスがダウン状態かを判別する
 	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;
@@ -73,8 +75,10 @@ private:
 	int mHp;//HP
 	int mSkillTime;//技を繰り出すまでの時間
 	int mChaseBulletTime;//次の追従弾までの時間
+	int mDownTime;//ボスのダウンが直るまでの時間
 	CVector mPoint;	//目標地点
 	CAimLine *aim[3];
 	CEnemyShield* mpShield;
+	CDown* mpDown;
 };
 #endif // !CBOSS_E

@@ -17,6 +17,7 @@
 #include"CWarp.h"
 #include"CEnemyShield.h"
 #include"CAimLine.h"
+#include"CDown.h"
 
 //背景モデルデータの指定
 #define MODEL_BACKGROUND "res\\Stage\\SpaceStage1.obj", "res\\Stage\\SpaceStage1.mtl"
@@ -59,6 +60,8 @@ void CGameScene::Load()
 	CWarp::LoadModel();
 	//予測線の読み込み
 	CAimLine::LoadModel();
+	//エフェクトの読み込み
+	CDown::LoadModel();
 	/*
 	モデルの読み込み終了
 	*/

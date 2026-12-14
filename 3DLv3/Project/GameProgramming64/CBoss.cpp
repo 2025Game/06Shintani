@@ -7,6 +7,7 @@
 #define SKILL_TIME 300
 #define _USE_MATH_DEFINES
 #define ROTATESPEED 0.7//レーザーを撃つときのボスの回転速度
+#define DOWNTIME 300 //ボスのダウンが直すまでの時間
 #include<math.h>
 
 //ラジアンを度数に変換するための定数
@@ -35,6 +36,7 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	, mHp(HP)
 	, mSkillTime(0)
 	, mChaseBulletTime(0)
+	, mDownTime(0)
 {
 
 	//モデルポインタの設定
@@ -181,6 +183,20 @@ void CBoss::Update()
 		Missile();
 	}
 	
+	if (mDownFrag == true)
+	{
+		mDownTime++;
+	}
+	if (mDownTime >= DOWNTIME)
+	{
+		//printf("ダウンが終了");
+		mDownTime = 0;
+		mDownFrag = false;
+		if (mpDown != nullptr)
+		{
+			mpDown->SetEnable(false);
+		}
+	}
 }
 
 void CBoss::Collision(CCollider* m, CCollider* o)
@@ -241,128 +257,129 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 			{
 				//if (o->Tag() == ETag::EBULLET || (o->Tag() == ETag::EPLAYERRANGE)) return;
 
+				if (mDownFrag == false)
+				{
 
-
-				//printf("攻撃する");
-					//printf("索敵範囲に入った");
-				//索敵範囲内にいるとき技のクールタイムをすすめる
-				mSkillTime++;
+					//printf("攻撃する");
+						//printf("索敵範囲に入った");
+					//索敵範囲内にいるとき技のクールタイムをすすめる
+					mSkillTime++;
 					//プレイヤーのポインタが0以外の時
-				CPlayer* player = CPlayer::Instance();
-				//目標地点までのベクトルを求める
-				CVector vp = mPoint - mPosition;
+					CPlayer* player = CPlayer::Instance();
+					//目標地点までのベクトルを求める
+					CVector vp = mPoint - mPosition;
 
-				//左ベクトルとの内積を求める
-				float dx = vp.Dot(mMatrixRotate.VectorX());
-				//上ベクトルとの内積を求める
-				float dy = vp.Dot(mMatrixRotate.VectorY());
-				//前ベクトルとの内積を求める
-				float dz = vp.Dot(mMatrixRotate.VectorZ());
-				const float margin = 0.1f;
-				//左方向へ回転
-				if (dx > margin)
-				{
-					if (mLaserFrag == false)
+					//左ベクトルとの内積を求める
+					float dx = vp.Dot(mMatrixRotate.VectorX());
+					//上ベクトルとの内積を求める
+					float dy = vp.Dot(mMatrixRotate.VectorY());
+					//前ベクトルとの内積を求める
+					float dz = vp.Dot(mMatrixRotate.VectorZ());
+					const float margin = 0.1f;
+					//左方向へ回転
+					if (dx > margin)
 					{
-						//左へ回転
-						mRotation = mRotation + CVector(0.0f, 0.4f, 0.0f);
-					}
-					//レーザーを撃つときは回転速度を下げる
-					else
-					{
-						//左へ回転
-						mRotation = mRotation + CVector(0.0f, 0.2f, 0.0f);
-					}
-					
-				}
-				else if (dx < -margin)
-				{
-					if (mLaserFrag == false)
-					{
-						// //右へ回転
-						mRotation = mRotation + CVector(0.0f, -0.4f, 0.0f);
-					}
-					//レーザーを撃つときは回転速度を下げる
-					else
-					{
-						// //右へ回転
-						mRotation = mRotation + CVector(0.0f, -0.2f, 0.0f);
-					}
-					
-				}
-				//上下方向へ回転
-				if (dy > margin)
-				{
-					if (mLaserFrag == false)
-					{
-						//上へ回転
-						mRotation = mRotation + CVector(-0.4f, 0.0f, 0.0f);
-					}
-					//レーザーを撃つときは回転速度を下げる
-					else
-					{
-						//上へ回転
-						mRotation = mRotation + CVector(-0.2f, 0.0f, 0.0f);
-					}
-					
-				}
-				else if (dy < -margin)
-				{
-					if (mLaserFrag == false)
-					{
-						//下へ回転
-						mRotation = mRotation + CVector(0.4f, 0.0f, 0.0f);
-					}
-					//レーザーを撃つときは回転速度を下げる
-					else
-					{
-						//下へ回転
-						mRotation = mRotation + CVector(0.2f, 0.0f, 0.0f);
-					}
-					
-				}
-
-				//Z軸のずれが50.0以上の時
-				if (0.0f < dz && dz > 50.0f)
-				{
-					//機体前方へ移動する
-					mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
-				}
-
-				else if (0.0f < dz && dz < 40.0f)
-				{
-					mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;
-				}
-
-				//X軸のずれが2.0未満
-				if (-4.0f < dx && dx < 4.0f)
-				{
-					//Y軸のずれが2.0未満
-					if (-4.0f < dy && dy < 4.0f)
-					{
-						//Z軸のずれが40.0未満
-						if (0.0f < dz && dz < 60.0f)
+						if (mLaserFrag == false)
 						{
-							if (mBulletCoolTime <= 0)
+							//左へ回転
+							mRotation = mRotation + CVector(0.0f, 0.4f, 0.0f);
+						}
+						//レーザーを撃つときは回転速度を下げる
+						else
+						{
+							//左へ回転
+							mRotation = mRotation + CVector(0.0f, 0.2f, 0.0f);
+						}
+
+					}
+					else if (dx < -margin)
+					{
+						if (mLaserFrag == false)
+						{
+							// //右へ回転
+							mRotation = mRotation + CVector(0.0f, -0.4f, 0.0f);
+						}
+						//レーザーを撃つときは回転速度を下げる
+						else
+						{
+							// //右へ回転
+							mRotation = mRotation + CVector(0.0f, -0.2f, 0.0f);
+						}
+
+					}
+					//上下方向へ回転
+					if (dy > margin)
+					{
+						if (mLaserFrag == false)
+						{
+							//上へ回転
+							mRotation = mRotation + CVector(-0.4f, 0.0f, 0.0f);
+						}
+						//レーザーを撃つときは回転速度を下げる
+						else
+						{
+							//上へ回転
+							mRotation = mRotation + CVector(-0.2f, 0.0f, 0.0f);
+						}
+
+					}
+					else if (dy < -margin)
+					{
+						if (mLaserFrag == false)
+						{
+							//下へ回転
+							mRotation = mRotation + CVector(0.4f, 0.0f, 0.0f);
+						}
+						//レーザーを撃つときは回転速度を下げる
+						else
+						{
+							//下へ回転
+							mRotation = mRotation + CVector(0.2f, 0.0f, 0.0f);
+						}
+
+					}
+
+					//Z軸のずれが50.0以上の時
+					if (0.0f < dz && dz > 50.0f)
+					{
+						//機体前方へ移動する
+						mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
+					}
+
+					else if (0.0f < dz && dz < 40.0f)
+					{
+						mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;
+					}
+
+					//X軸のずれが2.0未満
+					if (-4.0f < dx && dx < 4.0f)
+					{
+						//Y軸のずれが2.0未満
+						if (-4.0f < dy && dy < 4.0f)
+						{
+							//Z軸のずれが40.0未満
+							if (0.0f < dz && dz < 60.0f)
 							{
-								//球を発射します
-								/*
-								CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
-								bullet->Set(0.1f, 1.5f);
-								bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
-								bullet->Rotation(mRotation);
-								bullet->Update();
-								mBulletCoolTime = BULLET_TIME;
-								*/
-								//printf("弾発射");
+								if (mBulletCoolTime <= 0)
+								{
+									//球を発射します
+									/*
+									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
+									bullet->Set(0.1f, 1.5f);
+									bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
+									bullet->Rotation(mRotation);
+									bullet->Update();
+									mBulletCoolTime = BULLET_TIME;
+									*/
+									//printf("弾発射");
+								}
+
 							}
 
 						}
 
 					}
-
-				}
-				CTransform::Update();//行列更新
+					CTransform::Update();//行列更新
 
 					//プレイヤーが存在しているとき
 					if (player != nullptr)
@@ -374,9 +391,19 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 					{
 						mPoint = mPoint * CMatrix().RotateY(45);
 					}
-			
 
-				//プレイヤーを追いかける
+
+					//プレイヤーを追いかける
+
+				}
+				else
+				{
+					if (mpDown==nullptr)
+					{
+						//printf("エフェクト");
+						mpDown = new CDown(this, 10, 0);
+					}
+				}
 
 			}
 
@@ -493,11 +520,18 @@ void CBoss::RemoveChild(CTransform* child)
 		//シールドが壊れたのでダウンする
 		BossDown();
 	}
+	//子供がダウンエフェクトならば、
+	if (child == mpDown)
+	{
+		//ダウンエフェクトのポインタを空にする
+		mpDown = nullptr;
+	}
 }
 
 void CBoss::BossDown()
 {
-
+	mDownFrag = true;
+	//printf("ダウン");
 }
 
 void CBoss::Missile()

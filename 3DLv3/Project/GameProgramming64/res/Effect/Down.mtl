@@ -1,0 +1,149 @@
+# Blender 5.1.1 MTL File: 'None'
+# www.blender.org
+
+newmtl Star
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+newmtl Star.001
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+
+newmtl Star.002
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+
+newmtl Star.003
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+newmtl Star.004
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+
+newmtl Star.005
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+newmtl Star.006
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+
+newmtl Star.007
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+
+newmtl Star.008
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+
+
+newmtl Star.009
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Effect/star_Star_BaseColor.png
+map_Ns Effect/star_Star_Roughness.png
+map_refl Effect/star_Star_Metallic.png
+map_Bump -bm 1.000000 Effect/star_Star_Normal.png
+

@@ -270,6 +270,9 @@
     <ClCompile Include="CAimLine.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
     </ClCompile>
+    <ClCompile Include="CDown.cpp">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -474,6 +477,9 @@
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys</Filter>
     </ClInclude>
     <ClInclude Include="CAimLine.h">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="CDown.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
     </ClInclude>
   </ItemGroup>

@@ -80,6 +80,7 @@
     <ClCompile Include="CXPlayer.cpp" />
     <ClCompile Include="CEnemy4.cpp" />
     <ClCompile Include="CEnemySpawner.cpp" />
+    <ClCompile Include="CDown.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="CWarp.cpp" />
   </ItemGroup>
@@ -148,6 +149,7 @@
     <ClInclude Include="CXPlayer.h" />
     <ClInclude Include="CEnemy4.h" />
     <ClInclude Include="CEnemySpawner.h" />
+    <ClInclude Include="CDown.h" />
     <ClInclude Include="EScene.h" />
     <ClInclude Include="main.h" />
     <ClInclude Include="CTitleScene.h" />
