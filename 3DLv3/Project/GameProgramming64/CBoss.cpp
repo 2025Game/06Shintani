@@ -6,6 +6,7 @@
 #define HP 100
 #define SKILL_TIME 300
 #define _USE_MATH_DEFINES
+#define ROTATESPEED 0.7//レーザーを撃つときのボスの回転速度
 #include<math.h>
 
 //ラジアンを度数に変換するための定数
@@ -26,11 +27,7 @@ CBoss* CBoss::Instance()
 	}
 	return spBoss;	//インスタンスのポインタを返す
 }
-//aimを返す
-CAimLine* CBoss::GetAimLine(int index)
-{
-	return aim[index];
-}
+
 CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 1.0f, 20.0f), CVector(0.0f, 0.0f, -20.0f), 3.0f)
 	, mColliderCapsule2(this, &mCombinedMatrix, CVector(21.0f, 1.0f, 4.0f), CVector(-21.0f, 0.0f, 4.0f), 3.0f)
@@ -56,29 +53,30 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	//目標地点の設定
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
 	CGameScene::Ui()->SetHp(EHpType::BOSS_HP, HP);
+
 	//レーザーの予測線を生成しておく
 	aim[0] = new CAimLine(this);
 	aim[0]->Position(CVector(0.0f, 0.0f, 50.0f) * mMatrix);
 	aim[0]->Rotation(mRotation);
-	
-	//aim[0]->Render();
 
 	aim[1] = new CAimLine(this);
 	aim[1]->Position(CVector(-20.0f, 0.0f, 72.0f) * mMatrix);
 	aim[1]->Rotation(mRotation + CVector(0.0f, -50.0f, 0.0f));
-	
-	//aim[1]->Render();
 
 	aim[2] = new CAimLine(this);
 	aim[2]->Position(CVector(20.0f, 0.0f, 72.0f) * mMatrix);
 	aim[2]->Rotation(mRotation + CVector(0.0f, 50.0f, 0.0f));
-	
-	//aim[2]->Render();
-
 }
 
 CBoss::~CBoss()
 {
+	if (mpShield != nullptr)
+	{
+		//シールドと親子関係を削除する
+		mpShield->SetParent(nullptr);
+		//シールドの有効フラグをオフにする
+		mpShield->SetEnable(false);
+	}
 	CGameScene::Ui()->Score(10000);
 	//TODO CLEAR処理を入れる
 	//倒すべき敵の数を１減らす
@@ -124,10 +122,6 @@ void CBoss::Update()
 	mColliderCapsule1.Update();
 	mColliderCapsule2.Update();
 	mAttackRenge.Update();
-
-	//aim[0]->Update();
-	//aim[1]->Update();
-	//aim[2]->Update();
 	
 	//弾のクールタイム
 	mBulletCoolTime--;
@@ -143,7 +137,7 @@ void CBoss::Update()
 	if (mSkillTime >= SKILL_TIME)
 	{
 		mSkillTime = 0;
-		int random= rand() % 1+3;//1～５の数をランダムに出す
+		int random= rand() % 1+4;//1～５の数をランダムに出す
 
 		if (random == 1)
 		{
@@ -163,6 +157,11 @@ void CBoss::Update()
 		else if (random == 4)
 		{
 			//TODO シールドを貼る
+			if (mpShield == nullptr)
+			{
+				//シールドの作成
+				mpShield = new CEnemyShield(this,-3,20,20);
+			}
 		}
 		else
 		{
@@ -262,24 +261,64 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 				//左方向へ回転
 				if (dx > margin)
 				{
-					//左へ回転
-					mRotation = mRotation + CVector(0.0f, 0.4f, 0.0f);
+					if (mLaserFrag == false)
+					{
+						//左へ回転
+						mRotation = mRotation + CVector(0.0f, 0.4f, 0.0f);
+					}
+					//レーザーを撃つときは回転速度を下げる
+					else
+					{
+						//左へ回転
+						mRotation = mRotation + CVector(0.0f, 0.2f, 0.0f);
+					}
+					
 				}
 				else if (dx < -margin)
 				{
-					// //右へ回転
-					mRotation = mRotation + CVector(0.0f, -0.4f, 0.0f);
+					if (mLaserFrag == false)
+					{
+						// //右へ回転
+						mRotation = mRotation + CVector(0.0f, -0.4f, 0.0f);
+					}
+					//レーザーを撃つときは回転速度を下げる
+					else
+					{
+						// //右へ回転
+						mRotation = mRotation + CVector(0.0f, -0.2f, 0.0f);
+					}
+					
 				}
 				//上下方向へ回転
 				if (dy > margin)
 				{
-					//上へ回転
-					mRotation = mRotation + CVector(-0.4f, 0.0f, 0.0f);
+					if (mLaserFrag == false)
+					{
+						//上へ回転
+						mRotation = mRotation + CVector(-0.4f, 0.0f, 0.0f);
+					}
+					//レーザーを撃つときは回転速度を下げる
+					else
+					{
+						//上へ回転
+						mRotation = mRotation + CVector(-0.2f, 0.0f, 0.0f);
+					}
+					
 				}
 				else if (dy < -margin)
 				{
-					//下へ回転
-					mRotation = mRotation + CVector(0.5f, 0.0f, 0.0f);
+					if (mLaserFrag == false)
+					{
+						//下へ回転
+						mRotation = mRotation + CVector(0.4f, 0.0f, 0.0f);
+					}
+					//レーザーを撃つときは回転速度を下げる
+					else
+					{
+						//下へ回転
+						mRotation = mRotation + CVector(0.2f, 0.0f, 0.0f);
+					}
+					
 				}
 
 				//Z軸のずれが50.0以上の時
@@ -434,6 +473,25 @@ void CBoss::LoadModel()
 	}
 }
 
+//aimを返す
+CAimLine* CBoss::GetAimLine(int index)
+{
+	return aim[index];
+}
+void CBoss::SetLaserFrag(bool frag)
+{
+	mLaserFrag = frag;
+}
+void CBoss::RemoveChild(CTransform* child)
+{
+	//子供がシールドならば、
+	if (child == mpShield)
+	{
+		//シールドのポインタを空にする
+		mpShield = nullptr;
+	}
+}
+
 void CBoss::Missile()
 {
 	if (mChaseFrag == false)
@@ -529,7 +587,7 @@ void CBoss::Laser()
 	laserbullet3->Rotation(mRotation + CVector(0.0f, 52.0f, 0.0f));
 	laserbullet3->Update();
 
-	printf("レーザー発射");
+	//printf("レーザー発射");
 }
 
 

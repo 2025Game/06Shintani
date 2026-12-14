@@ -2,7 +2,7 @@
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.01f	//速度
 #define BULLET_TIME 60 //弾のクールタイム
-#define SHIELDTIME 600 //弾のクールタイム
+#define SHIELDTIME 600 //シールドのクールタイム
 #define _USE_MATH_DEFINES
 #include<math.h>
 //ラジアンを度数に変換するための定数
@@ -113,7 +113,7 @@ void CEnemy2::Update()
 		if (mShieldCoolTime <= 0)
 		{
 			//シールドの作成
-			mpShield = new CEnemyShield(this);
+			mpShield = new CEnemyShield(this,0,5,10);
 		}
 	}
 	else

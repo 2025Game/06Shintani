@@ -63,6 +63,7 @@ void CAimLine::Update()
 		if (this==CBoss::Instance()->GetAimLine(0))
 		{
 			CBoss::Instance()->Laser();
+			CBoss::Instance()->SetLaserFrag(false);
 		}
 		mBlinkTimer = 0;
 		mVisibleFrag = true;
@@ -74,6 +75,7 @@ void CAimLine::Update()
 		if (mBlinkTimer % 10 == 0)
 		{
 			mVisibleFrag = !mVisibleFrag;
+			CBoss::Instance()->SetLaserFrag(true);
 		}
 	}
 	//タイマーが3秒立つ前は

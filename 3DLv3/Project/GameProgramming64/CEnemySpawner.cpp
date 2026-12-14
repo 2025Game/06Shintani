@@ -155,10 +155,12 @@ void CEnemySpawner::BossSkillSpawn()
 			//2ˆÈã‚¾‚Á‚½‚çƒ{ƒX‚©‚çŒ©‚Ä‰E‚Ì•û‚É¶¬‚·‚é
 			else
 			{
+				//‚R‚Ìê‡
 				if (i == 3)
 				{
 					warp->Position(CBoss::Instance()->Position() + CVector(-BOSSDISTANCE, 0.0f, 0.0f) * CBoss::Instance()->Matrix());
 				}
+				//‚S‚Ìê‡
 				else
 				{
 					warp->Position(CBoss::Instance()->Position() + CVector(2 * -BOSSDISTANCE, 0.0f, 0.0f) * CBoss::Instance()->Matrix());
@@ -182,10 +184,12 @@ void CEnemySpawner::BossSkillSpawn()
 			//2ˆÈã‚¾‚Á‚½‚çƒ{ƒX‚©‚çŒ©‚Ä‰E‚Ì•û‚É¶¬‚·‚é
 			else
 			{
+				//‚R‚Ìê‡
 				if (i == 3)
 				{
 					warp->Position(CBoss::Instance()->Position() + CVector(-BOSSDISTANCE, 0.0f, 0.0f) * CBoss::Instance()->Matrix());
 				}
+				//‚S‚Ìê‡
 				else
 				{
 					warp->Position(CBoss::Instance()->Position() + CVector(2 * -BOSSDISTANCE, 0.0f, 0.0f) * CBoss::Instance()->Matrix());
@@ -209,10 +213,12 @@ void CEnemySpawner::BossSkillSpawn()
 			//2ˆÈã‚¾‚Á‚½‚çƒ{ƒX‚©‚çŒ©‚Ä‰E‚Ì•û‚É¶¬‚·‚é
 			else
 			{
+				//‚R‚Ìê‡
 				if (i == 3)
 				{
 					warp->Position(CBoss::Instance()->Position() + CVector(-BOSSDISTANCE, 0.0f, 0.0f) * CBoss::Instance()->Matrix());
 				}
+				//‚S‚Ìê‡
 				else
 				{
 					warp->Position(CBoss::Instance()->Position() + CVector(2 * -BOSSDISTANCE, 0.0f, 0.0f) * CBoss::Instance()->Matrix());
@@ -236,10 +242,12 @@ void CEnemySpawner::BossSkillSpawn()
 			//2ˆÈã‚¾‚Á‚½‚çƒ{ƒX‚©‚çŒ©‚Ä‰E‚Ì•û‚É¶¬‚·‚é
 			else
 			{
+				//‚R‚Ìê‡
 				if (i == 3)
 				{
 					warp->Position(CBoss::Instance()->Position() + CVector(-BOSSDISTANCE, 0.0f, 0.0f) * CBoss::Instance()->Matrix());
 				}
+				//‚S‚Ìê‡
 				else
 				{
 					warp->Position(CBoss::Instance()->Position() + CVector(2 * -BOSSDISTANCE, 0.0f, 0.0f) * CBoss::Instance()->Matrix());

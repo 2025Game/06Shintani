@@ -65,7 +65,7 @@ void CUi::HpDamage(EHpType type,int damage)
 		mBossHp -= damage;
 		if (mBossHp < 0)
 		{
-			mPlayerHp = 0;
+			mBossHp = 0;
 		}
 	}
 	

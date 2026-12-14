@@ -10,8 +10,10 @@ CModel CEnemyShield::msModel;
 CModel CEnemyShield::msModelYellow;
 CModel CEnemyShield::msModelRed;
 
-CEnemyShield::CEnemyShield(CCharacter3* parent)
-	:mHp(10)
+//親とシールドの位置(前)とHpを決める
+CEnemyShield::CEnemyShield(CCharacter3* parent, float y,float z,int hp)
+	:mHp(hp)
+	,mMaxHp(hp)
 {
 	//親のポインタを保存
 	SetParent(parent);
@@ -20,7 +22,7 @@ CEnemyShield::CEnemyShield(CCharacter3* parent)
 	//モデルポインタの設定
 	CCharacter3::mpModel = &msModel;
 	mScale = CVector(10.00f, 10.00f, 10.00f);
-	mPosition = CVector(0.0f, 0.0f, 5.0f);
+	mPosition = CVector(0.0f, y, z);
 	Tag(ETag::EENEMY);
 	mCollider[0].Tag(ETag::EENEMY);
 	mCollider[1].Tag(ETag::EENEMY);
@@ -56,22 +58,20 @@ void CEnemyShield::Update()
 	//親クラスの更新
 	CTransform::Update();
 
+	//何割残っているか判定する
+	float rate = (float)mHp / (float)mMaxHp;
+	printf("%f\n", rate);
 	//HP処理
-	if (mHp <= 7 && mHp >= 4)
+	
+	if (rate<=0.0)
 	{
-		//HPが７以下4以上の時はシールドの見た目を黄色にする
-		static bool ShieldHpFlag = false;
-		if (!ShieldHpFlag)
-		{
-			//TODO　モデルを黄色にする
-			mpModel = &msModelYellow;
-			ShieldHpFlag = true;
-		}
-
+		//HPがなくなったら消す
+		//TODO 割れる演出入れる
+		mEnabled = false;
 	}
-	if (mHp <= 3 && mHp >= 0)
+	else if (rate <= 0.3)
 	{
-		//HPが3以下0以上の時はシールドの見た目を赤色にする
+		//HPが3割以下の時はシールドの見た目を赤色にする
 		static bool ShieldHpFlag = false;
 		if (!ShieldHpFlag)
 		{
@@ -81,11 +81,19 @@ void CEnemyShield::Update()
 		}
 
 	}
-	if (mHp <= 0)
+	if (rate <= 0.7)
 	{
-		//TODO 割れる演出入れる
-		mEnabled = false;
+		//HPが７割以下の時はシールドの見た目を黄色にする
+		static bool ShieldHpFlag = false;
+		if (!ShieldHpFlag)
+		{
+			//TODO　モデルを黄色にする
+			mpModel = &msModelYellow;
+			ShieldHpFlag = true;
+		}
+
 	}
+
 	//CTransform::Update();
 	
 }

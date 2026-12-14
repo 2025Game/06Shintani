@@ -12,6 +12,7 @@
 #include"CGameScene.h"
 #include"CPlayer.h"
 #include"CEnemySpawner.h"
+#include"CEnemyShield.h"
 
 class CAimLine;
 class CBoss :public CCharacter3
@@ -47,7 +48,10 @@ public:
 	static CBoss* Instance();
 	//aimを返す
 	CAimLine* GetAimLine(int index);
-	
+	//レーザーフラグを操作する
+	void SetLaserFrag(bool frag);
+	//子供を解除する
+	void RemoveChild(CTransform* child) override;
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -59,6 +63,7 @@ private:
 
 	bool mBulletFlag = false;//弾を出したときにフラグを操作する
 	bool mChaseFrag = false;//追従弾を出たことを感知する
+	bool mLaserFrag = false;//レーザーを出すことを検知する
 	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;
@@ -68,5 +73,6 @@ private:
 	int mChaseBulletTime;//次の追従弾までの時間
 	CVector mPoint;	//目標地点
 	CAimLine *aim[3];
+	CEnemyShield* mpShield;
 };
 #endif // !CBOSS_E

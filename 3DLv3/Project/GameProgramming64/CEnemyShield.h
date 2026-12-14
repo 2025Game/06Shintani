@@ -12,7 +12,8 @@ class CEnemyShield :public CCharacter3
 {
 
 public:
-	CEnemyShield(CCharacter3* parent);
+	//親とシールドの位置(上下と前)とHpを決める
+	CEnemyShield(CCharacter3* parent, float y,float z,int hp);
 	~CEnemyShield();
 	void Update();
 	//衝突処理
@@ -35,7 +36,7 @@ private:
 	//CColliderCapsule mColliderCapsule1;//カプセルコライダ
 	CColliderTriangle mCollider[6];
 	int mHp;//HP
-
+	int mMaxHp;//最大Hp
 };
 
 

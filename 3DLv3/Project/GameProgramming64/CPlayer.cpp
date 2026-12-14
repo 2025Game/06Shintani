@@ -37,7 +37,7 @@ CPlayer::CPlayer()
 	//歩く状態の作成
 	mpWalk = std::make_unique<CPlayerWalk>();
 	//攻撃状態の作成
-	mpAttack = std::make_unique<CPlayerAttack>();
+	//mpAttack = std::make_unique<CPlayerAttack>();
 	//ジャンプ状態の作成
 	//mpJump = std::make_unique<CPlayerJump>();
 	//カメラの親をプレイヤーにする
