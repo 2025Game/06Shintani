@@ -4,7 +4,7 @@
 #define VELOCITY 0.03f	//速度
 #define BULLET_TIME 20 //弾のクールタイム
 #define HP 100
-#define SKILL_TIME 300
+#define SKILL_TIME 900
 #define _USE_MATH_DEFINES
 #define ROTATESPEED 0.7//レーザーを撃つときのボスの回転速度
 #define DOWNTIME 300 //ボスのダウンが直すまでの時間
@@ -140,7 +140,6 @@ void CBoss::Update()
 	{
 		mSkillTime = 0;
 		int random= rand() % 5+1;//1～５の数をランダムに出す
-
 		if (random == 1)
 		{
 			//追従ミサイルを数発出す

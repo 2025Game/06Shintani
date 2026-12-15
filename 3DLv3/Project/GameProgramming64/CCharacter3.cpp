@@ -33,6 +33,20 @@ void CCharacter3::Render()
 	mpModel->Render(mMatrix);
 }
 
+void CCharacter3::RenderDebug(float r, float g, float b)
+{
+	glPushMatrix();
+	//コライダの中心座標を計算
+	//自分の座標×親の変換行列を掛ける
+	CVector pos = Position();
+	//中心座標へ移動
+	glMultMatrixf(CMatrix().Translate(pos.X(), pos.Y(), pos.Z()).M());
+	//DIFFUSE赤色設定
+	float c[] = { r, g, b, 1.0f };
+	glutSolidCube(mScale.X() * 5.0f);
+	glPopMatrix();
+}
+
 
 EState& CCharacter3::State()
 {

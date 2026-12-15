@@ -9,7 +9,7 @@
 #define TIME_UI "UI\\TimeUI.png"
 #define DEBUFF_UI "UI\\DebuffUI.png"
 #define HP_UI_SPPED 0.02f//ダメージを食らった時のHPUIの減少スピード
-#define MAX_ENEMYCOUNT 1//何体倒せばボスが出るか
+#define MAX_ENEMYCOUNT 10//何体倒せばボスが出るか
 #define DEBBUF_TIME 300//デバフ時間
 CUi::CUi()
 	: mTime(0)

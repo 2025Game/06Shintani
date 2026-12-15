@@ -320,7 +320,8 @@ void CEnemy3::Init(CModelX* model)
 
 void CEnemy3::Render()
 {
-	CCharacter3::Render();
+	CCharacter3::RenderDebug(1.0f, 1.0f, 0.0f);
+	//CCharacter3::Render();
 }
 
 void CEnemy3::EnemyDamage(int hp)

@@ -34,6 +34,8 @@ public:
 	void Model(CModel* m);
 	//描画処理
 	void Render();
+	//デバッグ用の描画処理
+	void RenderDebug(float r,float g,float b);
 protected:
 	CModel* mpModel; //モデルのポインタ
 	EState mState;//状態の種類
