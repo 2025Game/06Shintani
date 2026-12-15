@@ -12,6 +12,7 @@
 #include"CGameScene.h"
 #include"CPlayer.h"
 #include"CEnemyShield.h"
+#include "CEnemySpawner.h"
 
 class CEnemy2 :public CCharacter3
 {

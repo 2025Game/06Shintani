@@ -42,6 +42,8 @@ CEnemy4::~CEnemy4()
 	CGameScene::Ui()->Score(500);
 	//“|‚·‚×‚«“G‚Ì”‚ð‚PŒ¸‚ç‚·
 	CGameScene::Ui()->EnemyCount(1);
+	//‘¶Ý‚µ‚Ä‚¢‚é“G”‚ð‚PŒ¸‚ç‚·
+	CEnemySpawner::Instance()->EnemyRemove();
 }
 
 void CEnemy4::Update()

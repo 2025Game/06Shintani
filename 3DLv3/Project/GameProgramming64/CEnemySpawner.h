@@ -19,12 +19,16 @@ public:
 	void SetSpawnFrag(bool frag);
 	//ボスの技用スポーン
 	void BossSkillSpawn();
-
+	//敵が増えたことを知らせる
+	void EnemyAdd();
+	//敵がいなくなったことを知らせる
+	void EnemyRemove();
 private:
 	//スポナーのインスタンス
 	static CEnemySpawner* mpInstance;
 	bool mSpawnFrag=false;
 	int mTime;//スポーン間隔
+	int mEnemys;//現在存在している敵の数
 	
 };
 

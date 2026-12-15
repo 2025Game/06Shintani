@@ -68,6 +68,9 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	aim[2] = new CAimLine(this);
 	aim[2]->Position(CVector(20.0f, 0.0f, 72.0f) * mMatrix);
 	aim[2]->Rotation(mRotation + CVector(0.0f, 50.0f, 0.0f));
+
+	//‘¶İ‚µ‚Ä‚¢‚é“G”‚ğ‚P‘‚â‚·
+	CEnemySpawner::Instance()->EnemyAdd();
 }
 
 CBoss::~CBoss()
@@ -83,6 +86,8 @@ CBoss::~CBoss()
 	//TODO CLEARˆ—‚ğ“ü‚ê‚é
 	//“|‚·‚×‚«“G‚Ì”‚ğ‚PŒ¸‚ç‚·
 	//CGameScene::Ui()->EnemyCount(1);
+	//‘¶İ‚µ‚Ä‚¢‚é“G”‚ğ‚PŒ¸‚ç‚·
+	CEnemySpawner::Instance()->EnemyRemove();
 }
 
 void CBoss::Update()
@@ -140,6 +145,7 @@ void CBoss::Update()
 	{
 		mSkillTime = 0;
 		int random= rand() % 5+1;//1`‚T‚Ì”‚ğƒ‰ƒ“ƒ_ƒ€‚Éo‚·
+		random = 3;
 		if (random == 1)
 		{
 			//’Ç]ƒ~ƒTƒCƒ‹‚ğ””­o‚·

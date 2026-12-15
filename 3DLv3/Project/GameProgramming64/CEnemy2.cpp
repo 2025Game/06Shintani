@@ -54,6 +54,8 @@ CEnemy2::~CEnemy2()
 	CGameScene::Ui()->Score(800);
 	//“|‚·‚×‚«“G‚Ì”‚ð‚PŒ¸‚ç‚·
 	CGameScene::Ui()->EnemyCount(1);
+	//‘¶Ý‚µ‚Ä‚¢‚é“G”‚ð‚PŒ¸‚ç‚·
+	CEnemySpawner::Instance()->EnemyRemove();
 }
 
 void CEnemy2::RemoveChild(CTransform* child)

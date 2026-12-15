@@ -32,7 +32,6 @@ CEnemy5::CEnemy5(const CVector& pos, const CVector& rot, const CVector& scale)
 	mAttackRenge.Tag(ETag::EATTACKRANGE);
 	//–Ú•W’n“_‚ÌÝ’è
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
-
 }
 
 CEnemy5::~CEnemy5()
@@ -40,6 +39,8 @@ CEnemy5::~CEnemy5()
 	CGameScene::Ui()->Score(500);
 	//“|‚·‚×‚«“G‚Ì”‚ð‚PŒ¸‚ç‚·
 	CGameScene::Ui()->EnemyCount(1);
+	//‘¶Ý‚µ‚Ä‚¢‚é“G”‚ð‚PŒ¸‚ç‚·
+	CEnemySpawner::Instance()->EnemyRemove();
 }
 
 void CEnemy5::Update()
