@@ -98,36 +98,58 @@ void CPlayer::Update()
 	//mColliderCapsule3.Update();
 	mPlayerRenge.Update();
 
-	//¶ƒNƒŠƒbƒN‚Å’e”­ŽË
-	if (mInput.Key(VK_LBUTTON))
+	//ƒNƒŠƒA‚µ‚Ä‚©‚ç4•b—§‚Á‚Ä‚¢‚È‚¯‚ê‚Î’e‚ðŒ‚‚Ä‚ê‚é
+	if (CGameScene::Ui()->GetClearTime() <= 240)
 	{
-		if (mBulletCoolTime <= 0)
+		//¶ƒNƒŠƒbƒN‚Å’e”­ŽË
+		if (mInput.Key(VK_LBUTTON))
 		{
-			if (mBulletFlag == false)
+			if (mBulletCoolTime <= 0)
 			{
-				CBullet* bullet = new CBullet();
-				bullet->Set(0.1f, 1.5f);
-				bullet->Position(CVector(1.5f, -3.0f, 35.0f) * mMatrix);
-				bullet->Rotation(mRotation);
-				bullet->Update();
-				mBulletFlag = true;
-				mBulletCoolTime = 20;
-			}
-			else if (mBulletFlag == true)
-			{
-				CBullet* bullet = new CBullet();
-				bullet->Set(0.1f, 1.5f);
-				bullet->Position(CVector(-1.5f, -3.0f, 35.0f) * mMatrix);
-				bullet->Rotation(mRotation);
-				bullet->Update();
-				mBulletFlag = false;
-				mBulletCoolTime = 20;
+				if (mBulletFlag == false)
+				{
+					CBullet* bullet = new CBullet();
+					bullet->Set(0.1f, 1.5f);
+					bullet->Position(CVector(1.5f, -3.0f, 35.0f) * mMatrix);
+					bullet->Rotation(mRotation);
+					bullet->Update();
+					mBulletFlag = true;
+					mBulletCoolTime = 20;
+				}
+				else if (mBulletFlag == true)
+				{
+					CBullet* bullet = new CBullet();
+					bullet->Set(0.1f, 1.5f);
+					bullet->Position(CVector(-1.5f, -3.0f, 35.0f) * mMatrix);
+					bullet->Rotation(mRotation);
+					bullet->Update();
+					mBulletFlag = false;
+					mBulletCoolTime = 20;
+				}
+
+				//CApplication::TaskManager()->Add(bullet);
 			}
 
-			//CApplication::TaskManager()->Add(bullet);
 		}
-
 	}
+	//‚S•b—§‚Á‚Ä‚¢‚½‚ç
+	else
+	{
+		if (Rotation().X() != 0.0f)
+		{
+			Rotation(CVector(0.0f, 0.0f, 0.0f));
+			printf("0‚¶‚á‚È‚¢");
+			CCamera::Instance()->Rotation(CCamera::Instance()->Rotation() + CVector(20.0, 0.0f, 0.0f));
+		}
+		else
+		{
+			//ƒNƒŠƒA—p‚ÌƒJƒƒ‰Ž‹“_‚É‚·‚é
+			CCamera::Instance()->Position(CVector(2.0f, 0.0f, -2.0f));
+			
+		}
+		
+	}
+	
 	/*
 	else
 	{

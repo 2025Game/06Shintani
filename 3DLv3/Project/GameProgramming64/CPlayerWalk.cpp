@@ -54,98 +54,112 @@ void CPlayerWalk::Update()
 		}
 	}
 	CVector rot(dy * 10.0f,dx*10.0f,0.0f);
-	//プレイヤーをカメラ方向へ回転させる
-	mpParent->Rotation(mpParent->Rotation() + rot);
-
 	
-	//カメラを逆回転させる
-	CCamera::Instance()->Rotation(CCamera::Instance()->Rotation() - rot);
-
-	if (mInput.Key('W'))
+	//クリアしてから4秒立っていなければ移動できる
+	if (CGameScene::Ui()->GetClearTime() <= 240)
 	{
-		CVector p = mpParent->Position();
-		if (mInput.Key(MK_RBUTTON))
+		//プレイヤーをカメラ方向へ回転させる
+		mpParent->Rotation(mpParent->Rotation() + rot);
+
+
+		//カメラを逆回転させる
+		CCamera::Instance()->Rotation(CCamera::Instance()->Rotation() - rot);
+		if (mInput.Key('W'))
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY*0.5*mDebuffSpeed);
+			CVector p = mpParent->Position();
+			if (mInput.Key(MK_RBUTTON))
+			{
+				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY * 0.5 * mDebuffSpeed);
+			}
+			else
+			{
+				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY * mDebuffSpeed);
+			}
+
+			//Wキーが押されているときは歩く状態にする
+			mState = EState::EWALK;
+
 		}
 		else
 		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY*mDebuffSpeed);
+			//Wキーが押されていないときは待機状態にする
+			mState = EState::EIDLE;
 		}
-		
-		//Wキーが押されているときは歩く状態にする
-		mState = EState::EWALK;
-		
+
+		if (mInput.Key('A'))
+		{
+			CVector p = mpParent->Position();
+			if (mInput.Key(MK_RBUTTON))
+			{
+				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY * 0.5 * mDebuffSpeed);
+			}
+			else
+			{
+				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY * mDebuffSpeed);
+			}
+
+			//Aキーが押されているときは歩く状態にする
+			mState = EState::EWALK;
+
+		}
+		else
+		{
+			//Aキーが押されていないときは待機状態にする
+			mState = EState::EIDLE;
+		}
+		if (mInput.Key('S'))
+		{
+			CVector p = mpParent->Position();
+			if (mInput.Key(MK_RBUTTON))
+			{
+				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * -VELOCITY * 0.5 * mDebuffSpeed);
+			}
+			else
+			{
+				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * -VELOCITY * mDebuffSpeed);
+			}
+
+			//Sキーが押されているときは歩く状態にする
+			mState = EState::EWALK;
+
+
+		}
+		else
+		{
+			//Sキーが押されていないときは待機状態にする
+			mState = EState::EIDLE;
+		}
+		if (mInput.Key('D'))
+		{
+			CVector p = mpParent->Position();
+			if (mInput.Key(MK_RBUTTON))
+			{
+				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * -VELOCITY * 0.5 * mDebuffSpeed);
+			}
+			else
+			{
+				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * -VELOCITY * mDebuffSpeed);
+			}
+
+			//Dキーが押されているときは歩く状態にする
+			mState = EState::EWALK;
+
+
+		}
+		else
+		{
+			//Dキーが押されていないときは待機状態にする
+			mState = EState::EIDLE;
+		}
 	}
 	else
 	{
-		//Wキーが押されていないときは待機状態にする
+		CVector p = mpParent->Position();
+		
+		mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY*3);
+		mpParent->Rotation(mpParent->Rotation() + CVector(0.0f, 0.8f, 0.0f));
+		
 		mState = EState::EIDLE;
 	}
 	
-	if (mInput.Key('A'))
-	{
-		CVector p = mpParent->Position();
-		if (mInput.Key(MK_RBUTTON))
-		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY* 0.5 * mDebuffSpeed);
-		}
-		else
-		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY * mDebuffSpeed);
-		}
-
-		//Aキーが押されているときは歩く状態にする
-		mState = EState::EWALK;
-
-	}
-	else
-	{
-		//Aキーが押されていないときは待機状態にする
-		mState = EState::EIDLE;
-	}
-	if (mInput.Key('S'))
-	{
-		CVector p = mpParent->Position();
-		if (mInput.Key(MK_RBUTTON))
-		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorZ()  * -VELOCITY* 0.5 * mDebuffSpeed);
-		}
-		else
-		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorZ()  * -VELOCITY * mDebuffSpeed);
-		}
-
-		//Sキーが押されているときは歩く状態にする
-		mState = EState::EWALK;
-
-		
-	}
-	else
-	{
-		//Sキーが押されていないときは待機状態にする
-		mState = EState::EIDLE;
-	}
-	if (mInput.Key('D'))
-	{
-		CVector p = mpParent->Position();
-		if (mInput.Key(MK_RBUTTON))
-		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorX()  * -VELOCITY * 0.5 * mDebuffSpeed);
-		}
-		else
-		{
-			mpParent->Position(p + mpParent->MatrixRotate().VectorX()  * -VELOCITY * mDebuffSpeed);
-		}
-
-		//Dキーが押されているときは歩く状態にする
-		mState = EState::EWALK;
-
-		
-	}
-	else
-	{
-		//Dキーが押されていないときは待機状態にする
-		mState = EState::EIDLE;
-	}
 }

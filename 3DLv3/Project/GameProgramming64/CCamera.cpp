@@ -30,6 +30,11 @@ void CCamera::Start(double left, double right
 
 void CCamera::Update()
 {
+	//クリアしてから4秒～５秒の間はカメラを回転させる
+	if (CGameScene::Ui()->GetClearTime() >= 240 && CGameScene::Ui()->GetClearTime() <= 300)
+	{
+		mRotation = mRotation + CVector(0.0f, -2.0f, 0.0f);
+	}
 	//Jキーで左回転。Lキーで右回転
 	if (mInput.Key('J'))
 	{
@@ -40,7 +45,7 @@ void CCamera::Update()
 		mRotation = mRotation + CVector(0.0f, -2.0f, 0.0f);
 	}
 	CTransform::Update();
-
+	
 	//カメラの位置。注視点、上方向を計算する
 	CVector mCenter = CVector() * mMatrix;
 	CVector mEye = CVector(1.0f, 1.0f, 1.0f) * mMatrix;
@@ -49,51 +54,56 @@ void CCamera::Update()
 	gluLookAt(mEye.X(), mEye.Y(), mEye.Z()
 		, mCenter.X(), mCenter.Y(), mCenter.Z()
 		, mUp.X(), mUp.Y(), mUp.Z());
-
-	double x, y;
-	//マウスの位置を取得する
-	mInput.MouseGetPosition(&x, &y);
-	//前回のマウスの位置と今回のマウスの位置の差分を計算して
-	//カメラの回転に反映する
-	Rotation(Rotation() + CVector(0.0f, (mX - x) * ROTATION_RATE, 0.0f));
-	
-	CTransform* parent = Parent();
-	//親がいたら
-	if (parent != nullptr)
+	//クリアしてから4秒立っていなければカメラは動かせる
+	if (CGameScene::Ui()->GetClearTime() <= 240)
 	{
-		//親の回転が７０以下かつ-７０以上だったら
-		if (parent->Rotation().X() <= 70 && parent->Rotation().X() >= -70)
+		double x, y;
+		//マウスの位置を取得する
+		mInput.MouseGetPosition(&x, &y);
+		//前回のマウスの位置と今回のマウスの位置の差分を計算して
+		//カメラの回転に反映する
+		Rotation(Rotation() + CVector(0.0f, (mX - x) * ROTATION_RATE, 0.0f));
+
+		CTransform* parent = Parent();
+		//親がいたら
+		if (parent != nullptr)
 		{
-			//回転する
-			Rotation(Rotation() - CVector((mY - y) * ROTATION_RATE / 3.0f, 0.0f, 0.0f));
-			//printf("%f\n",parent->Rotation().X());
-		}
-		else if(parent->Rotation().X() >= 70)
-		{
-			parent->Rotation(CVector(68.0, 0.0f, 0.0f));
-		}
-		else
-		{
-			parent->Rotation(CVector(-68.0, 0.0f, 0.0f));
+			//親の回転が７０以下かつ-７０以上だったら
+			if (parent->Rotation().X() <= 70 && parent->Rotation().X() >= -70)
+			{
+				//回転する
+				Rotation(Rotation() - CVector((mY - y) * ROTATION_RATE / 3.0f, 0.0f, 0.0f));
+				//printf("%f\n",parent->Rotation().X());
+			}
+			else if (parent->Rotation().X() >= 70)
+			{
+				parent->Rotation(CVector(68.0, 0.0f, 0.0f));
+			}
+			else
+			{
+				parent->Rotation(CVector(-68.0, 0.0f, 0.0f));
+			}
+
 		}
 		
+
+		//マウスの位置を保存する
+		mX = x;
+		mY = y;
+
+		//モデルビュー行列を取得する
+		glGetFloatv(GL_MODELVIEW_MATRIX, mModelViewMatrix.M());
+		//モデルビュー行列の逆行列を求める
+		mModelViewInverse = mModelViewMatrix.Inverse();
+		//移動分をクリア
+		mModelViewInverse.M()[3] = 0.0f;
+		mModelViewInverse.M()[7] = 0.0f;
+		mModelViewInverse.M()[11] = 0.0f;
+		mModelViewInverse.M()[12] = 0.0f;
+		mModelViewInverse.M()[13] = 0.0f;
+		mModelViewInverse.M()[14] = 0.0f;
 	}
 	
-	//マウスの位置を保存する
-	mX = x;
-	mY = y;
-
-	//モデルビュー行列を取得する
-	glGetFloatv(GL_MODELVIEW_MATRIX, mModelViewMatrix.M());
-	//モデルビュー行列の逆行列を求める
-	mModelViewInverse = mModelViewMatrix.Inverse();
-	//移動分をクリア
-	mModelViewInverse.M()[3] = 0.0f;
-	mModelViewInverse.M()[7] = 0.0f;
-	mModelViewInverse.M()[11] =0.0f;
-	mModelViewInverse.M()[12] =0.0f;
-	mModelViewInverse.M()[13] =0.0f;
-	mModelViewInverse.M()[14] =0.0f;
 }
 
 void CCamera::End()

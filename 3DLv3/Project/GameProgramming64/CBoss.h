@@ -55,6 +55,8 @@ public:
 	void RemoveChild(CTransform* child) override;
 	//シールドが壊されたときにダウンする
 	void BossDown();
+	//クリアしているかを取得する
+	bool GetClearFrag();
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -68,6 +70,7 @@ private:
 	bool mChaseFrag = false;//追従弾を出たことを感知する
 	bool mLaserFrag = false;//レーザーを出すことを検知する
 	bool mDownFrag = false;//ボスがダウン状態かを判別する
+	bool mClearFrag = false;//クリアフラグ
 	int mBulletCoolTime = 0;
 	//モデルのインスタンス
 	static CModel msModel;

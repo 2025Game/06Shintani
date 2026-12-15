@@ -51,6 +51,8 @@ public:
 	//プレイヤーのデバフUI
 	void DebuffFrag(bool frag);
 	void Render();
+	//クリアしてからの時間を取得する
+	int GetClearTime();
 private:
 	float mPosX;	//高度　X座標
 	float mPosY;	//高度　Y回転値
@@ -78,6 +80,7 @@ private:
 
 	int mDebuffTime;//デバフ時間
 	int mDebuffFrashTime;//点滅時間
+	int mClearTime;//クリアしてからの時間
 	bool mPlayerDebuffFrag = false;//プレイヤーのデバフフラグ
 	bool mDebuffTimeFrag = false;//デバフUIの点滅時間用
 
@@ -91,4 +94,6 @@ private:
 	CTexture mSkillUI;//スキルUI
 	CTexture mTimeUI;//時間UI
 	CTexture mDebuffUI;//デバフUI
+	CTexture mClearUnderUI;//クリアUI（下）
+	CTexture mClearLightUI;//クリアUI（右）
 };

@@ -3,7 +3,7 @@
 //#define GRAVITY 0.0625f//d—Í
 #define VELOCITY 0.03f	//‘¬“x
 #define BULLET_TIME 20 //’e‚ÌƒN[ƒ‹ƒ^ƒCƒ€
-#define HP 100
+#define HP 1
 #define SKILL_TIME 900
 #define _USE_MATH_DEFINES
 #define ROTATESPEED 0.7//ƒŒ[ƒU[‚ðŒ‚‚Â‚Æ‚«‚Ìƒ{ƒX‚Ì‰ñ“]‘¬“x
@@ -84,10 +84,12 @@ CBoss::~CBoss()
 	}
 	CGameScene::Ui()->Score(10000);
 	//TODO CLEARˆ—‚ð“ü‚ê‚é
+	mClearFrag = true;
 	//“|‚·‚×‚«“G‚Ì”‚ð‚PŒ¸‚ç‚·
 	//CGameScene::Ui()->EnemyCount(1);
 	//‘¶Ý‚µ‚Ä‚¢‚é“G”‚ð‚PŒ¸‚ç‚·
 	CEnemySpawner::Instance()->EnemyRemove();
+	new CEffect(Position(), 50.0f, 50.0f, "Effect\\exp.tga", 4, 4, 8);
 }
 
 void CBoss::Update()
@@ -543,6 +545,11 @@ void CBoss::BossDown()
 {
 	mDownFrag = true;
 	//printf("ƒ_ƒEƒ“");
+}
+
+bool CBoss::GetClearFrag()
+{
+	return mClearFrag;
 }
 
 void CBoss::Missile()

@@ -150,7 +150,7 @@ void CGameScene::Update()
 	{
 		isPushDebugKey = false;
 	}
-	if (isRenderCollision)
+	if (!isRenderCollision)
 	{
 		//ƒRƒ‰ƒCƒ_‚Ì•`‰æ
 		CCollisionManager::Instance()->Render();

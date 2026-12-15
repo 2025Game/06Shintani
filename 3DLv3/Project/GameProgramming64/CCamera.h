@@ -2,6 +2,7 @@
 #include"CTransform.h"
 #include"CInput.h"
 #include"CXPlayer.h"
+
 /*
 * カメラクラス
 * 画面に表示するエリアを設定する

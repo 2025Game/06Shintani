@@ -8,9 +8,13 @@
 #define SKILL_UI "UI\\SkillUI.png"
 #define TIME_UI "UI\\TimeUI.png"
 #define DEBUFF_UI "UI\\DebuffUI.png"
+#define CLEAR_UNDER_UI "UI\\ClearUnderUI.png"
+#define CLEAR_LIGHT_UI "UI\\ClearLightIUI.png"
 #define HP_UI_SPPED 0.02f//ダメージを食らった時のHPUIの減少スピード
 #define MAX_ENEMYCOUNT 10//何体倒せばボスが出るか
 #define DEBBUF_TIME 300//デバフ時間
+
+
 CUi::CUi()
 	: mTime(0)
 	, mDebuffFrashTime(0)
@@ -42,6 +46,8 @@ CUi::CUi()
 	mSkillUI.Load(SKILL_UI);//SkillのUI
 	mTimeUI.Load(TIME_UI);//TimeのUI
 	mDebuffUI.Load(DEBUFF_UI);//DebuffのUI
+	mClearUnderUI.Load(CLEAR_UNDER_UI);//クリアUI（下）
+	mClearLightUI.Load(CLEAR_LIGHT_UI);//クリアUI（右）
 }
 void CUi::EnemyCount(int enemy)
 {
@@ -126,10 +132,22 @@ void CUi::Score(int score)
 
 void CUi::Update()
 {
-	//時間UI
-	mSec1 = mTime / 60 % 10;
-	mSec2 = mTime / 60 / 10 %6;
-	mMin = mTime  / 60 / 10 / 6;
+	//クリアフラグが立っていなければ
+	if (CBoss::Instance()->GetClearFrag() == false)
+	{
+		//時間を計測する
+		//時間UI
+		mSec1 = mTime / 60 % 10;
+		mSec2 = mTime / 60 / 10 % 6;
+		mMin = mTime / 60 / 10 / 6;
+	}
+	//クリアフラグが立ったら
+	else
+	{
+		//クリアしてからの時間を計測する
+		mClearTime++;
+	}
+	
 
 	//HP、シールドがゆっくり減っていくように見せる
 	//プレイヤーのHP
@@ -174,6 +192,7 @@ void CUi::Update()
 		}
 	}
 
+	//敵を指定数倒したら
 	if (mEnemy <= 0)
 	{
 		
@@ -188,6 +207,7 @@ void CUi::Update()
 		}
 		
 	}
+
 }
 void CUi::DebuffFrag(bool frag)
 {
@@ -199,115 +219,198 @@ void CUi::DebuffFrag(bool frag)
 }
 void CUi::Render()
 {
-	CCamera::Start(0, 800, 0, 600);	//2D描画開始
-	//文字列編集エリアの作成
-	char buf[64];
-
-	//UIの表示
-	mScoreUI.DrawImage(300.0f, 600.0f, 550.0f, 605.0f, 115, 2100, 520, 190);
-	mSkillUI.DrawImage(500.0f, 800.0f, 0.0f, 50.0f, 210, 1840, 580, 275);
-	mTimeUI.DrawImage(0.0f, 300.0f, 550.0f, 605.0f, 60, 2130, 560, 110);
-
-	// プレイヤーのHP割合
-	float player_hp_rate = (float)mPlayerHp / mMaxPlayerHp;
-
-	if (player_hp_rate < 0.0f) player_hp_rate = 0.0f;
-	if (player_hp_rate > 1.0f) player_hp_rate = 1.0f;
-	// ボスのHP割合
-	float boss_hp_rate = (float)mBossHp / mMaxBossHp;
-
-	if (boss_hp_rate < 0.0f) boss_hp_rate = 0.0f;
-	if (boss_hp_rate > 1.0f) boss_hp_rate = 1.0f;
-
-	// プレイヤーのシールド割合
-	float shield_rate = (float)mPlayerShield / mMaxPlayerShield;
-
-	if (shield_rate < 0.0f) shield_rate = 0.0f;
-	if (shield_rate > 1.0f) shield_rate = 1.0f;
-	//プレイヤーのShieldUIの裏を作成
-	// 色を灰色にする
-	glColor4f(0.8f, 0.8f, 0.8f, 1.0f);
-	glBegin(GL_QUADS);
-	float shield_x = 30.0f;
-	float shield_y = 25.0f;
-
-	float shield_width = 300.0f;
-	float shield_height = 15.0f;
-	glVertex2f(shield_x, shield_y);
-	glVertex2f(shield_x + shield_width, shield_y);
-	glVertex2f(shield_x + shield_width, shield_y + shield_height);
-	glVertex2f(shield_x, shield_y + shield_height);
-
-	//HPUIの裏を作成
-	//プレイヤー
-	glBegin(GL_QUADS);
-	float player_hp_x = 30.0f;
-	float player_hp_y = 5.0f;
-
-	float player_hp_width = 300.0f;
-	float player_hp_height = 15.0f;
-	glVertex2f(player_hp_x, player_hp_y);
-	glVertex2f(player_hp_x + player_hp_width, player_hp_y);
-	glVertex2f(player_hp_x + player_hp_width, player_hp_y + player_hp_height);
-	glVertex2f(player_hp_x, player_hp_y + player_hp_height);
-
-	glEnd();
-
-	if (mBossFrag == true)
+	
+	//クリアしてから4秒立っていなければ描画する
+	if (GetClearTime()<=240)
 	{
-		if (mViewBossHp <= mMaxBossHp)
-		{
-			if (mBossHpStopFrag == false)
-			{
-				mViewBossHp += 0.5;
-			}
+		CCamera::Start(0, 800, 0, 600);	//2D描画開始
+		//文字列編集エリアの作成
+		char buf[64];
 
-		}
-		else
-		{
-			if (mBossHpStopFrag == false)
-			{
-				mBossHp = mMaxBossHp;
-				mBossHpStopFrag = true;
-			}
+		//mClearLightUI.DrawImage(550.0f, 800.0f, 0.0f, 600.0f, 1160, 1670, 940, 0);
+		//mClearUnderUI.DrawImage(0.0f, 560.0f, 0.0f, 195.0f, 0, 1160, 940, 640);
+		//UIの表示
+		mScoreUI.DrawImage(300.0f, 600.0f, 550.0f, 605.0f, 115, 2100, 520, 190);
+		mSkillUI.DrawImage(500.0f, 800.0f, 0.0f, 50.0f, 210, 1840, 580, 275);
+		mTimeUI.DrawImage(0.0f, 300.0f, 550.0f, 605.0f, 60, 2130, 560, 110);
 
-		}
+		// プレイヤーのHP割合
+		float player_hp_rate = (float)mPlayerHp / mMaxPlayerHp;
 
-		//ボスのHPUI
+		if (player_hp_rate < 0.0f) player_hp_rate = 0.0f;
+		if (player_hp_rate > 1.0f) player_hp_rate = 1.0f;
+		// ボスのHP割合
+		float boss_hp_rate = (float)mBossHp / mMaxBossHp;
+
+		if (boss_hp_rate < 0.0f) boss_hp_rate = 0.0f;
+		if (boss_hp_rate > 1.0f) boss_hp_rate = 1.0f;
+
+		// プレイヤーのシールド割合
+		float shield_rate = (float)mPlayerShield / mMaxPlayerShield;
+
+		if (shield_rate < 0.0f) shield_rate = 0.0f;
+		if (shield_rate > 1.0f) shield_rate = 1.0f;
+		//プレイヤーのShieldUIの裏を作成
+		// 色を灰色にする
+		glColor4f(0.8f, 0.8f, 0.8f, 1.0f);
 		glBegin(GL_QUADS);
-		float boss_hp_x = 250.0f;
-		float boss_hp_y = 500.0f;
+		float shield_x = 30.0f;
+		float shield_y = 25.0f;
 
-		float boss_hp_width = 300.0f;
-		float boss_hp_height = 15.0f;
-		glVertex2f(boss_hp_x, boss_hp_y);
-		glVertex2f(boss_hp_x + boss_hp_width, boss_hp_y);
-		glVertex2f(boss_hp_x + boss_hp_width, boss_hp_y + boss_hp_height);
-		glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+		float shield_width = 300.0f;
+		float shield_height = 15.0f;
+		glVertex2f(shield_x, shield_y);
+		glVertex2f(shield_x + shield_width, shield_y);
+		glVertex2f(shield_x + shield_width, shield_y + shield_height);
+		glVertex2f(shield_x, shield_y + shield_height);
+
+		//HPUIの裏を作成
+		//プレイヤー
+		glBegin(GL_QUADS);
+		float player_hp_x = 30.0f;
+		float player_hp_y = 5.0f;
+
+		float player_hp_width = 300.0f;
+		float player_hp_height = 15.0f;
+		glVertex2f(player_hp_x, player_hp_y);
+		glVertex2f(player_hp_x + player_hp_width, player_hp_y);
+		glVertex2f(player_hp_x + player_hp_width, player_hp_y + player_hp_height);
+		glVertex2f(player_hp_x, player_hp_y + player_hp_height);
 
 		glEnd();
-		//ボスのHP減少UI
-		float view_boss_hp_rate = mViewBossHp / mMaxBossHp;
+
+		if (mBossFrag == true)
+		{
+			if (mViewBossHp <= mMaxBossHp)
+			{
+				if (mBossHpStopFrag == false)
+				{
+					mViewBossHp += 0.5;
+				}
+
+			}
+			else
+			{
+				if (mBossHpStopFrag == false)
+				{
+					mBossHp = mMaxBossHp;
+					mBossHpStopFrag = true;
+				}
+
+			}
+
+			//ボスのHPUI
+			glBegin(GL_QUADS);
+			float boss_hp_x = 250.0f;
+			float boss_hp_y = 500.0f;
+
+			float boss_hp_width = 300.0f;
+			float boss_hp_height = 15.0f;
+			glVertex2f(boss_hp_x, boss_hp_y);
+			glVertex2f(boss_hp_x + boss_hp_width, boss_hp_y);
+			glVertex2f(boss_hp_x + boss_hp_width, boss_hp_y + boss_hp_height);
+			glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+
+			glEnd();
+			//ボスのHP減少UI
+			float view_boss_hp_rate = mViewBossHp / mMaxBossHp;
+
+			// 色をオレンジ色にする
+			glColor4f(1.0f, 0.5f, 0.0f, 1.0f);
+
+			glBegin(GL_QUADS);
+
+			glVertex2f(boss_hp_x, boss_hp_y);
+			glVertex2f(boss_hp_x + boss_hp_width * view_boss_hp_rate, boss_hp_y);
+			glVertex2f(boss_hp_x + boss_hp_width * view_boss_hp_rate, boss_hp_y + boss_hp_height);
+			glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+
+			glEnd();
+			// 色を緑にする
+			glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+			// ボスのHPによって色変更
+			if (boss_hp_rate > 0.7f)
+			{
+				glColor3f(0.0f, 1.0f, 0.0f); // 緑
+			}
+			else if (boss_hp_rate > 0.3f)
+			{
+				glColor3f(1.0f, 1.0f, 0.0f); // 黄
+			}
+			else
+			{
+				glColor3f(1.0f, 0.0f, 0.0f); // 赤
+			}
+			// HPバー描画
+			glBegin(GL_QUADS);
+
+			glVertex2f(boss_hp_x, boss_hp_y);
+			glVertex2f(boss_hp_x + boss_hp_width * boss_hp_rate, boss_hp_y);
+			glVertex2f(boss_hp_x + boss_hp_width * boss_hp_rate, boss_hp_y + boss_hp_height);
+			glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+
+			glEnd();
+			// 色を白にする
+			glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+
+			//ボスの名前UIの表示
+			//文字列の設定
+			sprintf(buf, "BOSS:ADOON");
+			//文字列の描画
+			mFont.Draw(340, 530, 7, 14, buf);
+			glEnd();
+		}
+
+		//プレイヤーのシールドの耐久値減少用UI
+		float view_shield_rate = mViewPlayerShield / mMaxPlayerShield;
 
 		// 色をオレンジ色にする
 		glColor4f(1.0f, 0.5f, 0.0f, 1.0f);
 
 		glBegin(GL_QUADS);
 
-		glVertex2f(boss_hp_x, boss_hp_y);
-		glVertex2f(boss_hp_x + boss_hp_width * view_boss_hp_rate, boss_hp_y);
-		glVertex2f(boss_hp_x + boss_hp_width * view_boss_hp_rate, boss_hp_y + boss_hp_height);
-		glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+		glVertex2f(shield_x, shield_y);
+		glVertex2f(shield_x + shield_width * view_shield_rate, shield_y);
+		glVertex2f(shield_x + shield_width * view_shield_rate, shield_y + shield_height);
+		glVertex2f(shield_x, shield_y + shield_height);
+
+		glEnd();
+		//HPの減少用UI
+		//プレイヤー
+		float view_player_hp_rate = mViewPlayerHp / mMaxPlayerHp;
+
+		// 色をオレンジ色にする
+		glColor4f(1.0f, 0.5f, 0.0f, 1.0f);
+
+		glBegin(GL_QUADS);
+
+		glVertex2f(player_hp_x, player_hp_y);
+		glVertex2f(player_hp_x + player_hp_width * view_player_hp_rate, player_hp_y);
+		glVertex2f(player_hp_x + player_hp_width * view_player_hp_rate, player_hp_y + player_hp_height);
+		glVertex2f(player_hp_x, player_hp_y + player_hp_height);
+
+		glEnd();
+
+
+		// プレイヤーのシールドバー描画
+		// 色を青にする
+		glColor4f(0.0f, 1.0f, 1.0f, 1.0f);
+		glBegin(GL_QUADS);
+
+		glVertex2f(shield_x, shield_y);
+		glVertex2f(shield_x + shield_width * shield_rate, shield_y);
+		glVertex2f(shield_x + shield_width * shield_rate, shield_y + shield_height);
+		glVertex2f(shield_x, shield_y + shield_height);
 
 		glEnd();
 		// 色を緑にする
 		glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-		// ボスのHPによって色変更
-		if (boss_hp_rate > 0.7f)
+		// プレイヤーのHPによって色変更
+		if (player_hp_rate > 0.7f)
 		{
 			glColor3f(0.0f, 1.0f, 0.0f); // 緑
 		}
-		else if (boss_hp_rate > 0.3f)
+		else if (player_hp_rate > 0.3f)
 		{
 			glColor3f(1.0f, 1.0f, 0.0f); // 黄
 		}
@@ -318,168 +421,131 @@ void CUi::Render()
 		// HPバー描画
 		glBegin(GL_QUADS);
 
-		glVertex2f(boss_hp_x, boss_hp_y);
-		glVertex2f(boss_hp_x + boss_hp_width * boss_hp_rate, boss_hp_y);
-		glVertex2f(boss_hp_x + boss_hp_width * boss_hp_rate, boss_hp_y + boss_hp_height);
-		glVertex2f(boss_hp_x, boss_hp_y + boss_hp_height);
+		glVertex2f(player_hp_x, player_hp_y);
+		glVertex2f(player_hp_x + player_hp_width * player_hp_rate, player_hp_y);
+		glVertex2f(player_hp_x + player_hp_width * player_hp_rate, player_hp_y + player_hp_height);
+		glVertex2f(player_hp_x, player_hp_y + player_hp_height);
 
 		glEnd();
+
+
+
 		// 色を白にする
 		glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
 
-		//ボスの名前UIの表示
-		//文字列の設定
-		sprintf(buf, "BOSS:ADOON");
-		//文字列の描画
-		mFont.Draw(340, 530, 7, 14, buf);
-		glEnd();
-	}
 
-	//プレイヤーのシールドの耐久値減少用UI
-	float view_shield_rate = mViewPlayerShield / mMaxPlayerShield;
+		//デバフUIの表示
 
-	// 色をオレンジ色にする
-	glColor4f(1.0f, 0.5f, 0.0f, 1.0f);
-
-	glBegin(GL_QUADS);
-
-	glVertex2f(shield_x, shield_y);
-	glVertex2f(shield_x + shield_width * view_shield_rate, shield_y);
-	glVertex2f(shield_x + shield_width * view_shield_rate, shield_y + shield_height);
-	glVertex2f(shield_x, shield_y + shield_height);
-
-	glEnd();
-	//HPの減少用UI
-	//プレイヤー
-	float view_player_hp_rate = mViewPlayerHp / mMaxPlayerHp;
-
-	// 色をオレンジ色にする
-	glColor4f(1.0f, 0.5f, 0.0f, 1.0f);
-
-	glBegin(GL_QUADS);
-
-	glVertex2f(player_hp_x, player_hp_y);
-	glVertex2f(player_hp_x + player_hp_width * view_player_hp_rate, player_hp_y);
-	glVertex2f(player_hp_x + player_hp_width * view_player_hp_rate, player_hp_y + player_hp_height);
-	glVertex2f(player_hp_x, player_hp_y + player_hp_height);
-
-	glEnd();
-
-	
-	// プレイヤーのシールドバー描画
-	// 色を青にする
-	glColor4f(0.0f, 1.0f, 1.0f, 1.0f);
-	glBegin(GL_QUADS);
-	
-	glVertex2f(shield_x, shield_y);
-	glVertex2f(shield_x + shield_width * shield_rate, shield_y);
-	glVertex2f(shield_x + shield_width * shield_rate, shield_y + shield_height);
-	glVertex2f(shield_x, shield_y + shield_height);
-	
-	glEnd();
-	// 色を緑にする
-	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-	// プレイヤーのHPによって色変更
-	if (player_hp_rate > 0.7f)
-	{
-		glColor3f(0.0f, 1.0f, 0.0f); // 緑
-	}
-	else if (player_hp_rate > 0.3f)
-	{
-		glColor3f(1.0f, 1.0f, 0.0f); // 黄
-	}
-	else
-	{
-		glColor3f(1.0f, 0.0f, 0.0f); // 赤
-	}
-	// HPバー描画
-	glBegin(GL_QUADS);
-	
-	glVertex2f(player_hp_x, player_hp_y);
-	glVertex2f(player_hp_x + player_hp_width * player_hp_rate, player_hp_y);
-	glVertex2f(player_hp_x + player_hp_width * player_hp_rate, player_hp_y + player_hp_height);
-	glVertex2f(player_hp_x, player_hp_y + player_hp_height);
-
-	glEnd();
-
-	
-
-	// 色を白にする
-	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-
-	
-	//デバフUIの表示
-
-	if (mPlayerDebuffFrag == true)
-	{
-		if (mDebuffTimeFrag == false)
+		if (mPlayerDebuffFrag == true)
 		{
-			//デバフUIを表示させる
-			mDebuffUI.DrawImage(250.0f, 300.0f, 45.0f, 85.0f, 220, 1100, 990, 150);
+			if (mDebuffTimeFrag == false)
+			{
+				//デバフUIを表示させる
+				mDebuffUI.DrawImage(250.0f, 300.0f, 45.0f, 85.0f, 220, 1100, 990, 150);
+			}
+
 		}
-		
-	}
-	//デバフ時間が残り3分の1になったら
-	if (mDebuffTime <= DEBBUF_TIME/3)
-	{
-		//デバフUIを点滅させる
-		mDebuffFrashTime++;
-		if (mDebuffFrashTime >= 20)
+		//デバフ時間が残り3分の1になったら
+		if (mDebuffTime <= DEBBUF_TIME / 3)
+		{
+			//デバフUIを点滅させる
+			mDebuffFrashTime++;
+			if (mDebuffFrashTime >= 20)
+			{
+				mDebuffFrashTime = 0;
+				mDebuffTimeFrag = !mDebuffTimeFrag;
+			}
+		}
+		else
 		{
 			mDebuffFrashTime = 0;
-			mDebuffTimeFrag = !mDebuffTimeFrag;
+			mDebuffTimeFrag = false;
 		}
+		//HPUIの表示
+		mHpUI.DrawImage(0.0f, 350.0f, 0.0f, 50.0f, 60, 2130, 520, 230);
+		//Scoreの表示
+		//文字列の設定
+		sprintf(buf, "SCORE:%d", mScore);
+		//文字列の描画
+		mFont.Draw(320, 580, 8, 16, buf);
+		//Timeの表示
+		//文字列の設定
+		sprintf(buf, "%d:%d%d", mMin, mSec2, mSec1);
+		//文字列の描画
+		mFont.Draw(120, 580, 8, 16, buf);
+		//EnemyCountの表示
+		// //文字列の設定
+		sprintf(buf, "--MISSION--");
+		//文字列の描画
+		mFont.Draw(20, 530, 7, 14, buf);
+		//文字列の設定
+		sprintf(buf, " ENEMY %d/%d", mEnemy, MAX_ENEMYCOUNT);
+		//文字列の描画
+		mFont.Draw(20, 500, 6, 12, buf);
+
+		//描画色の設定（緑色の半透明）
+		glColor4f(0.0f, 1.0f, 0.0f, 0.5f);
+
+		//Y座標の表示
+		//文字列の設定
+		sprintf(buf, "X:%7.2f", mPosX);
+		//文字列の描画
+		mFont.Draw(650, 130, 8, 16, buf);
+
+		//X軸回転値の表示
+		//文字列の設定
+		sprintf(buf, "Y:%7.2f", mPosY);
+		//文字列の描画
+		mFont.Draw(650, 100, 8, 16, buf);
+
+		//Y軸回転値の表示
+		//文字列の設定
+		sprintf(buf, "Z:%7.2f", mPosZ);
+		//文字列の描画
+		mFont.Draw(650, 70, 8, 16, buf);
+
+
+		CCamera::End();	//2D描画終了
 	}
-	else
+	//クリアから６秒立ったら
+	else if(GetClearTime() >= 360)
 	{
-		mDebuffFrashTime = 0;
-		mDebuffTimeFrag = false;
+		CCamera::Start(0, 800, 0, 600);	//2D描画開始
+		//ゲームクリア
+		mFont.Draw(100, 500, 18, 36, "GAME CLEAR!");
+		//クリアUI（右）
+		static float  light_l=750, light_r=1000, light_b=0, light_t=600;
+		if (light_l >= 555)
+		{
+			light_l-=5;
+		}
+		if (light_r >= 805)
+		{
+			light_r-=5;
+		}
+		
+		mClearLightUI.DrawImage(light_l, light_r, light_b, light_t, 1160, 1670, 940, 0);
+		//クリアUI（下）
+		static float  under_l = 0, under_r = 560, under_b = -200, under_t = -5;
+		if (under_b <= -5)
+		{
+			under_b+=5;
+		}
+		if (under_t <= 190)
+		{
+			under_t+=5;
+		}
+		mClearUnderUI.DrawImage(under_l,under_r, under_b, under_t, 0, 1160, 940, 640);
+
+
+		CCamera::End();	//2D描画終了
 	}
-	//HPUIの表示
-	mHpUI.DrawImage(0.0f, 350.0f, 0.0f, 50.0f, 60, 2130, 520, 230);
-	//Scoreの表示
-	//文字列の設定
-	sprintf(buf, "SCORE:%d", mScore);
-	//文字列の描画
-	mFont.Draw(320, 580, 8, 16, buf); 
-	//Timeの表示
-	//文字列の設定
-	sprintf(buf, "%d:%d%d",mMin,mSec2,mSec1);
-	//文字列の描画
-	mFont.Draw(120, 580, 8, 16, buf);
-	//EnemyCountの表示
-	// //文字列の設定
-	sprintf(buf, "--MISSION--");
-	//文字列の描画
-	mFont.Draw(20, 530, 7, 14, buf);
-	//文字列の設定
-	sprintf(buf," ENEMY %d/%d", mEnemy,MAX_ENEMYCOUNT);
-	//文字列の描画
-	mFont.Draw(20,500, 6, 12, buf);
-
-	//描画色の設定（緑色の半透明）
-	glColor4f(0.0f, 1.0f, 0.0f, 0.5f);
-
-	//Y座標の表示
-	//文字列の設定
-	sprintf(buf, "X:%7.2f", mPosX);
-	//文字列の描画
-	mFont.Draw(650, 130, 8, 16, buf);
-
-	//X軸回転値の表示
-	//文字列の設定
-	sprintf(buf, "Y:%7.2f", mPosY);
-	//文字列の描画
-	mFont.Draw(650, 100, 8, 16, buf);
-
-	//Y軸回転値の表示
-	//文字列の設定
-	sprintf(buf, "Z:%7.2f", mPosZ);
-	//文字列の描画
-	mFont.Draw(650, 70, 8, 16, buf);
-
 	
-	CCamera::End();	//2D描画終了
+}
+
+int CUi::GetClearTime()
+{
+	return mClearTime;
 }
 
 void CUi::Start()
