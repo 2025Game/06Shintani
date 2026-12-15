@@ -53,6 +53,8 @@ public:
 	void Render();
 	//クリアしてからの時間を取得する
 	int GetClearTime();
+	//ボスフラグを取得する
+	bool GetBossFrag();
 private:
 	float mPosX;	//高度　X座標
 	float mPosY;	//高度　Y回転値

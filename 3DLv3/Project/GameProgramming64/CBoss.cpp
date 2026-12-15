@@ -3,11 +3,11 @@
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.03f	//速度
 #define BULLET_TIME 20 //弾のクールタイム
-#define HP 1
-#define SKILL_TIME 900
+#define HP 50
+#define SKILL_TIME 420
 #define _USE_MATH_DEFINES
 #define ROTATESPEED 0.7//レーザーを撃つときのボスの回転速度
-#define DOWNTIME 300 //ボスのダウンが直すまでの時間
+#define DOWNTIME 300 //ボスのダウンが直るまでの時間
 #include<math.h>
 
 //ラジアンを度数に変換するための定数
@@ -22,10 +22,14 @@ CBoss* CBoss::spBoss = nullptr;
 
 CBoss* CBoss::Instance()
 {
-	if (spBoss == nullptr)
+	if (CGameScene::Ui()->GetBossFrag() == true&&CEnemySpawner::Instance()->GetBossSpawnFrag()==true)
 	{
-		spBoss = new CBoss(CVector(0.0f, 10.0f, -30.0f));
+		if (spBoss == nullptr)
+		{
+			spBoss = new CBoss(CVector(0.0f, 0.0f, 0.0f));
+		}
 	}
+	
 	return spBoss;	//インスタンスのポインタを返す
 }
 
@@ -37,6 +41,8 @@ CBoss::CBoss(const CVector& pos, const CVector& rot, const CVector& scale)
 	, mSkillTime(0)
 	, mChaseBulletTime(0)
 	, mDownTime(0)
+	, mpDown(nullptr)
+	, mpShield(nullptr)
 {
 
 	//モデルポインタの設定
@@ -147,7 +153,6 @@ void CBoss::Update()
 	{
 		mSkillTime = 0;
 		int random= rand() % 5+1;//1～５の数をランダムに出す
-		random = 3;
 		if (random == 1)
 		{
 			//追従ミサイルを数発出す
@@ -374,14 +379,14 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 								if (mBulletCoolTime <= 0)
 								{
 									//球を発射します
-									/*
+									
 									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
 									bullet->Set(0.1f, 1.5f);
 									bullet->Position(CVector(0.0f, 0.0f, 2.0f) * mMatrix);
 									bullet->Rotation(mRotation);
 									bullet->Update();
 									mBulletCoolTime = BULLET_TIME;
-									*/
+									
 									//printf("弾発射");
 								}
 
@@ -549,7 +554,11 @@ void CBoss::BossDown()
 
 bool CBoss::GetClearFrag()
 {
-	return mClearFrag;
+	if (spBoss != nullptr)
+	{
+		return mClearFrag;
+	}
+	
 }
 
 void CBoss::Missile()

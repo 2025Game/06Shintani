@@ -20,6 +20,7 @@ CEnemy2::CEnemy2(const CVector& pos, const CVector& rot, const CVector& scale)
 	, mColliderCapsule4(this, &mCombinedMatrix, CVector(10.0f, 4.0f, -10.0f), CVector(-10.0f, 4.0f, -10.0f), 2.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 50.0f)
 	, mHp(5)
+	, mpShield(nullptr)
 {
 	
 	//モデルポインタの設定

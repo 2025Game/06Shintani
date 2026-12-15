@@ -43,6 +43,7 @@ void CCharacter3::RenderDebug(float r, float g, float b)
 	glMultMatrixf(CMatrix().Translate(pos.X(), pos.Y(), pos.Z()).M());
 	//DIFFUSEê‘êFê›íË
 	float c[] = { r, g, b, 1.0f };
+	glMaterialfv(GL_FRONT, GL_DIFFUSE, c);
 	glutSolidCube(mScale.X() * 5.0f);
 	glPopMatrix();
 }

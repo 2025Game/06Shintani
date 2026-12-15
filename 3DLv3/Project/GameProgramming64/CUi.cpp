@@ -11,7 +11,7 @@
 #define CLEAR_UNDER_UI "UI\\ClearUnderUI.png"
 #define CLEAR_LIGHT_UI "UI\\ClearLightIUI.png"
 #define HP_UI_SPPED 0.02f//ダメージを食らった時のHPUIの減少スピード
-#define MAX_ENEMYCOUNT 10//何体倒せばボスが出るか
+#define MAX_ENEMYCOUNT 3//何体倒せばボスが出るか
 #define DEBBUF_TIME 300//デバフ時間
 
 
@@ -198,10 +198,7 @@ void CUi::Update()
 		
 		if (mBossFrag==false)
 		{
-			CWarp*warp= new CWarp(EEnemyType::BOSS);
-			warp->Scale(CVector(5.0f, 5.0f, 5.0f));
-			warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
-			CVector warpPos = warp->Position();
+			CEnemySpawner::Instance()->BossSpawn();
 			CEnemySpawner::Instance()->SetSpawnFrag(true);
 			mBossFrag = true;
 		}
@@ -546,6 +543,11 @@ void CUi::Render()
 int CUi::GetClearTime()
 {
 	return mClearTime;
+}
+
+bool CUi::GetBossFrag()
+{
+	return mBossFrag;
 }
 
 void CUi::Start()

@@ -138,7 +138,7 @@ void CPlayer::Update()
 		if (Rotation().X() != 0.0f)
 		{
 			Rotation(CVector(0.0f, 0.0f, 0.0f));
-			printf("0‚¶‚á‚È‚¢");
+			//printf("0‚¶‚á‚È‚¢");
 			CCamera::Instance()->Rotation(CCamera::Instance()->Rotation() + CVector(20.0, 0.0f, 0.0f));
 		}
 		else

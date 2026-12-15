@@ -22,7 +22,7 @@ CEnemyShield::CEnemyShield(CCharacter3* parent, float y,float z,int hp)
 	//モデルポインタの設定
 	CCharacter3::mpModel = &msModel;
 	mScale = CVector(10.00f, 10.00f, 10.00f);
-	mPosition = CVector(0.0f, y, z);
+	mPosition =CVector(0.0f, y, z);
 	Tag(ETag::EENEMY);
 	mCollider[0].Tag(ETag::EENEMY);
 	mCollider[1].Tag(ETag::EENEMY);
@@ -72,26 +72,23 @@ void CEnemyShield::Update()
 	else if (rate <= 0.3)
 	{
 		//HPが3割以下の時はシールドの見た目を赤色にする
-		static bool ShieldHpFlag = false;
-		if (!ShieldHpFlag)
-		{
-			//TODO　モデルを赤色にする
-			mpModel = &msModelRed;
-			ShieldHpFlag = true;
-		}
 
+		//TODO　モデルを赤色にする
+		if (mpModel != &msModelRed)
+		{
+			mpModel = &msModelRed;
+		}
 	}
-	if (rate <= 0.7)
+	else if (rate <= 0.7)
 	{
 		//HPが７割以下の時はシールドの見た目を黄色にする
-		static bool ShieldHpFlag = false;
-		if (!ShieldHpFlag)
+		
+		//TODO　モデルを黄色にする
+		if (mpModel != &msModelYellow)
 		{
-			//TODO　モデルを黄色にする
 			mpModel = &msModelYellow;
-			ShieldHpFlag = true;
 		}
-
+		
 	}
 
 	//CTransform::Update();

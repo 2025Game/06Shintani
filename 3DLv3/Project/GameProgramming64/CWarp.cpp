@@ -86,14 +86,15 @@ void CWarp::Update()
 			}
 			case EEnemyType::BOSS:
 			{
-				CBoss* enemy = new CBoss(CVector(0.0f, 0.0f, 0.0f));
-				enemy->Position(mPosition);
+				CEnemySpawner::Instance()->SetBossFrag(true);
+				CBoss::Instance();
+				CBoss::Instance()->Position(mPosition);
 				mMaxGateFrag = true;
 				mGateTime = 0;
 				break;
 			}
 			
-			return;
+			//return;
 			}
 		}
 
@@ -162,4 +163,5 @@ void CWarp::LoadModel()
 		msModel.Load(MODEL_WARP);
 	}
 }
+
 

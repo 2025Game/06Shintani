@@ -12,7 +12,8 @@ CEnemySpawner::CEnemySpawner()
 	:mTime(SPAWNTIME)
 	,mEnemys(0)
 {
-	
+	//ゲーム開始時に一体スポーンさせる
+	Spawn();
 }
 // インスタンスの取得
 CEnemySpawner * CEnemySpawner::Instance()
@@ -49,7 +50,7 @@ void CEnemySpawner::Update()
 
 void CEnemySpawner::Spawn()
 {
-	int r= rand() % 99+1;//1～100のランダムな数字を呼び出す
+	int r= rand() % 100+1;//1～100のランダムな数字を呼び出す
 	
 	if (r >= 1 && r <= 20)//数字が1から20だった場合は
 	{
@@ -112,6 +113,14 @@ void CEnemySpawner::Spawn()
 void CEnemySpawner::SetSpawnFrag(bool frag)
 {
 	mSpawnFrag = frag;
+}
+
+void CEnemySpawner::BossSpawn()
+{
+	CWarp* warp = new CWarp(EEnemyType::BOSS);
+	warp->Scale(CVector(5.0f, 5.0f, 5.0f));
+	warp->Position(CVector(rand() % 150 - 150, rand() % 150 - 150, rand() % 150 - 150));
+	CVector warpPos = warp->Position();
 }
 
 void CEnemySpawner::BossSkillSpawn()
@@ -286,6 +295,16 @@ void CEnemySpawner::EnemyRemove()
 {
 	//存在している敵数を１減らす
 	mEnemys -= 1;
+}
+
+bool CEnemySpawner::GetBossSpawnFrag()
+{
+	return mBossSpawnFrag;
+}
+
+void CEnemySpawner::SetBossFrag(bool frag)
+{
+	mBossSpawnFrag = frag;
 }
 
 
