@@ -139,26 +139,26 @@ void CBoss::Update()
 	if (mSkillTime >= SKILL_TIME)
 	{
 		mSkillTime = 0;
-		int random= rand() % 1+4;//1～５の数をランダムに出す
+		int random= rand() % 5+1;//1～５の数をランダムに出す
 
 		if (random == 1)
 		{
-			//TODO 追従ミサイルを数発出す
+			//追従ミサイルを数発出す
 			Missile();
 		}
 		else if (random == 2)
 		{
-			//TODO レーザーを出す
+			//レーザーを出す
 			AimLine();
 		}
 		else if (random == 3)
 		{
-			//TODO 雑魚敵を呼び出す
+			//雑魚敵を呼び出す
 			CEnemySpawner::Instance()->BossSkillSpawn();
 		}
 		else if (random == 4)
 		{
-			//TODO シールドを貼る
+			//シールドを貼る
 			if (mpShield == nullptr)
 			{
 				//シールドの作成
@@ -182,13 +182,16 @@ void CBoss::Update()
 		//２発目を撃つ
 		Missile();
 	}
-	
+	//ボスがダウンしたら
 	if (mDownFrag == true)
 	{
+		//ダウン復帰時間を進める
 		mDownTime++;
 	}
+	//ダウン復帰時間がDOWNTIMEを超えると
 	if (mDownTime >= DOWNTIME)
 	{
+		//ダウンを終了する
 		//printf("ダウンが終了");
 		mDownTime = 0;
 		mDownFrag = false;
@@ -257,11 +260,12 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 			{
 				//if (o->Tag() == ETag::EBULLET || (o->Tag() == ETag::EPLAYERRANGE)) return;
 
+				//ボスがダウンしていなかったら
 				if (mDownFrag == false)
 				{
-
 					//printf("攻撃する");
-						//printf("索敵範囲に入った");
+					//printf("索敵範囲に入った");
+					
 					//索敵範囲内にいるとき技のクールタイムをすすめる
 					mSkillTime++;
 					//プレイヤーのポインタが0以外の時
@@ -396,10 +400,12 @@ void CBoss::Collision(CCollider* m, CCollider* o)
 					//プレイヤーを追いかける
 
 				}
+				//ボスがダウンしていたら
 				else
 				{
 					if (mpDown==nullptr)
 					{
+						//ダウンエフェクトを出す
 						//printf("エフェクト");
 						mpDown = new CDown(this, 10, 0);
 					}

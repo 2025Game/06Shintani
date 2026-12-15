@@ -67,6 +67,7 @@ void CAimLine::Update()
 		}
 		mBlinkTimer = 0;
 		mVisibleFrag = true;
+		mLaserFrag = false;
 	}
 	//タイマーが3秒に達したら
 	else if (mBlinkTimer >= 180)

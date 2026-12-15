@@ -6,7 +6,7 @@
 //静的メンバ変数の定着
 CModel CDown::msModel;
 
-//親とシールドの位置(前)とHpを決める
+//親とエフェクトの位置(前)とHpを決める
 CDown::CDown(CCharacter3* parent, float y, float z)
 {
 	//親のポインタを保存

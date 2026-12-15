@@ -12,7 +12,7 @@ class CDown :public CCharacter3
 {
 
 public:
-	//親とシールドの位置(上下と前)とHpを決める
+	//親とエフェクトの位置(上下と前)とHpを決める
 	CDown(CCharacter3* parent, float y, float z);
 	~CDown();
 	void Update();
