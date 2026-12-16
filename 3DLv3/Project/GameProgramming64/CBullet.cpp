@@ -42,8 +42,21 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 				o->Parent()->EnemyDamage(1);
 				mEnabled = false;
 			}
+
+			if (CCollider::Collision(m, o))
+			{
+				printf("’e‚ª“–‚½‚Á‚½");
+				CGameScene::Ui()->Score(100);
+				o->Parent()->EnemyDamage(1);
+				if (o->Parent()->Tag() == ETag::EBOSS)
+				{
+					CGameScene::Ui()->HpDamage(EHpType::BOSS_HP, 1);
+				}
+
+				mEnabled = false;
+			}
 		}
-			
+		
 		
 	//}
 }

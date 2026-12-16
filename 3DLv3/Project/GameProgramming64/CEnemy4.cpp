@@ -14,7 +14,8 @@ const float RAD_TO_DEG = 180.0f / (float)M_PI;
 CModel CEnemy4::msModel;
 
 CEnemy4::CEnemy4(const CVector& pos, const CVector& rot, const CVector& scale)
-	:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 2.0f, 5.0f), CVector(0.0f, 3.0f, -5.0f), 3.0f)
+	//:mColliderCapsule1(this, &mCombinedMatrix, CVector(0.0f, 2.0f, 5.0f), CVector(0.0f, 3.0f, -5.0f), 3.0f)
+	: mCollider(this, &mCombinedMatrix, CVector(0.0f, 0.0f, 1.0f), 4.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
 	, mHp(5)
 	, mWarpTime(WARP_TIME)
@@ -30,7 +31,8 @@ CEnemy4::CEnemy4(const CVector& pos, const CVector& rot, const CVector& scale)
 	//mState = mpState->State();
 	//タグの設定
 	Tag(ETag::EENEMY);
-	mColliderCapsule1.Tag(ETag::EENEMY);
+	//mColliderCapsule1.Tag(ETag::EENEMY);
+	mCollider.Tag(ETag::EENEMY);
 	mAttackRenge.Tag(ETag::EATTACKRANGE);
 	//目標地点の設定
 	mPoint = mPosition + CVector(0.0f, 0.0f, 100.0f) * mMatrixRotate;
@@ -79,14 +81,11 @@ void CEnemy4::Update()
 
 	//GRAVITYの大きさだけ、下方向へ移動させる
 	//mPosition = mPosition - CVector(0.0f, GRAVITY, 0.0f);
-	//親クラスの更新
+	//行列の更新
 	CTransform::Update();
 	//カプセルコライダの更新
-	mColliderCapsule1.Update();
+	//mColliderCapsule1.Update();
 	mAttackRenge.Update();
-
-
-	
 	
 	//弾のクールタイム
 	mBulletCoolTime--;
@@ -237,14 +236,14 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 									//球を発射します
 									CEnemyBullet* bullet = new CEnemyBullet(EBulletType::ENORMAL);
 									bullet->Set(0.1f, 1.5f);
-									bullet->Position(CVector(3.0f, 1.0f, 0.0f)* mMatrix);
+									bullet->Position(CVector(3.0f, 1.0f, 0.0f) * mMatrix);
 									bullet->Rotation(mRotation + CVector(0.0f, -8.0f, 0.0f));
 									bullet->Update();
-									mBulletFlag = false ;
+									mBulletFlag = false;
 									mBulletCoolTime = BULLET_TIME;
 									//printf("弾発射");
 								}
-								
+
 							}
 							//弾が撃てるぐらいの距離にいるとき
 							if (mWarpTime <= 0)
@@ -264,7 +263,7 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 					}
 
 				}
-				CTransform::Update();//行列更新
+				//CTransform::Update();//行列更新
 
 				//プレイヤーが存在しているとき
 				if (player != nullptr)
@@ -293,6 +292,11 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 	//相手のコライダが三角コライダの時
 	if (o->Type() == CCollider::EType::ETRIANGLE)
 	{
+
+		if (o->Tag() == ETag::EENEMY)
+		{
+			return;
+		}
 		CVector adjust;//調整用ベクトル
 		//三角形とカプセルの衝突判定
 		if (CCollider::CollisionTriangleCapsule(o, m, &adjust))
@@ -320,7 +324,7 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 			//親の設定
 			SetParent(o->Parent());
 			//行列の更新
-			CTransform::Update();
+			//CTransform::Update();
 		}
 	}
 	//break;
@@ -331,9 +335,11 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 void CEnemy4::Collision()
 {
 	//コライダの優先度変更
-	mColliderCapsule1.ChangePriority();
+	//mColliderCapsule1.ChangePriority();
+	mCollider.ChangePriority();
 	//衝突処理を実行
-	CCollisionManager::Instance()->Collision(&mColliderCapsule1, COLLISIONRANGE);
+	//CCollisionManager::Instance()->Collision(&mColliderCapsule1, COLLISIONRANGE);
+	CCollisionManager::Instance()->Collision(&mCollider, COLLISIONRANGE);
 
 	//コライダの優先度変更
 	mAttackRenge.ChangePriority();
@@ -348,8 +354,8 @@ void CEnemy4::Init(CModelX* model)
 
 void CEnemy4::Render()
 {
-	CCharacter3::RenderDebug(0.0f, 1.0f, 1.0f);
-	//CCharacter3::Render();
+	//CCharacter3::RenderDebug(0.0f, 1.0f, 1.0f);
+	CCharacter3::Render();
 }
 
 void CEnemy4::EnemyDamage(int hp)

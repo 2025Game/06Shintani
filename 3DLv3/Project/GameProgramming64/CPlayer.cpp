@@ -169,6 +169,27 @@ void CPlayer::Update()
 
 void CPlayer::Collision(CCollider* m, CCollider* o)
 {
+	if (o == &mColliderCapsule1 || o == &mPlayerRenge)// o == &mColliderCapsule2 || o == &mColliderCapsule3 ||
+	{
+		//相手がプレイヤーのコライダの時は衝突処理を行わない
+
+		return;
+	}
+	if (o->Tag() == ETag::EBULLET || o->Tag() == ETag::EATTACKRANGE || o->Tag() == ETag::EPLAYERRANGE)
+	{
+		//相手が自分の弾または相手の索敵範囲または自分の範囲だった場合は衝突処理を行わない
+		return;
+	}
+	if (m->Tag() == ETag::EPLAYERRANGE && o->Tag() == ETag::EENEMY)
+	{
+		//自分の範囲と敵は衝突処理を行わない
+		return;
+	}
+	if (o->Tag() == ETag::EENEMYBULLET)
+	{
+		//弾とは衝突処理を行わない
+		return;
+	}
 	//状態クラスの衝突処理
 	mpState->Collision(m, o);
 	//自身のコライダタイプの判定
@@ -222,27 +243,7 @@ void CPlayer::Collision(CCollider* m, CCollider* o)
 			//カプセルとカプセルの衝突判定
 			if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
 			{
-				if (o == &mColliderCapsule1 || o == &mPlayerRenge)// o == &mColliderCapsule2 || o == &mColliderCapsule3 ||
-				{
-					//相手がプレイヤーのコライダの時は衝突処理を行わない
-
-					return;
-				}
-				if (o->Tag() == ETag::EBULLET || o->Tag() == ETag::EATTACKRANGE || o->Tag() == ETag::EPLAYERRANGE)
-				{
-					//相手が自分の弾または相手の索敵範囲または自分の範囲だった場合は衝突処理を行わない
-					return;
-				}
-				if (m->Tag() == ETag::EPLAYERRANGE && o->Tag() == ETag::EENEMY)
-				{
-					//自分の範囲と敵は衝突処理を行わない
-					return;
-				}
-				if (o->Tag() == ETag::EENEMYBULLET)
-				{
-					//弾とは衝突処理を行わない
-					return;
-				}
+				
 
 				//衝突している場合、プレイヤーの位置を調整する
 				mPosition = CVector() * mMatrix + adjust;
@@ -270,7 +271,6 @@ void CPlayer::Collision(CCollider* m, CCollider* o)
 				//相手がエネミーだと衝突しない
 				if (o->Tag() == ETag::EENEMY)
 				{
-					//printf("当たった");
 					return;
 				}
 				//位置の更新

@@ -144,7 +144,7 @@ void CUi::Update()
 	//クリアフラグが立ったら
 	else if(CBoss::Instance()->GetClearFrag() == true)
 	{
-		printf("クリア");
+		//printf("クリア");
 		//クリアしてからの時間を計測する
 		mClearTime++;
 	}

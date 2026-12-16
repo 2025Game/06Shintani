@@ -42,10 +42,11 @@ private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
 	CState* mpState;//状態待機
-	CColliderCapsule mColliderCapsule1;//カプセルコライダ
-	CColliderCapsule mColliderCapsule2;//カプセルコライダ
-	CColliderCapsule mColliderCapsule3;//カプセルコライダ
-	CColliderCapsule mColliderCapsule4;//カプセルコライダ
+	//CColliderCapsule mColliderCapsule1;//カプセルコライダ
+	//CColliderCapsule mColliderCapsule2;//カプセルコライダ
+	//CColliderCapsule mColliderCapsule3;//カプセルコライダ
+	//CColliderCapsule mColliderCapsule4;//カプセルコライダ
+	CCollider mCollider;
 	CColliderCapsule mAttackRenge;//攻撃範囲のコライダ
 
 	CInput mInput;
