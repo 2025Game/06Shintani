@@ -558,7 +558,7 @@ bool CBoss::GetClearFrag()
 	{
 		return mClearFrag;
 	}
-	
+	return false;
 }
 
 void CBoss::Missile()

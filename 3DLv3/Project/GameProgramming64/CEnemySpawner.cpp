@@ -51,7 +51,6 @@ void CEnemySpawner::Update()
 void CEnemySpawner::Spawn()
 {
 	int r= rand() % 100+1;//1`100‚Ìƒ‰ƒ“ƒ_ƒ€‚È”Žš‚ðŒÄ‚Ño‚·
-	
 	if (r >= 1 && r <= 20)//”Žš‚ª1‚©‚ç20‚¾‚Á‚½ê‡‚Í
 	{
 		

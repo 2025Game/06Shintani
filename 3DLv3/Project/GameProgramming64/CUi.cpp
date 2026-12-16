@@ -142,8 +142,9 @@ void CUi::Update()
 		mMin = mTime / 60 / 10 / 6;
 	}
 	//クリアフラグが立ったら
-	else
+	else if(CBoss::Instance()->GetClearFrag() == true)
 	{
+		printf("クリア");
 		//クリアしてからの時間を計測する
 		mClearTime++;
 	}
