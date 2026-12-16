@@ -11,7 +11,7 @@
 #define CLEAR_UNDER_UI "UI\\ClearUnderUI.png"
 #define CLEAR_LIGHT_UI "UI\\ClearLightIUI.png"
 #define HP_UI_SPPED 0.02f//ダメージを食らった時のHPUIの減少スピード
-#define MAX_ENEMYCOUNT 3//何体倒せばボスが出るか
+#define MAX_ENEMYCOUNT 1//何体倒せばボスが出るか
 #define DEBBUF_TIME 300//デバフ時間
 
 
@@ -142,9 +142,8 @@ void CUi::Update()
 		mMin = mTime / 60 / 10 / 6;
 	}
 	//クリアフラグが立ったら
-	else if(CBoss::Instance()->GetClearFrag() == true)
+	else 
 	{
-		//printf("クリア");
 		//クリアしてからの時間を計測する
 		mClearTime++;
 	}
@@ -506,7 +505,7 @@ void CUi::Render()
 		CCamera::End();	//2D描画終了
 	}
 	//クリアから６秒立ったら
-	else if(GetClearTime() >= 360)
+	if(GetClearTime() >= 360)
 	{
 		CCamera::Start(0, 800, 0, 600);	//2D描画開始
 		//ゲームクリア
@@ -538,7 +537,20 @@ void CUi::Render()
 
 		CCamera::End();	//2D描画終了
 	}
-	
+	//クリアから7秒立ったら
+	if (GetClearTime() >= 420)
+	{
+		CCamera::Start(0, 800, 0, 600);	//2D描画開始
+		//文字列編集エリアの作成
+		char buf[64];
+		//リザルト
+		mFont.Draw(630, 565, 12, 24, "RESULT");
+		//文字列の設定
+		sprintf(buf, "SCORE:%d", mScore);
+		//文字列の描画
+		mFont.Draw(620, 495, 7, 14, buf);
+		CCamera::End();	//2D描画終了
+	}
 }
 
 int CUi::GetClearTime()
