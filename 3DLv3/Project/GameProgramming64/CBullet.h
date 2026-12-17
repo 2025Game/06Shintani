@@ -7,6 +7,7 @@
 #include "CCollider.h"
 #include"CColliderCapsule.h"
 #include"CGameScene.h"
+#include"CPlayer.h"
 
 /*
 ’eƒNƒ‰ƒX

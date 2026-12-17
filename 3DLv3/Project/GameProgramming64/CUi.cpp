@@ -33,6 +33,8 @@ CUi::CUi()
 	, mMaxBossHp(100)
 	, mViewBossHp(0)
 	, mScore(0)
+	, mTotalScore(0)
+	, mTimeScoreMag(0)
 	, mPosX(0.0f)
 	, mPosY(0.0f)
 	, mPosZ(0.0f)
@@ -61,6 +63,8 @@ void CUi::HpDamage(EHpType type,int damage)
 	{
 		printf("ダメージを食らった");
 		mPlayerHp -= damage;
+		//ダメージを食らったらコンボを途切れさせる
+		CPlayer::Instance()->ComboReset();
 		if (mPlayerHp < 0)
 		{
 			mPlayerHp = 0;
@@ -105,6 +109,8 @@ void CUi::ShieldDamage(int damage)
 {
 	printf("シールドが削られた");
 	mPlayerShield -= damage;
+	//ダメージを食らったらコンボを途切れさせる
+	CPlayer::Instance()->ComboReset();
 }
 void CUi::SetPlayerShield(int shield)
 {
@@ -127,7 +133,7 @@ void CUi::Time(int time)
 
 void CUi::Score(int score)
 {
-	mScore += score;
+	mScore += score*GetComboMag();
 }
 
 void CUi::Update()
@@ -573,41 +579,50 @@ int CUi::GetTotalScore()
 {
 	//TODO スコアの名前を書く
 	//トータルスコア=基本スコア×時間倍率×
-	mTotalScore = mScore * GetTimeScore();
+	mTotalScore = mScore * GetTimeScoreMag();
+
 	return mTotalScore;
 }
 
-float CUi::GetTimeScore()
+float CUi::GetComboMag()
+{
+	//コンボ数によってスコア倍率を変える
+	mComboScoreMag = 1+CPlayer::Instance()->GetCombo()*0.01;
+
+	return mComboScoreMag;
+}
+
+float CUi::GetTimeScoreMag()
 {
 	//時間によって倍率を変える
 	
 	//3分以上経っていたら
 	if (mTime >= 10800)
 	{
-		mTimeScore = 1.0f;
+		mTimeScoreMag = 1.0f;
 	}
 	//2分半経っていたら
 	else if (mTime >= 9000)
 	{
-		mTimeScore = 1.2f;
+		mTimeScoreMag = 1.2f;
 	}
 	//2分経っていたら
 	else if (mTime >= 7200)
 	{
-		mTimeScore = 1.5f;
+		mTimeScoreMag = 1.5f;
 	}
 	//1分半経っていたら
 	else if (mTime >= 5400)
 	{
-		mTimeScore = 2.0f;
+		mTimeScoreMag = 2.0f;
 	}
 	//1分半以内だったら
 	else
 	{
-		mTimeScore = 2.5f;
+		mTimeScoreMag = 2.5f;
 	}
 	
-	return mTimeScore;
+	return mTimeScoreMag;
 }
 
 void CUi::Start()

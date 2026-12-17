@@ -26,6 +26,7 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 				//“G‚ÆÕ“Ë‚µ‚Ä‚¢‚éŽž‚Í–³Œø‚É‚·‚é
 				printf("’e‚ª“–‚½‚Á‚½");
 				CGameScene::Ui()->Score(100);
+				CPlayer::Instance()->Combo();
 				o->Parent()->EnemyDamage(1);
 				if (o->Parent()->Tag() == ETag::EBOSS)
 				{
@@ -39,6 +40,7 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 				//“G‚ÆÕ“Ë‚µ‚Ä‚¢‚éŽž‚Í–³Œø‚É‚·‚é
 				printf("’e‚ª“–‚½‚Á‚½");
 				CGameScene::Ui()->Score(50);
+				CPlayer::Instance()->Combo();
 				o->Parent()->EnemyDamage(1);
 				mEnabled = false;
 			}
@@ -47,6 +49,7 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 			{
 				printf("’e‚ª“–‚½‚Á‚½");
 				CGameScene::Ui()->Score(100);
+				CPlayer::Instance()->Combo();
 				o->Parent()->EnemyDamage(1);
 				if (o->Parent()->Tag() == ETag::EBOSS)
 				{

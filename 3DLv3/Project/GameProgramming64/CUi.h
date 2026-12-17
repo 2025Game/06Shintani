@@ -58,7 +58,9 @@ public:
 	//トータルスコアを取得する
 	int GetTotalScore();
 	//残り時間を取得し、その数字に応じて倍率を取得する
-	float GetTimeScore();
+	float GetTimeScoreMag();
+	//コンボ倍率を取得する
+	float GetComboMag();
 private:
 	float mPosX;	//高度　X座標
 	float mPosY;	//高度　Y回転値
@@ -84,7 +86,8 @@ private:
 
 	int mScore; //スコア
 	int mTotalScore;//トータルスコア
-	float mTimeScore;//残り時間によるスコア倍率
+	float mTimeScoreMag;//残り時間によるスコア倍率
+	float mComboScoreMag;//コンボ数によるスコア倍率
 
 	int mDebuffTime;//デバフ時間
 	int mDebuffFrashTime;//点滅時間

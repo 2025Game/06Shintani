@@ -20,6 +20,7 @@ CPlayer::CPlayer()
 	//, mColliderCapsule2(this, &mMatrix, CVector(2.0f, -1.0f, 20.0f), CVector(4.5f, -2.0f, 0.0f), 0.4f)
 	//, mColliderCapsule3(this, &mMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 0.4f)
 	, mPlayerRenge(this, &mMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 20.0f)
+	, mCombo(0)
 {
 	
 	//モデルポインタの設定
@@ -160,7 +161,6 @@ void CPlayer::Update()
 	//弾のクールタイム
 	mBulletCoolTime--;
 
-	
 	//UI設定
 	CGameScene::Ui()->PosX(mPosition.X());
 	CGameScene::Ui()->PosY(mPosition.Y());
@@ -353,4 +353,21 @@ void CPlayer::LoadModel()
 	{
 		msModel.Load(MODEL_PATH);
 	}
+}
+
+void CPlayer::Combo()
+{
+	//コンボを１増やす
+	mCombo++;
+}
+
+int CPlayer::GetCombo()
+{
+	return mCombo;
+}
+
+void CPlayer::ComboReset()
+{
+	printf("コンボが途切れた");
+	mCombo = 0;
 }

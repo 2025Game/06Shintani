@@ -70,9 +70,9 @@ void CGameScene::Load()
 	//キャラのインスタンス作成
 	CCharacter3* character = new CCharacter3();
 	//mPlayerのインスタンス作成
-	CCharacter3* xchar = new CPlayer();
-	xchar->Render();
-	xchar->Position(CVector(10.0f, -1.0f, 10.0f));
+	CCharacter3* chara = new CPlayer();
+	chara->Render();
+	chara->Position(CVector(10.0f, -1.0f, 10.0f));
 	//キャラクタのモデルの設定
 	character->Model(&mBackGround);
 	mColliderMesh.Set(nullptr, nullptr, &mBackGround);

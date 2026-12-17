@@ -50,7 +50,6 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 				//シールドが残っている場合はシールドを減らす
 				CGameScene::Ui()->ShieldDamage(1);
 			}
-
 			
 			mEnabled = false;
 		}

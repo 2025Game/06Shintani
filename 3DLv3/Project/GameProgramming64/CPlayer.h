@@ -38,6 +38,12 @@ public:
 	void Debuff()override;
 	//モデルロード
 	static void LoadModel();
+	//コンボ数を増やす
+	void Combo();
+	//コンボ数を取得する
+	int GetCombo();
+	//被弾したときにコンボをリセット
+	void ComboReset();
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -58,5 +64,7 @@ private:
 	static CModel msModel;
 	//プレイヤーのインスタンス
 	static CPlayer* spInstance;
+	//コンボ数
+	int mCombo;
 };
 #endif // !CXPLAYER_E
