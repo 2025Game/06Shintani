@@ -549,6 +549,12 @@ void CUi::Render()
 		sprintf(buf, "SCORE:%d", mScore);
 		//文字列の描画
 		mFont.Draw(620, 495, 7, 14, buf);
+		//リザルト
+		mFont.Draw(655, 225, 9, 18, "TOTAL");
+		//文字列の設定
+		sprintf(buf, "%d", GetTotalScore());
+		//文字列の描画
+		mFont.Draw(655, 190, 9, 18, buf);
 		CCamera::End();	//2D描画終了
 	}
 }
@@ -561,6 +567,47 @@ int CUi::GetClearTime()
 bool CUi::GetBossFrag()
 {
 	return mBossFrag;
+}
+
+int CUi::GetTotalScore()
+{
+	//TODO スコアの名前を書く
+	//トータルスコア=基本スコア×時間倍率×
+	mTotalScore = mScore * GetTimeScore();
+	return mTotalScore;
+}
+
+float CUi::GetTimeScore()
+{
+	//時間によって倍率を変える
+	
+	//3分以上経っていたら
+	if (mTime >= 10800)
+	{
+		mTimeScore = 1.0f;
+	}
+	//2分半経っていたら
+	else if (mTime >= 9000)
+	{
+		mTimeScore = 1.2f;
+	}
+	//2分経っていたら
+	else if (mTime >= 7200)
+	{
+		mTimeScore = 1.5f;
+	}
+	//1分半経っていたら
+	else if (mTime >= 5400)
+	{
+		mTimeScore = 2.0f;
+	}
+	//1分半以内だったら
+	else
+	{
+		mTimeScore = 2.5f;
+	}
+	
+	return mTimeScore;
 }
 
 void CUi::Start()

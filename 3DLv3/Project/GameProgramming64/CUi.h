@@ -55,6 +55,10 @@ public:
 	int GetClearTime();
 	//ボスフラグを取得する
 	bool GetBossFrag();
+	//トータルスコアを取得する
+	int GetTotalScore();
+	//残り時間を取得し、その数字に応じて倍率を取得する
+	float GetTimeScore();
 private:
 	float mPosX;	//高度　X座標
 	float mPosY;	//高度　Y回転値
@@ -79,6 +83,8 @@ private:
 	int mSec2;//経過時間(秒2桁目)
 
 	int mScore; //スコア
+	int mTotalScore;//トータルスコア
+	float mTimeScore;//残り時間によるスコア倍率
 
 	int mDebuffTime;//デバフ時間
 	int mDebuffFrashTime;//点滅時間
