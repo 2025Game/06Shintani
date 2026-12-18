@@ -69,6 +69,5 @@ void CPlayerIdle::Update()
 		//マウスカーソルを表示する
 		mInput.MouseShowCursor(true);
 	}
-
 	
 }

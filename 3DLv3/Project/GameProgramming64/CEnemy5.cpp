@@ -304,7 +304,7 @@ void CEnemy5::Collision()
 {
 	//コライダの優先度変更
 	//mColliderCapsule1.ChangePriority();
-	// mCollider.ChangePriority();
+	mCollider.ChangePriority();
 	//衝突処理を実行
 	//CCollisionManager::Instance()->Collision(&mColliderCapsule1, COLLISIONRANGE);
 	CCollisionManager::Instance()->Collision(&mCollider, COLLISIONRANGE);

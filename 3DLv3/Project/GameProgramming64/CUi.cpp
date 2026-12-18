@@ -11,7 +11,7 @@
 #define CLEAR_UNDER_UI "UI\\ClearUnderUI.png"
 #define CLEAR_LIGHT_UI "UI\\ClearLightIUI.png"
 #define HP_UI_SPPED 0.02f//ダメージを食らった時のHPUIの減少スピード
-#define MAX_ENEMYCOUNT 1//何体倒せばボスが出るか
+#define MAX_ENEMYCOUNT 3//何体倒せばボスが出るか
 #define DEBBUF_TIME 300//デバフ時間
 
 
@@ -30,7 +30,7 @@ CUi::CUi()
 	, mViewPlayerShield(0)
 	, mEnemy(MAX_ENEMYCOUNT)
 	, mBossHp(0)
-	, mMaxBossHp(100)
+	, mMaxBossHp(0)
 	, mViewBossHp(0)
 	, mScore(0)
 	, mTotalScore(0)

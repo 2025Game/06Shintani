@@ -3,7 +3,7 @@
 //#define GRAVITY 0.0625f//重力
 #define VELOCITY 0.03f	//速度
 #define BULLET_TIME 20 //弾のクールタイム
-#define HP 1
+#define HP 50
 #define SKILL_TIME 420
 #define _USE_MATH_DEFINES
 #define ROTATESPEED 0.7//レーザーを撃つときのボスの回転速度

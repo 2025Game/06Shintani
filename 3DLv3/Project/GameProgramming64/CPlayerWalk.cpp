@@ -96,6 +96,11 @@ void CPlayerWalk::Update()
 			else
 			{
 				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY * mDebuffSpeed);
+				if (mpParent->Rotation().Z() >= -25.0)
+				{
+					mpParent->Rotation(mpParent->Rotation() + CVector(0.0f, 0.0f, -1.0f));
+				}
+				
 			}
 
 			//Aキーが押されているときは歩く状態にする
@@ -104,6 +109,10 @@ void CPlayerWalk::Update()
 		}
 		else
 		{
+			if (mpParent->Rotation().Z() <= 0)
+			{
+				mpParent->Rotation(mpParent->Rotation() + CVector(0.0f, 0.0f, 1.0f));
+			}
 			//Aキーが押されていないときは待機状態にする
 			mState = EState::EIDLE;
 		}
@@ -117,6 +126,7 @@ void CPlayerWalk::Update()
 			else
 			{
 				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * -VELOCITY * mDebuffSpeed);
+				
 			}
 
 			//Sキーが押されているときは歩く状態にする
@@ -139,6 +149,11 @@ void CPlayerWalk::Update()
 			else
 			{
 				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * -VELOCITY * mDebuffSpeed);
+				
+				if (mpParent->Rotation().Z() <= 25.0)
+				{
+					mpParent->Rotation(mpParent->Rotation() + CVector(0.0f, 0.0, 1.0f));
+				}
 			}
 
 			//Dキーが押されているときは歩く状態にする
@@ -148,6 +163,10 @@ void CPlayerWalk::Update()
 		}
 		else
 		{
+			if (mpParent->Rotation().Z() >= 0.0)
+			{
+				mpParent->Rotation(mpParent->Rotation() + CVector(0.0f, 0.0, -1.0f));
+			}
 			//Dキーが押されていないときは待機状態にする
 			mState = EState::EIDLE;
 		}
