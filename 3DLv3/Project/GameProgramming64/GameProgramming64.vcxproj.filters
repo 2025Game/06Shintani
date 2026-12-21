@@ -79,6 +79,9 @@
     <Filter Include="ソース ファイル\BaseSystem\Game\Character\Enemys\Boss">
       <UniqueIdentifier>{be7cfaaa-00cf-45ca-b4ec-2e47283b545f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Game\Character\Items">
+      <UniqueIdentifier>{2442a874-3458-4df7-872d-d3c0937b5cf9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CApplication.cpp">
@@ -272,6 +275,9 @@
     </ClCompile>
     <ClCompile Include="CDown.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
+    </ClCompile>
+    <ClCompile Include="CMeteo.cpp">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -481,6 +487,9 @@
     </ClInclude>
     <ClInclude Include="CDown.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
+    </ClInclude>
+    <ClInclude Include="CMeteo.h">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

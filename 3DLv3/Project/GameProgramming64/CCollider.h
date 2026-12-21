@@ -52,6 +52,8 @@ public:
 		const CVector& position, float radius);
 	//親ポインタの取得
 	CCharacter3* Parent();
+	//半径の設定
+	void Radius(const float radius);
 	//描画
 	void Render();
 	//カプセルコライダとカプセルコライダの衝突処理

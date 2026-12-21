@@ -83,6 +83,7 @@
     <ClCompile Include="CDown.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="CWarp.cpp" />
+    <ClCompile Include="CMeteo.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CAimLine.h" />
@@ -154,6 +155,7 @@
     <ClInclude Include="main.h" />
     <ClInclude Include="CTitleScene.h" />
     <ClInclude Include="CWarp.h" />
+    <ClInclude Include="CMeteo.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>

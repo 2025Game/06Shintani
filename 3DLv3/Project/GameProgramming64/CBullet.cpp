@@ -20,44 +20,54 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 		CVector adjust;//’²®—pƒxƒNƒgƒ‹
 		if (o->Tag() == ETag::EENEMY)
 		{
-			//ƒJƒvƒZƒ‹‚ÆƒJƒvƒZƒ‹‚ÌÕ“Ë”»’è
-			if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
+			if (o->Type() == CCollider::EType::ECAPSULE)
 			{
-				//“G‚ÆÕ“Ë‚µ‚Ä‚¢‚éŽž‚Í–³Œø‚É‚·‚é
-				printf("’e‚ª“–‚½‚Á‚½");
-				CGameScene::Ui()->Score(100);
-				CPlayer::Instance()->Combo();
-				o->Parent()->EnemyDamage(1);
-				if (o->Parent()->Tag() == ETag::EBOSS)
+				//ƒJƒvƒZƒ‹‚ÆƒJƒvƒZƒ‹‚ÌÕ“Ë”»’è
+				if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
 				{
-					CGameScene::Ui()->HpDamage(EHpType::BOSS_HP, 1);
+					//“G‚ÆÕ“Ë‚µ‚Ä‚¢‚éŽž‚Í–³Œø‚É‚·‚é
+					printf("’e‚ª“–‚½‚Á‚½");
+					CGameScene::Ui()->Score(100);
+					CPlayer::Instance()->Combo();
+					o->Parent()->EnemyDamage(1);
+					if (o->Parent()->Tag() == ETag::EBOSS)
+					{
+						CGameScene::Ui()->HpDamage(EHpType::BOSS_HP, 1);
+					}
+
+					mEnabled = false;
 				}
-				
-				mEnabled = false;
 			}
-			if (CCollider::CollisionTriangleCapsule(o, m, &adjust))
+			if (o->Type() == CCollider::EType::ETRIANGLE)
 			{
-				//“G‚ÆÕ“Ë‚µ‚Ä‚¢‚éŽž‚Í–³Œø‚É‚·‚é
-				printf("’e‚ª“–‚½‚Á‚½");
-				CGameScene::Ui()->Score(50);
-				CPlayer::Instance()->Combo();
-				o->Parent()->EnemyDamage(1);
-				mEnabled = false;
+				if (CCollider::CollisionTriangleCapsule(o, m, &adjust))
+				{
+					//“G‚ÆÕ“Ë‚µ‚Ä‚¢‚éŽž‚Í–³Œø‚É‚·‚é
+					printf("’e‚ª“–‚½‚Á‚½");
+					CGameScene::Ui()->Score(50);
+					CPlayer::Instance()->Combo();
+					o->Parent()->EnemyDamage(1);
+					mEnabled = false;
+				}
+			}
+			if (o->Type() == CCollider::EType::ESPHERE)
+			{
+				if (CCollider::Collision(m, o))
+				{
+					printf("’e‚ª“–‚½‚Á‚½");
+					CGameScene::Ui()->Score(100);
+					CPlayer::Instance()->Combo();
+					o->Parent()->EnemyDamage(1);
+					if (o->Parent()->Tag() == ETag::EBOSS)
+					{
+						CGameScene::Ui()->HpDamage(EHpType::BOSS_HP, 1);
+					}
+
+					mEnabled = false;
+				}
 			}
 
-			if (CCollider::Collision(m, o))
-			{
-				printf("’e‚ª“–‚½‚Á‚½");
-				CGameScene::Ui()->Score(100);
-				CPlayer::Instance()->Combo();
-				o->Parent()->EnemyDamage(1);
-				if (o->Parent()->Tag() == ETag::EBOSS)
-				{
-					CGameScene::Ui()->HpDamage(EHpType::BOSS_HP, 1);
-				}
-
-				mEnabled = false;
-			}
+			
 		}
 		
 		

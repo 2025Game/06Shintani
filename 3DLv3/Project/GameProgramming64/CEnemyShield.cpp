@@ -110,6 +110,15 @@ void CEnemyShield::EnemyDamage(int hp)
 
 void CEnemyShield::Collision(CCollider* m, CCollider* o)
 {
+	if (m->Type() == CCollider::EType::ESPHERE)
+	{
+		//相手のタグがエネミーの時
+		if (o->Tag() == ETag::EENEMY || o->Tag() == ETag::EENEMYBULLET || o->Tag() == ETag::EATTACKRANGE)
+		{
+			//衝突しない
+			return;
+		}
+	}
 	
 }
 

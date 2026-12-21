@@ -539,6 +539,11 @@ CCharacter3* CCollider::Parent()
 	return mpParent;
 }
 
+void CCollider::Radius(const float radius)
+{
+	mRadius = radius;
+}
+
 void CCollider::Render() {
 	glPushMatrix();
 	//コライダの中心座標を計算
