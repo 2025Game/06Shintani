@@ -39,6 +39,21 @@ CMeteo::CMeteo(const CVector& pos, const CVector& rot, const CVector& scale)
 CMeteo::~CMeteo()
 {
 	CGameScene::Ui()->Score(100);
+	//TODO 壊れた時にアイテムをドロップする
+	int r = rand() % 3 + 1;
+	if (r == 1)
+	{
+
+	}
+	else if (r == 2)
+	{
+
+
+	}
+	else if (r == 3)
+	{
+
+	}
 }
 
 void CMeteo::Update()
