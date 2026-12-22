@@ -1,7 +1,6 @@
 #include"CShieldItem.h"
 //#define GRAVITY 0.0625f//重力
-#define VELOCITY 0.01f	//速度
-#define BULLET_TIME 60 //弾のクールタイム
+#define ADD_SHIELD 2 //回復量
 #define _USE_MATH_DEFINES
 #include<math.h>
 //ラジアンを度数に変換するための定数
@@ -35,7 +34,7 @@ CShieldItem::~CShieldItem()
 {
 	CGameScene::Ui()->Score(500);
 	//プレイヤーのシールドを回復する
-	CGameScene::Ui()->AddPlayerShield(1);
+	CGameScene::Ui()->AddPlayerShield(ADD_SHIELD);
 }
 
 void CShieldItem::Update()

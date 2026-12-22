@@ -92,41 +92,61 @@ void CGameScene::Load()
 
 	//パラディンのインスタンスを生成
 	//CXCharacter* paladin = new CPaladin(CVector(0.0f,5.0f,-9.0f));
+	
 	//エネミー１のインスタンスを生成
 	//CCharacter3* enemy1 = new CEnemy1(CVector(0.0f, 0.0f, 0.0f));
 	//enemy1->Position(CVector(0.0f, 10.0f, -30.0f));
+	
 	//エネミー2のインスタンスを生成
 	//CCharacter3* enemy2 = new CEnemy2(CVector(0.0f, 0.0f, 0.0f));
 	//enemy2->Position(CVector(0.0f, 10.0f, -30.0f));
+	
 	//エネミー3のインスタンスを生成
 	//CCharacter3* enemy3 = new CEnemy3(CVector(0.0f, 0.0f, 0.0f));
 	//enemy3->Position(CVector(0.0f, 10.0f, -30.0f));
+	
 	//エネミー4のインスタンスを生成
 	//CCharacter3* enemy4 = new CEnemy4(CVector(0.0f, 0.0f, 0.0f));
 	//enemy4->Position(CVector(0.0f, 10.0f, -60.0f));
+	
     //エネミー5のインスタンスを生成
 	//CCharacter3* enemy5 = new CEnemy5(CVector(0.0f, 0.0f, 0.0f));
 	//enemy5->Position(CVector(0.0f, 10.0f, -30.0f));
+	
 	//Bossのインスタンスを生成
 	//CBoss::Instance();
 	//CCharacter3* boss = new CBoss(CVector(0.0f, 0.0f, 0.0f));
 	//boss->Position(CVector(0.0f, 10.0f, -30.0f));
+	
+	//ワープのインスタンスを生成
 	//Warp* warp = new Warp(EEnemyType::ENEMY1);
 	//warp->Scale(CVector(0.1f, 0.1f, 0.1f));
 	//warp->Position(CVector(0.0f, 10.0f, -30.0f));
+	
 	//立方体インスタンスの生成
 	//CCharacter3* cube = new CCube;
 	//cube->Position(CVector(0.0f, 0.0f, -9.0f));
 	//cube->Scale(CVector(10.0f, 0.5f, 10.0f));
+	
 	//隕石の生成
-	//CMeteo* meteo = new CMeteo(CVector(0.0f, 0.0f, 0.0f));
-	//meteo->Position(CVector(0.0f, 10.0f, -30.0f));
+	/*
+	for (int i = 0; i < MAX_METEO; i++)
+	{
+		meteo[i] = new CMeteo(CVector(0.0f, 0.0f, 0.0f));
+		meteo[i]->Position(CVector(rand() % 300 - 150, rand() % 200 - 100, rand() % 300 - 150));
+	}
+	*/
+	CMeteo* meteo = new CMeteo(CVector(0.0f, 0.0f, 0.0f));
+	meteo->Position(CVector(0.0f, 10.0f, -30.0f));
+
 	//シールド回復アイテムの生成
 	//CShieldItem* s_item = new CShieldItem(CVector(0.0f, 0.0f, 0.0f));
 	//s_item->Position(CVector(0.0f, 10.0f, -30.0f));
+	
 	//HP回復アイテムの生成
-	CHpItem* h_item = new CHpItem(CVector(0.0f, 0.0f, 0.0f));
-	h_item->Position(CVector(0.0f, 10.0f, -30.0f));
+	//CHpItem* h_item = new CHpItem(CVector(0.0f, 0.0f, 0.0f));
+	//h_item->Position(CVector(0.0f, 10.0f, -30.0f));
+	
 	//カメラ位置の設定
 	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -12.0f));
 	//スポナーの生成

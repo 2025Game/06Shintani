@@ -8,6 +8,9 @@
 #include"CCollisionManager.h"
 #include"CUi.h"
 #include"CInput.h"
+class CMeteo;
+
+#define MAX_METEO 10//生成する隕石の最大数
 
 //ゲームシーン
 class CGameScene :public CSceneBase
@@ -26,6 +29,6 @@ private:
 	static CUi* spUi;	//UIクラスのポインタ
 	int mTime=1; //経過時間(フレーム)
 	CInput mInput;
-	
+	CMeteo* meteo[MAX_METEO];
 };
 #endif // !CGAMESCENE_H

@@ -43,12 +43,16 @@ CMeteo::~CMeteo()
 	int r = rand() % 3 + 1;
 	if (r == 1)
 	{
-
+		//HP回復アイテム
+		CHpItem* hp_item = new CHpItem(CVector(0.0f, 0.0f, 0.0f));
+		hp_item->Position(mPosition);
 	}
 	else if (r == 2)
 	{
-
-
+		//シールド回復アイテム
+		//HP回復アイテム
+		CShieldItem* shield_item = new CShieldItem(CVector(0.0f, 0.0f, 0.0f));
+		shield_item->Position(mPosition);
 	}
 	else if (r == 3)
 	{

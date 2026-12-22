@@ -11,6 +11,8 @@
 #include"CEnemyBullet.h"
 #include"CGameScene.h"
 #include"CPlayer.h"
+#include"CHpItem.h"
+#include"CShieldItem.h"
 
 class CMeteo :public CCharacter3
 {
