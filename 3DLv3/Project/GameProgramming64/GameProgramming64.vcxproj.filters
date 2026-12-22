@@ -285,6 +285,9 @@
     <ClCompile Include="CHpItem.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
     </ClCompile>
+    <ClCompile Include="CScoreItem.cpp">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -501,6 +504,9 @@
       <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
     </ClInclude>
     <ClInclude Include="CHpItem.h">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="CScoreItem.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
     </ClInclude>
   </ItemGroup>

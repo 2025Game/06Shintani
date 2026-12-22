@@ -20,7 +20,8 @@
 #include"CDown.h"
 #include "CMeteo.h"
 #include"CShieldItem.h"
-#include"CHpItem.h"
+#include"CHpItem.h"		
+#include"CScoreItem.h"
 
 //背景モデルデータの指定
 #define MODEL_BACKGROUND "res\\Stage\\SpaceStage1.obj", "res\\Stage\\SpaceStage1.mtl"
@@ -69,6 +70,7 @@ void CGameScene::Load()
 	CMeteo::LoadModel();
 	CShieldItem::LoadModel();
 	CHpItem::LoadModel();
+	CScoreItem::LoadModel();
 	/*
 	モデルの読み込み終了
 	*/
@@ -136,8 +138,8 @@ void CGameScene::Load()
 		meteo[i]->Position(CVector(rand() % 300 - 150, rand() % 200 - 100, rand() % 300 - 150));
 	}
 	*/
-	CMeteo* meteo = new CMeteo(CVector(0.0f, 0.0f, 0.0f));
-	meteo->Position(CVector(0.0f, 10.0f, -30.0f));
+	//CMeteo* meteo = new CMeteo(CVector(0.0f, 0.0f, 0.0f));
+	//meteo->Position(CVector(0.0f, 10.0f, -30.0f));
 
 	//シールド回復アイテムの生成
 	//CShieldItem* s_item = new CShieldItem(CVector(0.0f, 0.0f, 0.0f));
@@ -147,6 +149,10 @@ void CGameScene::Load()
 	//CHpItem* h_item = new CHpItem(CVector(0.0f, 0.0f, 0.0f));
 	//h_item->Position(CVector(0.0f, 10.0f, -30.0f));
 	
+	//スコア倍率を上げるアイテムの生成
+	CScoreItem* score_item = new CScoreItem(CVector(0.0f, 0.0f, 0.0f));
+	score_item->Position(CVector(0.0f, 10.0f, -30.0f));
+
 	//カメラ位置の設定
 	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -12.0f));
 	//スポナーの生成
