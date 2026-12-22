@@ -15,6 +15,7 @@ enum class ETag
 	EENEMYBULLET,//敵の弾
 	EATTACKRANGE,//攻撃範囲
 	EPLAYERRANGE,//プレイヤーの範囲
+	EITEM,//アイテム
 };
 
 /*

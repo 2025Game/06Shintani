@@ -279,6 +279,9 @@
     <ClCompile Include="CMeteo.cpp">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
     </ClCompile>
+    <ClCompile Include="CShieldItem.cpp">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -489,6 +492,9 @@
       <Filter>ソース ファイル\BaseSystem\Game\Character\Enemys\Boss</Filter>
     </ClInclude>
     <ClInclude Include="CMeteo.h">
+      <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="CShieldItem.h">
       <Filter>ソース ファイル\BaseSystem\Game\Character\Items</Filter>
     </ClInclude>
   </ItemGroup>

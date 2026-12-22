@@ -15,6 +15,8 @@
 #define DEBBUF_TIME 300//デバフ時間
 
 
+
+
 CUi::CUi()
 	: mTime(0)
 	, mDebuffFrashTime(0)
@@ -125,6 +127,26 @@ int CUi::Shield()
 bool CUi::DebbufFrag()
 {
 	return mPlayerDebuffFrag;
+}
+void CUi::AddPlayerHp(int hp)
+{
+	mPlayerHp += hp;
+	//回復した際に最大HPを超えたら
+	if (mPlayerHp > mMaxPlayerHp)
+	{
+		//HPを最大HPにする
+		mPlayerHp = mMaxPlayerHp;
+	}
+}
+void CUi::AddPlayerShield(int shield)
+{
+	mPlayerShield += shield;
+	//回復した際に最大シールドを超えたら
+	if (mPlayerShield > mMaxPlayerShield)
+	{
+		//HPを最大シールドにする
+		mPlayerShield = mMaxPlayerShield;
+	}
 }
 void CUi::Time(int time)
 {

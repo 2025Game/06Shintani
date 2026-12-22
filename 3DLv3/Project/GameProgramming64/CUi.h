@@ -42,7 +42,10 @@ public:
 	int Shield();
 	//現在のデバフフラグを返す
 	bool DebbufFrag();
-
+	//プレイヤーのHPを回復する
+	void AddPlayerHp(int hp);
+	//プレイヤーのシールドを回復する
+	void AddPlayerShield(int shield);
 	CUi();
 	//Time(時間)
 	void Time(int time);
