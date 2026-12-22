@@ -34,7 +34,7 @@ CShieldItem::CShieldItem(const CVector& pos, const CVector& rot, const CVector& 
 CShieldItem::~CShieldItem()
 {
 	CGameScene::Ui()->Score(500);
-	//シールドを回復する
+	//プレイヤーのシールドを回復する
 	CGameScene::Ui()->AddPlayerShield(1);
 }
 
@@ -184,8 +184,6 @@ void CShieldItem::EnemyDamage(int hp)
 
 void CShieldItem::Debuff()
 {
-	//TODO デバフ内容を書く
-	printf("隕石がデバフを受けた");
 }
 
 void CShieldItem::LoadModel()

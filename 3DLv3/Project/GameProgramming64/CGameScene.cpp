@@ -20,6 +20,7 @@
 #include"CDown.h"
 #include "CMeteo.h"
 #include"CShieldItem.h"
+#include"CHpItem.h"
 
 //背景モデルデータの指定
 #define MODEL_BACKGROUND "res\\Stage\\SpaceStage1.obj", "res\\Stage\\SpaceStage1.mtl"
@@ -67,6 +68,7 @@ void CGameScene::Load()
 	//アイテムモデルの読み込み
 	CMeteo::LoadModel();
 	CShieldItem::LoadModel();
+	CHpItem::LoadModel();
 	/*
 	モデルの読み込み終了
 	*/
@@ -120,8 +122,11 @@ void CGameScene::Load()
 	//CMeteo* meteo = new CMeteo(CVector(0.0f, 0.0f, 0.0f));
 	//meteo->Position(CVector(0.0f, 10.0f, -30.0f));
 	//シールド回復アイテムの生成
-	CShieldItem* item = new CShieldItem(CVector(0.0f, 0.0f, 0.0f));
-	item->Position(CVector(0.0f, 10.0f, -30.0f));
+	//CShieldItem* s_item = new CShieldItem(CVector(0.0f, 0.0f, 0.0f));
+	//s_item->Position(CVector(0.0f, 10.0f, -30.0f));
+	//HP回復アイテムの生成
+	CHpItem* h_item = new CHpItem(CVector(0.0f, 0.0f, 0.0f));
+	h_item->Position(CVector(0.0f, 10.0f, -30.0f));
 	//カメラ位置の設定
 	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -12.0f));
 	//スポナーの生成
