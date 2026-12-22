@@ -1,6 +1,6 @@
 #include"CEnemy3.h"
 //#define GRAVITY 0.0625f//重力
-#define VELOCITY 0.03f	//速度
+#define VELOCITY 0.05f	//速度
 #define BULLET_TIME 60 //弾のクールタイム
 #define _USE_MATH_DEFINES
 #include<math.h>

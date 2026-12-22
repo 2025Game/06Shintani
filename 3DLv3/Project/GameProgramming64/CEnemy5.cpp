@@ -207,8 +207,8 @@ void CEnemy5::Collision(CCollider* m, CCollider* o)
 					//YŽ²‚Ì‚¸‚ê‚ª2.0–¢–ž
 					if (-2.0f < dy && dy < 2.0f)
 					{
-						//ZŽ²‚Ì‚¸‚ê‚ª40.0–¢–ž
-						if (0.0f < dz && dz < 60.0f)
+						//ZŽ²‚Ì‚¸‚ê‚ª50.0–¢–ž
+						if (0.0f < dz && dz < 50.0f)
 						{
 							//‚³‚ç‚ÉŒã•û‚ÖˆÚ“®‚·‚é
 							mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;

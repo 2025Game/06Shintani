@@ -1,6 +1,6 @@
 #include"CEnemy4.h"
 //#define GRAVITY 0.0625f//重力
-#define VELOCITY 0.1f	//速度
+#define VELOCITY 0.15f	//速度
 #define BULLET_TIME 45 //弾のクールタイム
 #define WARP_TIME 300 //ワープ間隔
 #define _USE_MATH_DEFINES
@@ -145,14 +145,14 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 
 
 			//相手のタグがプレイヤー範囲かつ自分のタグがエネミーの時
-			if (o->Tag() == ETag::EPLAYERRANGE && m->Tag() == ETag::EENEMY)
-			{
+			//if (o->Tag() == ETag::EPLAYERRANGE && m->Tag() == ETag::EENEMY)
+			//{
 				//プレイヤーに近すぎるので
 				//機体を後方へ移動する
-				mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;
+				//mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 5;
 				//printf("攻撃しない");
-				return;
-			}
+				//return;
+			//}
 			//相手のタグがプレイヤーかつ自分のタグが索敵範囲の時
 			if ((o->Tag() == ETag::EPLAYER && m->Tag() == ETag::EATTACKRANGE))
 			{
@@ -203,6 +203,10 @@ void CEnemy4::Collision(CCollider* m, CCollider* o)
 				{
 					//機体前方へ移動する
 					mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
+				}
+				else if (0.0f < dz && dz < 20.0f)
+				{
+					mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 0.7;
 				}
 
 				//X軸のずれが2.0未満
