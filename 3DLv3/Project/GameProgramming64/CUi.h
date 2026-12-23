@@ -64,6 +64,10 @@ public:
 	float GetTimeScoreMag();
 	//コンボ倍率を取得する
 	float GetComboMag();
+	//スコアアイテムを取ったか判別する
+	bool SetBoolScoreItem(bool frag);
+	//スコアアイテムの倍率を取得する
+	float GetScoreItem();
 private:
 	float mPosX;	//高度　X座標
 	float mPosY;	//高度　Y回転値
@@ -91,6 +95,9 @@ private:
 	int mTotalScore;//トータルスコア
 	float mTimeScoreMag;//残り時間によるスコア倍率
 	float mComboScoreMag;//コンボ数によるスコア倍率
+	float mScoreItemMag;//スコア倍率を上げるアイテムの倍率
+	bool mScoreItemFrag = false;//スコアアイテムを取ったか判別するフラグ
+	int mScoreItemTime;//スコアアイテムの発動時間
 
 	int mDebuffTime;//デバフ時間
 	int mDebuffFrashTime;//点滅時間

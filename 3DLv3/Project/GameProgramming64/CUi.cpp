@@ -13,7 +13,7 @@
 #define HP_UI_SPPED 0.02f//ダメージを食らった時のHPUIの減少スピード
 #define MAX_ENEMYCOUNT 3//何体倒せばボスが出るか
 #define DEBBUF_TIME 300//デバフ時間
-
+#define SCORE_ITEM_TIME 600//スコアアイテムの発動時間
 
 
 
@@ -36,7 +36,9 @@ CUi::CUi()
 	, mViewBossHp(0)
 	, mScore(0)
 	, mTotalScore(0)
+	, mScoreItemTime(SCORE_ITEM_TIME)
 	, mTimeScoreMag(0)
+	, mScoreItemMag(0)
 	, mPosX(0.0f)
 	, mPosY(0.0f)
 	, mPosZ(0.0f)
@@ -155,7 +157,7 @@ void CUi::Time(int time)
 
 void CUi::Score(int score)
 {
-	mScore += score*GetComboMag();
+	mScore += score*GetComboMag()*GetScoreItem();
 }
 
 void CUi::Update()
@@ -233,6 +235,18 @@ void CUi::Update()
 		
 	}
 
+	//スコアアイテムを取ったら
+	if (mScoreItemFrag == true)
+	{
+		//スコアアイテムの効果時間を減らす
+		mScoreItemTime--;
+		//効果時間が終わったら
+		if (mScoreItemTime <= 0)
+		{
+			//効果をなくす
+			mScoreItemFrag = false;
+		}
+	}
 }
 void CUi::DebuffFrag(bool frag)
 {
@@ -612,6 +626,31 @@ float CUi::GetComboMag()
 	mComboScoreMag = 1+CPlayer::Instance()->GetCombo()*0.01;
 
 	return mComboScoreMag;
+}
+
+bool CUi::SetBoolScoreItem(bool frag)
+{
+	return mScoreItemFrag=frag;
+}
+
+
+
+float CUi::GetScoreItem()
+{
+	//アイテムを取っていなかったら
+	if (mScoreItemFrag == false)
+	{
+		//等倍
+		mScoreItemMag = 1.0f;
+	}
+	//取っていたら
+	else
+	{
+		//1.5倍
+		mScoreItemMag = 1.5f;
+	}
+
+	return mScoreItemMag;
 }
 
 float CUi::GetTimeScoreMag()

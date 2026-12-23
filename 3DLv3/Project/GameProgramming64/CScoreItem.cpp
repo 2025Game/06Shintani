@@ -33,8 +33,8 @@ CScoreItem::CScoreItem(const CVector& pos, const CVector& rot, const CVector& sc
 CScoreItem::~CScoreItem()
 {
 	CGameScene::Ui()->Score(500);
-	//プレイヤーのシールドを回復する
-	//CGameScene::Ui()->AddPlayerShield(ADD_SHIELD);
+	//スコアの倍率を上げる
+	CGameScene::Ui()->SetBoolScoreItem(true);
 }
 
 void CScoreItem::Update()
