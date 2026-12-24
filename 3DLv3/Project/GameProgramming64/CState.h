@@ -48,6 +48,8 @@ public:
 	{
 		return mState;
 	}
+	//デバフ処理
+	virtual void Debuff() {};
 protected:
 	EState mState;//状態の種類
 	CCharacter3* mpParent;//親のポインタ

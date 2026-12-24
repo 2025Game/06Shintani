@@ -150,8 +150,8 @@ void CGameScene::Load()
 	//h_item->Position(CVector(0.0f, 10.0f, -30.0f));
 	
 	//スコア倍率を上げるアイテムの生成
-	CScoreItem* score_item = new CScoreItem(CVector(0.0f, 0.0f, 0.0f));
-	score_item->Position(CVector(0.0f, 10.0f, -30.0f));
+	//CScoreItem* score_item = new CScoreItem(CVector(0.0f, 0.0f, 0.0f));
+	//score_item->Position(CVector(0.0f, 10.0f, -30.0f));
 
 	//カメラ位置の設定
 	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -12.0f));

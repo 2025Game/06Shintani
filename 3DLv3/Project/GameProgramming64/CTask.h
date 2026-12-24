@@ -29,7 +29,7 @@ public:
 	//衝突処理
 	virtual void Collision() {}
 	
-	virtual void Debuff() {};
+	
 	//デフォルトコンストラクタ
 	CTask()
 		: mpNext(nullptr), mpPrev(nullptr), mPriority(0), mEnabled(true),mTag(ETag::ENOME) {}
