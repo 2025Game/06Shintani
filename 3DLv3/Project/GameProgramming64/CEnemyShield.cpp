@@ -68,14 +68,12 @@ void CEnemyShield::Update()
 	if (rate<=0.0)
 	{
 		//HPがなくなったら消す
-		//TODO 割れる演出入れる
 		mEnabled = false;
 	}
 	else if (rate <= 0.3)
 	{
 		//HPが3割以下の時はシールドの見た目を赤色にする
 
-		//TODO　モデルを赤色にする
 		if (mpModel != &msModelRed)
 		{
 			mpModel = &msModelRed;
@@ -84,8 +82,7 @@ void CEnemyShield::Update()
 	else if (rate <= 0.7)
 	{
 		//HPが７割以下の時はシールドの見た目を黄色にする
-		
-		//TODO　モデルを黄色にする
+	
 		if (mpModel != &msModelYellow)
 		{
 			mpModel = &msModelYellow;

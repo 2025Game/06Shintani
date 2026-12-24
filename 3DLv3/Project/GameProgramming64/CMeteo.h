@@ -13,6 +13,7 @@
 #include"CPlayer.h"
 #include"CHpItem.h"
 #include"CShieldItem.h"
+#include"CScoreItem.h"
 
 class CMeteo :public CCharacter3
 {

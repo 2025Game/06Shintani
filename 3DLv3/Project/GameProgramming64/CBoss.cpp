@@ -89,7 +89,6 @@ CBoss::~CBoss()
 		mpShield->SetEnable(false);
 	}
 	CGameScene::Ui()->Score(10000);
-	//TODO CLEARˆ—‚ð“ü‚ê‚é
 	mClearFrag = true;
 	//“|‚·‚×‚«“G‚Ì”‚ð‚PŒ¸‚ç‚·
 	//CGameScene::Ui()->EnemyCount(1);

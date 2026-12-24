@@ -58,7 +58,6 @@ void CAimLine::Update()
 	if (mBlinkTimer >= 300)
 	{
 		//ビームを撃つことを親（ボス）に知らせ、予測線を非表示にする
-		//TODO ビームを撃つようボスに言う
 		//ビームを一回だけ撃たせたいので配列１だけ通す
 		if (this==CBoss::Instance()->GetAimLine(0))
 		{
