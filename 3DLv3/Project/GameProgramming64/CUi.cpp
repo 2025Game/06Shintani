@@ -276,29 +276,29 @@ void CUi::Render()
 		//スキルUI
 		//TODO 各スキルのレベルによって表示を変える
 		
-		//スキル1 
+		//スキル1(追尾)
 		//文字列の設定
-		sprintf(buf, "LV:1");
+		sprintf(buf,"LV:%i", CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING));
 		//文字列の描画
 		mFont.Draw(483, 15, 5, 10, buf);
-		//スキル2
+		//スキル2(シールド)
 		//文字列の設定
-		sprintf(buf, "LV:1");
+		sprintf(buf, "LV:%i", CPlayer::Instance()->GetSkillLevel(ESkillType::ESHIELD));
 		//文字列の描画
 		mFont.Draw(548, 15, 5, 10, buf);
-		//スキル3
+		//スキル3(ミサイル)
 		//文字列の設定
-		sprintf(buf, "LV:1");
+		sprintf(buf, "LV:%i", CPlayer::Instance()->GetSkillLevel(ESkillType::EMISSILE));
 		//文字列の描画
 		mFont.Draw(613, 15, 5, 10, buf);
-		//スキル4
+		//スキル4(移動速度)
 		//文字列の設定
-		sprintf(buf, "LV:1");
+		sprintf(buf, "LV:%i", CPlayer::Instance()->GetSkillLevel(ESkillType::EMOVESPEED));
 		//文字列の描画
 		mFont.Draw(678, 15, 5, 10, buf);
-		//スキル5
+		//スキル5(デバフ)
 		//文字列の設定
-		sprintf(buf, "LV:1");
+		sprintf(buf, "LV:%i", CPlayer::Instance()->GetSkillLevel(ESkillType::EDEBUFF));
 		//文字列の描画
 		mFont.Draw(743, 15, 5, 10, buf);
 

@@ -59,6 +59,8 @@ CEnemy2::~CEnemy2()
 	CGameScene::Ui()->EnemyCount(1);
 	//‘¶Ý‚µ‚Ä‚¢‚é“G”‚ð‚PŒ¸‚ç‚·
 	CEnemySpawner::Instance()->EnemyRemove();
+	//ƒXƒLƒ‹ƒŒƒxƒ‹‚ðã‚°‚é
+	CPlayer::Instance()->AddSkillLevel(ESkillType::ESHIELD);
 }
 
 void CEnemy2::RemoveChild(CTransform* child)

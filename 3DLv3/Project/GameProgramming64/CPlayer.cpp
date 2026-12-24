@@ -21,6 +21,11 @@ CPlayer::CPlayer()
 	//, mColliderCapsule3(this, &mMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 0.4f)
 	, mPlayerRenge(this, &mMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 20.0f)
 	, mCombo(0)
+	, mHomingLevel(0)
+	, mShieldLevel(0)
+	, mMissileLevel(0)
+	, mMoveSpeedLevel(0)
+	, mDebuffLevel(0)
 {
 	
 	//モデルポインタの設定
@@ -370,4 +375,74 @@ void CPlayer::ComboReset()
 {
 	printf("コンボが途切れた");
 	mCombo = 0;
+}
+
+void CPlayer::AddSkillLevel(ESkillType type)
+{
+	//指定したスキルレベルを上げる
+	
+	switch (type)
+	{
+	case ESkillType::EHOMING:
+		//レベルが５以上じゃなかったら
+		if (mHomingLevel <= 5)
+		{
+			mHomingLevel++;
+		}
+		break;
+	case ESkillType::ESHIELD:
+		//レベルが５以上じゃなかったら
+		if (mShieldLevel <= 5)
+		{
+			mShieldLevel++;
+		}
+		break;
+	case ESkillType::EMISSILE:
+		//レベルが５以上じゃなかったら
+		if (mMissileLevel <= 5)
+		{
+			mMissileLevel++;
+		}
+		break;
+	case ESkillType::EMOVESPEED:
+		//レベルが５以上じゃなかったら
+		if (mMoveSpeedLevel <= 5)
+		{
+			mMoveSpeedLevel++;
+		}
+		break;
+	case ESkillType::EDEBUFF:
+		//レベルが５以上じゃなかったら
+		if (mDebuffLevel <= 5)
+		{
+			mDebuffLevel++;
+		}
+		break;
+	}
+	
+}
+
+int CPlayer::GetSkillLevel(ESkillType type)
+{
+	//現在のスキルレベルを返す
+	int level = 0;
+	switch (type)
+	{
+	case ESkillType::EHOMING:
+		level = mHomingLevel;
+		break;
+	case ESkillType::ESHIELD:
+		level = mShieldLevel;
+		break;
+	case ESkillType::EMISSILE:
+		level = mMissileLevel;
+		break;
+	case ESkillType::EMOVESPEED:
+		level = mMoveSpeedLevel;
+		break;
+	case ESkillType::EDEBUFF:
+		level = mDebuffLevel;
+		break;
+	}
+	return level;
 }

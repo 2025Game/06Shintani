@@ -44,6 +44,10 @@ public:
 	int GetCombo();
 	//被弾したときにコンボをリセット
 	void ComboReset();
+	//スキルレベルを上げる
+	void AddSkillLevel(ESkillType type);
+	//スキルレベルの取得
+	int GetSkillLevel(ESkillType type);
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -66,5 +70,11 @@ private:
 	static CPlayer* spInstance;
 	//コンボ数
 	int mCombo;
+	//スキルレベル
+	int mHomingLevel;//ホーミングレベル
+	int mShieldLevel;//シールドレベル
+	int mMissileLevel;//ミサイルレベル
+	int mMoveSpeedLevel;//移動速度レベル
+	int mDebuffLevel;//デバフレベル
 };
 #endif // !CXPLAYER_E

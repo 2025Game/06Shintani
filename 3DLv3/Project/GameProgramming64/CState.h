@@ -21,6 +21,15 @@ enum class EBulletType
 	ECHASE,//追従
 	ELASER,//レーザー
 };
+//スキルの種類
+enum class ESkillType
+{
+	EHOMING,//ホーミング
+	ESHIELD,//シールド
+	EMISSILE,//ミサイル
+	EMOVESPEED,//移動速度
+	EDEBUFF,//デバフ
+};
 class CState
 {
 public:

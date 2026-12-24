@@ -46,6 +46,8 @@ CEnemy4::~CEnemy4()
 	CGameScene::Ui()->EnemyCount(1);
 	//‘¶Ý‚µ‚Ä‚¢‚é“G”‚ð‚PŒ¸‚ç‚·
 	CEnemySpawner::Instance()->EnemyRemove();
+	//ƒXƒLƒ‹ƒŒƒxƒ‹‚ðã‚°‚é
+	CPlayer::Instance()->AddSkillLevel(ESkillType::EMOVESPEED);
 }
 
 void CEnemy4::Update()
