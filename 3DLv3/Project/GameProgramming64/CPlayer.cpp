@@ -12,7 +12,7 @@ const float RAD_TO_DEG = 180.0f / (float)M_PI;
 CModel CPlayer::msModel;
 // 最大ＨＰ
 #define MAX_HP 5
-#define MAX_SHIELD 5
+//#define MAX_SHIELD 5
 CPlayer* CPlayer::spInstance = nullptr;
 
 CPlayer::CPlayer()
@@ -59,7 +59,8 @@ CPlayer::CPlayer()
 	//マウスを非表示にする
 	mInput.MouseShowCursor(false);
 	CGameScene::Ui()->SetHp(EHpType::PLAYER_HP,MAX_HP);
-	CGameScene::Ui()->SetPlayerShield(MAX_SHIELD);
+	//レベルに応じてシールドの残量も増えていく
+	CGameScene::Ui()->SetPlayerShield(0);
 }
 
 void CPlayer::Update()

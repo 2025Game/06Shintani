@@ -61,6 +61,8 @@ CEnemy2::~CEnemy2()
 	CEnemySpawner::Instance()->EnemyRemove();
 	//スキルレベルを上げる
 	CPlayer::Instance()->AddSkillLevel(ESkillType::ESHIELD);
+	//残量を1増やす
+	CGameScene::Ui()->AddPlayerShield(1);
 }
 
 void CEnemy2::RemoveChild(CTransform* child)

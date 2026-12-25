@@ -142,6 +142,10 @@ void CUi::AddPlayerHp(int hp)
 }
 void CUi::AddPlayerShield(int shield)
 {
+	if (CPlayer::Instance()->GetSkillLevel(ESkillType::ESHIELD) > mMaxPlayerShield)
+	{
+		mMaxPlayerShield++;
+	}
 	mPlayerShield += shield;
 	//回復した際に最大シールドを超えたら
 	if (mPlayerShield > mMaxPlayerShield)
@@ -324,12 +328,12 @@ void CUi::Render()
 		glBegin(GL_QUADS);
 		float shield_x = 30.0f;
 		float shield_y = 25.0f;
-
-		float shield_width = 300.0f;
+		float shield_width = CPlayer::Instance()->GetSkillLevel(ESkillType::ESHIELD) * 60.0f;
+		float view_shield_width = 300.0f;
 		float shield_height = 15.0f;
 		glVertex2f(shield_x, shield_y);
-		glVertex2f(shield_x + shield_width, shield_y);
-		glVertex2f(shield_x + shield_width, shield_y + shield_height);
+		glVertex2f(shield_x + view_shield_width, shield_y);
+		glVertex2f(shield_x + view_shield_width, shield_y + shield_height);
 		glVertex2f(shield_x, shield_y + shield_height);
 
 		//HPUIの裏を作成
@@ -462,6 +466,7 @@ void CUi::Render()
 
 		// プレイヤーのシールドバー描画
 		// 色を青にする
+		
 		glColor4f(0.0f, 1.0f, 1.0f, 1.0f);
 		glBegin(GL_QUADS);
 
