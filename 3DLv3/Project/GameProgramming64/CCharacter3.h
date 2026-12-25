@@ -36,9 +36,14 @@ public:
 	void Render();
 	//デバッグ用の描画処理
 	void RenderDebug(float r,float g,float b);
+	// モデルの傾きを更新
+	void UpdateModelTilt(bool left, bool right);
 protected:
 	CModel* mpModel; //モデルのポインタ
 	EState mState;//状態の種類
+	// モデルの傾き
+	float mModelTilt = 0.0f;
+
 };
 
 #endif

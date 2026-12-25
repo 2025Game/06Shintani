@@ -30,7 +30,19 @@ void CCharacter3::Model(CModel* m)
 //•`‰æˆ—
 void CCharacter3::Render()
 {
-	mpModel->Render(mMatrix);
+	// •`‰æ—p‚Ìs—ñ‚ğì¬
+    CMatrix renderMatrix = mMatrix;
+
+    // ƒ‚ƒfƒ‹‚ÌŒ©‚½–Ú‚¾‚¯Z²‰ñ“]
+    CMatrix tiltMatrix;
+
+    tiltMatrix.RotateZ(mModelTilt);
+
+    // •`‰æ—ps—ñ‚ÉŒX‚«‚ğ”½‰f
+    renderMatrix = tiltMatrix * renderMatrix;
+
+    // •`‰æ
+    mpModel->Render(renderMatrix);
 }
 
 void CCharacter3::RenderDebug(float r, float g, float b)
@@ -46,6 +58,25 @@ void CCharacter3::RenderDebug(float r, float g, float b)
 	glMaterialfv(GL_FRONT, GL_DIFFUSE, c);
 	glutSolidCube(mScale.X() * 5.0f);
 	glPopMatrix();
+}
+
+void CCharacter3::UpdateModelTilt(bool left, bool right)
+{
+	float targetTilt = 0.0f;
+
+	// ¶ˆÚ“®
+	if (left && !right)
+	{
+		targetTilt = -25.0f;
+	}
+	// ‰EˆÚ“®
+	else if (right && !left)
+	{
+		targetTilt = 25.0f;
+	}
+
+	// ŠŠ‚ç‚©‚ÉŒX‚¯‚é
+	mModelTilt += (targetTilt - mModelTilt) * 0.1f;
 }
 
 
