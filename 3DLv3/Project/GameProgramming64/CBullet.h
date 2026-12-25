@@ -44,6 +44,8 @@ private:
 	//モデルのインスタンス
 	static CModel msModel;
 	CColliderCapsule mColliderCapsule1;//カプセルコライダ
+	CVector mPoint;	//目標地点
+	bool mPointFrag=false;//目標が見つかったか確認するフラグ
 };
 
 #endif

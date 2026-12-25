@@ -132,7 +132,8 @@ void CEnemyBullet::Update() {
 		//位置更新　進行方向へ１進む
 		//mPosition = mPosition + CVector(0.0f, 0.0f, 1.0f) * mMatrixRotate;
 		//生存時間の判定
-	if (mLife-- > 0) {
+	if (mLife-- > 0) 
+	{
 		CTransform::Update();
 		if (BulletType() == EBulletType::ELASER)
 		{

@@ -11,7 +11,7 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 	//コライダのmとoが衝突しているか判定
 	//if (CCollider::Collision(m, o))
 	//{
-		if (o->Tag() == ETag::EBULLET || o->Tag() == ETag::EENEMYBULLET || o->Tag() == ETag::EATTACKRANGE || o->Tag() == ETag::EPLAYERRANGE)
+		if (o->Tag() == ETag::EBULLET || o->Tag() == ETag::EENEMYBULLET ||o->Tag() == ETag::EPLAYERRANGE)
 		{
 			//相手のタグがEBULLETの時は衝突処理を行わない
 			return;
@@ -70,7 +70,22 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 			
 		}
 		
-		
+		if (o->Tag() == ETag::EATTACKRANGE)
+		{
+			if (CCollider::CollisionCapsuleCapsule(m, o, &adjust))
+			{
+				//目標がまだいなかったら
+				if (mPointFrag == false)
+				{
+					printf("目標設定");
+					//敵の索敵範囲に入ったらその敵を目標とする
+					mPoint = o->Parent()->Position();
+					//目標とした敵がいる場合はずっと追いかける
+					mPointFrag = true;
+				}
+			}
+			
+		}
 	//}
 }
 
@@ -98,13 +113,56 @@ void CBullet::Set(float w, float d) {
 }
 
 //更新
-void CBullet::Update() {
+void CBullet::Update() 
+{
 //	CTransform::Update();
 	//位置更新　進行方向へ１進む
 	//mPosition = mPosition + CVector(0.0f, 0.0f, 1.0f) * mMatrixRotate;
 	//生存時間の判定
-	if (mLife-- > 0) {
-		CTransform::Update();
+	if (mLife-- > 0)
+	{
+		//目標がいる場合
+		if(mPointFrag==true)
+		{
+			//プレイヤーのホーミングレベルに応じてホーミングする
+			
+			//目標地点までのベクトルを求める
+			CVector vp = mPoint - mPosition;
+
+			//左ベクトルとの内積を求める
+			float dx = vp.Dot(mMatrixRotate.VectorX());
+			//上ベクトルとの内積を求める
+			float dy = vp.Dot(mMatrixRotate.VectorY());
+			//前ベクトルとの内積を求める
+			float dz = vp.Dot(mMatrixRotate.VectorZ());
+			const float margin = 0.1f;
+			//左方向へ回転
+			if (dx > margin)
+			{
+				//左へ回転
+				mRotation = mRotation + CVector(0.0f, CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * 0.1f, 0.0f);
+			}
+			else if (dx < -margin)
+			{
+				// //右へ回転
+				mRotation = mRotation + CVector(0.0f, -CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * 0.1f, 0.0f);
+			}
+			//上下方向へ回転
+			if (dy > margin)
+			{
+				//上へ回転
+				mRotation = mRotation + CVector(-CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * 0.1f, 0.0f, 0.0f);
+			}
+			else if (dy < -margin)
+			{
+				//下へ回転
+				mRotation = mRotation + CVector(CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING)*0.1f, 0.0f, 0.0f);
+			}
+		}
+
+		CTransform::Update();//行列更新
+
+		
 		//位置更新
 		mPosition = mPosition + CVector(0.0f, 0.0f, 0.5f) * mMatrixRotate;;
 		mColliderCapsule1.Update();
