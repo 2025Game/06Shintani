@@ -8,6 +8,7 @@
 #include"CColliderCapsule.h"
 #include"CGameScene.h"
 #include"CPlayer.h"
+#include "CEffect.h"
 
 /*
 弾クラス
@@ -21,7 +22,7 @@ public:
 	//Collision(コライダ1, コライダ2)
 	void Collision(CCollider* m, CCollider* o);
 
-	CBullet();
+	CBullet(EBulletType type);
 	//幅と奥行きの設定
 	//Set(幅, 奥行)
 	void Set(float w, float d);
@@ -31,6 +32,8 @@ public:
 	//void Render();
 	//モデルロード
 	static void LoadModel();
+	//弾の種類によってホーミング倍率を変える
+	float GetBulletMag();
 private:
 	//コライダ
 	CCollider mCollider;
@@ -42,10 +45,13 @@ private:
 	CTriangle mT;
 
 	//モデルのインスタンス
-	static CModel msModel;
+	static CModel msModel;//通常
+	static CModel msDebuffModel;//デバフ
+	static CModel msChaseModel;//追従ミサイル
 	CColliderCapsule mColliderCapsule1;//カプセルコライダ
 	CVector mPoint;	//目標地点
 	bool mPointFrag=false;//目標が見つかったか確認するフラグ
+	
 };
 
 #endif

@@ -76,5 +76,6 @@ private:
 	int mMissileLevel;//ミサイルレベル
 	int mMoveSpeedLevel;//移動速度レベル
 	int mDebuffLevel;//デバフレベル
+	int mChaseBulletTime;//ミサイルの発射間隔
 };
 #endif // !CXPLAYER_E

@@ -2,9 +2,11 @@
 #include "CCollisionManager.h"
 
 #define MODEL_BULLET "res\\cube.obj","res\\cube.mtl"
-
+#define MODEL_CHASE_BULLET "res\\Bullet\\ChaseBullet.obj","res\\Bullet\\ChaseBullet.mtl"
 //静的メンバ変数の定着
 CModel CBullet::msModel;
+CModel CBullet::msDebuffModel;
+CModel CBullet::msChaseModel;
 
 void CBullet::Collision(CCollider* m, CCollider* o)
 {
@@ -34,6 +36,13 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 					{
 						CGameScene::Ui()->HpDamage(EHpType::BOSS_HP, 1);
 					}
+					//弾の種類が追従だったら
+					if (BulletType() == EBulletType::ECHASE)
+					{
+						//爆発エフェクトを出す
+						new CEffect(mPosition, 10.0f, 10.0f, "Effect\\exp.tga", 4, 4, 2);
+						printf("ミサイルが爆発した");
+					}
 
 					mEnabled = false;
 				}
@@ -47,6 +56,14 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 					CGameScene::Ui()->Score(50);
 					CPlayer::Instance()->Combo();
 					o->Parent()->EnemyDamage(1);
+					//弾の種類が追従だったら
+					if (BulletType() == EBulletType::ECHASE)
+					{
+						//爆発エフェクトを出す
+						new CEffect(mPosition, 10.0f, 10.0f, "Effect\\exp.tga", 4, 4, 2);
+						printf("ミサイルが爆発した");
+					}
+
 					mEnabled = false;
 				}
 			}
@@ -61,6 +78,13 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 					if (o->Parent()->Tag() == ETag::EBOSS)
 					{
 						CGameScene::Ui()->HpDamage(EHpType::BOSS_HP, 1);
+					}
+					//弾の種類が追従だったら
+					if (BulletType() == EBulletType::ECHASE)
+					{
+						//爆発エフェクトを出す
+						new CEffect(mPosition, 10.0f, 10.0f, "Effect\\exp.tga", 4, 4, 2);
+						printf("ミサイルが爆発した");
 					}
 
 					mEnabled = false;
@@ -89,13 +113,39 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 	//}
 }
 
-CBullet::CBullet()
+CBullet::CBullet(EBulletType type)
 	: mLife(100)
 	, mColliderCapsule1(this, &mMatrix, CVector(0.0f, 1.0f, -1.05f), CVector(0.0f, 1.0f, 1.05f), 0.3f)
 {
-	
-	//モデルポインタの設定
-	mpModel = &msModel;
+	if (type == EBulletType::ENORMAL)
+	{
+		//通常の弾のモデルを呼ぶ
+
+		//モデルポインタの設定
+		mpModel = &msModel;
+		//弾のタイプを設定
+		SetBulletType(EBulletType::ENORMAL);
+	}
+	if (type == EBulletType::EDEBUFF)
+	{
+		//デバフの弾のモデルを呼ぶ
+
+		//モデルポインタの設定
+		mpModel = &msDebuffModel;
+		//弾のタイプを設定
+		SetBulletType(EBulletType::EDEBUFF);
+	}
+	if (type == EBulletType::ECHASE)
+	{
+		//追従弾のモデルを呼ぶ
+
+		//モデルポインタの設定
+		mpModel = &msChaseModel;
+		//弾のタイプを設定
+		SetBulletType(EBulletType::ECHASE);
+		//追従弾は生存時間を少し伸ばす
+		mLife = mLife * 1.5;
+	}
 	Tag(ETag::EBULLET);
 	mColliderCapsule1.Tag(ETag::EBULLET);
 }
@@ -140,23 +190,23 @@ void CBullet::Update()
 			if (dx > margin)
 			{
 				//左へ回転
-				mRotation = mRotation + CVector(0.0f, CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * 0.1f, 0.0f);
+				mRotation = mRotation + CVector(0.0f, CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * GetBulletMag(), 0.0f);
 			}
 			else if (dx < -margin)
 			{
 				// //右へ回転
-				mRotation = mRotation + CVector(0.0f, -CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * 0.1f, 0.0f);
+				mRotation = mRotation + CVector(0.0f, -CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * GetBulletMag(), 0.0f);
 			}
 			//上下方向へ回転
 			if (dy > margin)
 			{
 				//上へ回転
-				mRotation = mRotation + CVector(-CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * 0.1f, 0.0f, 0.0f);
+				mRotation = mRotation + CVector(-CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING) * GetBulletMag(), 0.0f, 0.0f);
 			}
 			else if (dy < -margin)
 			{
 				//下へ回転
-				mRotation = mRotation + CVector(CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING)*0.1f, 0.0f, 0.0f);
+				mRotation = mRotation + CVector(CPlayer::Instance()->GetSkillLevel(ESkillType::EHOMING)* GetBulletMag(), 0.0f, 0.0f);
 			}
 		}
 
@@ -201,4 +251,27 @@ void CBullet::LoadModel()
 	{
 		msModel.Load(MODEL_BULLET);
 	}
+	if (msDebuffModel.Triangles().empty())
+	{
+		msDebuffModel.Load(MODEL_BULLET);
+	}
+	if (msChaseModel.Triangles().empty())
+	{
+		msChaseModel.Load(MODEL_CHASE_BULLET);
+	}
+}
+
+float CBullet::GetBulletMag()
+{
+	float mag = 0.0f;
+	switch (BulletType())
+	{
+	case EBulletType::ECHASE:
+		mag = 0.2f;
+		break;
+		//追従以外は.0.1にする
+	default:
+		mag = 0.1f;
+	}
+	return mag;
 }

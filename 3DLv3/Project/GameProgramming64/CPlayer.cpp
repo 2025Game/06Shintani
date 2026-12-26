@@ -10,9 +10,10 @@ const float RAD_TO_DEG = 180.0f / (float)M_PI;
 #define MODEL_PATH "res\\Spaceship\\SpaceShip.obj","res\\Spaceship\\SpaceShip.mtl"
 //静的メンバ変数の定着
 CModel CPlayer::msModel;
-// 最大ＨＰ
+// 最大HP
 #define MAX_HP 5
 //#define MAX_SHIELD 5
+#define MAX_CHASEBULLET_TIME 900//ミサイルを発射するまでの間隔
 CPlayer* CPlayer::spInstance = nullptr;
 
 CPlayer::CPlayer()
@@ -26,6 +27,7 @@ CPlayer::CPlayer()
 	, mMissileLevel(0)
 	, mMoveSpeedLevel(0)
 	, mDebuffLevel(0)
+	, mChaseBulletTime(MAX_CHASEBULLET_TIME)
 {
 	
 	//モデルポインタの設定
@@ -115,7 +117,7 @@ void CPlayer::Update()
 			{
 				if (mBulletFlag == false)
 				{
-					CBullet* bullet = new CBullet();
+					CBullet* bullet = new CBullet(EBulletType::ENORMAL);
 					bullet->Set(0.1f, 1.5f);
 					bullet->Position(CVector(1.5f, -3.0f, 35.0f) * mMatrix);
 					bullet->Rotation(mRotation);
@@ -125,7 +127,7 @@ void CPlayer::Update()
 				}
 				else if (mBulletFlag == true)
 				{
-					CBullet* bullet = new CBullet();
+					CBullet* bullet = new CBullet(EBulletType::ENORMAL);
 					bullet->Set(0.1f, 1.5f);
 					bullet->Position(CVector(-1.5f, -3.0f, 35.0f) * mMatrix);
 					bullet->Rotation(mRotation);
@@ -137,6 +139,23 @@ void CPlayer::Update()
 				//CApplication::TaskManager()->Add(bullet);
 			}
 
+		}
+		if (mChaseBulletTime >= 0)
+		{
+			//ミサイルの発射時間をミサイルスキルレベル×1減らす
+			//初期状態はスキルレベルが０なので減らない
+			mChaseBulletTime = mChaseBulletTime - GetSkillLevel(ESkillType::EMISSILE);
+			printf("%i", mChaseBulletTime);
+		}
+		//発射時間が0になるとミサイルを撃つ
+		else
+		{
+			CBullet* bullet = new CBullet(EBulletType::ECHASE);
+			bullet->Set(0.1f, 1.5f);
+			bullet->Position(CVector(0.0f, -3.0f, 35.0f) * mMatrix);
+			bullet->Rotation(mRotation);
+			bullet->Update();
+			mChaseBulletTime = MAX_CHASEBULLET_TIME;
 		}
 	}
 	//４秒立っていたら
