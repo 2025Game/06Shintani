@@ -17,6 +17,8 @@ CEnemy1::CEnemy1(const CVector& pos, const CVector& rot, const CVector& scale)
 	: mCollider(this, &mCombinedMatrix, CVector(0.0f, 2.0f, 0.0f), 3.0f)
 	, mAttackRenge(this, &mCombinedMatrix, CVector(-2.0f, -1.0f, 20.0f), CVector(-4.5f, -2.0f, 0.0f), 30.0f)
 	, mHp(3)
+	, mDebuffTime(0)
+	, mDebuff(1.0)
 {
 	
 	//モデルポインタの設定
@@ -95,7 +97,16 @@ void CEnemy1::Update()
 		mEnabled = false;
 	}
 
-	
+	//デバフ処理
+	if (mDebuffTime > 0)
+	{
+		mDebuffTime--;
+		mDebuff = 0.7f;
+	}
+	else
+	{
+		mDebuff = 1.0f;
+	}
 }
 
 void CEnemy1::Collision(CCollider* m, CCollider* o)
@@ -177,34 +188,34 @@ void CEnemy1::Collision(CCollider* m, CCollider* o)
 						if (dx > margin)
 						{
 							//左へ回転
-							mRotation = mRotation + CVector(0.0f, 1.0f, 0.0f);
+							mRotation = mRotation + CVector(0.0f, 1.0f * mDebuff, 0.0f);
 						}
 						else if (dx < -margin)
 						{
 							// //右へ回転
-							mRotation = mRotation + CVector(0.0f, -1.0f, 0.0f);
+							mRotation = mRotation + CVector(0.0f, -1.0f * mDebuff, 0.0f);
 						}
 						//上下方向へ回転
 						if (dy > margin)
 						{
 							//上へ回転
-							mRotation = mRotation + CVector(-1.0f, 0.0f, 0.0f);
+							mRotation = mRotation + CVector(-1.0f * mDebuff, 0.0f, 0.0f);
 						}
 						else if (dy < -margin)
 						{
 							//下へ回転
-							mRotation = mRotation + CVector(1.0f, 0.0f, 0.0f);
+							mRotation = mRotation + CVector(1.0f * mDebuff, 0.0f, 0.0f);
 						}
 
 						//Z軸のずれが30.0以上の時
 						if (0.0f < dz && dz > 30.0f)
 						{
 							//機体前方へ移動する
-							mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY;
+							mPosition = mPosition + mMatrixRotate.VectorZ() * VELOCITY * mDebuff;
 						}
 						else if (0.0f < dz && dz < 20.0f)
 						{
-							mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 0.7;
+							mPosition = mPosition + mMatrixRotate.VectorZ() * -VELOCITY * 0.7 * mDebuff;
 						}
 						//X軸のずれが2.0未満
 						if (-2.0f < dx && dx < 2.0f)
@@ -333,6 +344,7 @@ void CEnemy1::EnemyDamage(int hp)
 void CEnemy1::Debuff()
 {
 	//TODO デバフ内容を書く
+	mDebuffTime = 300;
 	printf("Enemy1がデバフを受けた");
 }
 

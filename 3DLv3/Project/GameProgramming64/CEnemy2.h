@@ -57,6 +57,8 @@ private:
 	static CModel msModel;
 	int mHp;//HP
 	int mShieldCoolTime = 0;
+	int mDebuffTime;//デバフ時間
+	float mDebuff;//デバフ倍率(移動速度、回転速度)
 	CVector mPoint;	//目標地点
 	CEnemyShield* mpShield;
 };

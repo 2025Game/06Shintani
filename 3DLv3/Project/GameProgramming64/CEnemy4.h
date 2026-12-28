@@ -52,7 +52,8 @@ private:
 
 	int mHp;//HP
 	int mWarpTime;//ワープの間隔
-
+	int mDebuffTime;//デバフ時間
+	float mDebuff;//デバフ倍率(移動速度、回転速度)
 	CVector mPoint;	//目標地点
 
 };

@@ -2,6 +2,7 @@
 #include "CCollisionManager.h"
 
 #define MODEL_BULLET "res\\cube.obj","res\\cube.mtl"
+#define MODEL_DEBUFF_BULLET "res\\Bullet\\DebuffBullet.obj","res\\Bullet\\DebuffBullet.mtl"
 #define MODEL_CHASE_BULLET "res\\Bullet\\ChaseBullet.obj","res\\Bullet\\ChaseBullet.mtl"
 //静的メンバ変数の定着
 CModel CBullet::msModel;
@@ -43,6 +44,10 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 						new CEffect(mPosition, 10.0f, 10.0f, "Effect\\exp.tga", 4, 4, 2);
 						printf("ミサイルが爆発した");
 					}
+					if (BulletType()==EBulletType::EDEBUFF)
+					{
+						o->Parent()->Debuff();
+					}
 
 					mEnabled = false;
 				}
@@ -62,6 +67,10 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 						//爆発エフェクトを出す
 						new CEffect(mPosition, 10.0f, 10.0f, "Effect\\exp.tga", 4, 4, 2);
 						printf("ミサイルが爆発した");
+					}
+					if (BulletType() == EBulletType::EDEBUFF)
+					{
+						o->Parent()->Debuff();
 					}
 
 					mEnabled = false;
@@ -85,6 +94,10 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 						//爆発エフェクトを出す
 						new CEffect(mPosition, 10.0f, 10.0f, "Effect\\exp.tga", 4, 4, 2);
 						printf("ミサイルが爆発した");
+					}
+					if (BulletType() == EBulletType::EDEBUFF)
+					{
+						o->Parent()->Debuff();
 					}
 
 					mEnabled = false;
@@ -119,21 +132,29 @@ CBullet::CBullet(EBulletType type)
 {
 	if (type == EBulletType::ENORMAL)
 	{
-		//通常の弾のモデルを呼ぶ
-
-		//モデルポインタの設定
-		mpModel = &msModel;
-		//弾のタイプを設定
-		SetBulletType(EBulletType::ENORMAL);
-	}
-	if (type == EBulletType::EDEBUFF)
-	{
-		//デバフの弾のモデルを呼ぶ
-
-		//モデルポインタの設定
-		mpModel = &msDebuffModel;
-		//弾のタイプを設定
-		SetBulletType(EBulletType::EDEBUFF);
+		//1～100のランダムな数字を出す
+		int r = rand()%100+1;
+		//通常の弾が出た時デバフレベル*10%の確率でデバフ弾を出す
+		if (CPlayer::Instance()->GetSkillLevel(ESkillType::EDEBUFF) * 10 >= r)
+		{
+			//デバフの弾のモデルを呼ぶ
+			
+			//モデルポインタの設定
+			mpModel = &msDebuffModel;
+			//弾のタイプを設定
+			SetBulletType(EBulletType::EDEBUFF);
+		}
+		//デバフ弾じゃなければ
+		else
+		{
+			//通常の弾のモデルを呼ぶ
+			
+			//モデルポインタの設定
+			mpModel = &msModel;
+			//弾のタイプを設定
+			SetBulletType(EBulletType::ENORMAL);
+		}
+		
 	}
 	if (type == EBulletType::ECHASE)
 	{
@@ -253,7 +274,7 @@ void CBullet::LoadModel()
 	}
 	if (msDebuffModel.Triangles().empty())
 	{
-		msDebuffModel.Load(MODEL_BULLET);
+		msDebuffModel.Load(MODEL_DEBUFF_BULLET);
 	}
 	if (msChaseModel.Triangles().empty())
 	{

@@ -108,12 +108,12 @@ void CGameScene::Load()
 	//enemy3->Position(CVector(0.0f, 10.0f, -30.0f));
 	
 	//エネミー4のインスタンスを生成
-	CCharacter3* enemy4 = new CEnemy4(CVector(0.0f, 0.0f, 0.0f));
-	enemy4->Position(CVector(0.0f, 10.0f, -60.0f));
+	//CCharacter3* enemy4 = new CEnemy4(CVector(0.0f, 0.0f, 0.0f));
+	//enemy4->Position(CVector(0.0f, 10.0f, -60.0f));
 	
     //エネミー5のインスタンスを生成
-	//CCharacter3* enemy5 = new CEnemy5(CVector(0.0f, 0.0f, 0.0f));
-	//enemy5->Position(CVector(0.0f, 10.0f, -30.0f));
+	CCharacter3* enemy5 = new CEnemy5(CVector(0.0f, 0.0f, 0.0f));
+	enemy5->Position(CVector(0.0f, 10.0f, -30.0f));
 	
 	//Bossのインスタンスを生成
 	//CBoss::Instance();
