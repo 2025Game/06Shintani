@@ -145,7 +145,6 @@ void CPlayer::Update()
 			//ミサイルの発射時間をミサイルスキルレベル×1減らす
 			//初期状態はスキルレベルが０なので減らない
 			mChaseBulletTime = mChaseBulletTime - GetSkillLevel(ESkillType::EMISSILE);
-			printf("%i", mChaseBulletTime);
 		}
 		//発射時間が0になるとミサイルを撃つ
 		else

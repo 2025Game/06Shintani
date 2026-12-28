@@ -69,11 +69,11 @@ void CPlayerWalk::Update()
 			CVector p = mpParent->Position();
 			if (mInput.Key(MK_RBUTTON))
 			{
-				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY * 0.5 * mDebuffSpeed);
+				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * MoveSpeed()*0.5f);
 			}
 			else
 			{
-				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * VELOCITY * mDebuffSpeed);
+				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * MoveSpeed());
 			}
 
 			//Wキーが押されているときは歩く状態にする
@@ -91,11 +91,11 @@ void CPlayerWalk::Update()
 			CVector p = mpParent->Position();
 			if (mInput.Key(MK_RBUTTON))
 			{
-				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY * 0.5 * mDebuffSpeed);
+				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * MoveSpeed()*0.5f);
 			}
 			else
 			{
-				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * VELOCITY * mDebuffSpeed);
+				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * MoveSpeed());
 
 			}
 
@@ -113,11 +113,11 @@ void CPlayerWalk::Update()
 			CVector p = mpParent->Position();
 			if (mInput.Key(MK_RBUTTON))
 			{
-				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * -VELOCITY * 0.5 * mDebuffSpeed);
+				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * -MoveSpeed()*0.5);
 			}
 			else
 			{
-				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * -VELOCITY * mDebuffSpeed);
+				mpParent->Position(p + mpParent->MatrixRotate().VectorZ() * -MoveSpeed());
 				
 			}
 
@@ -136,11 +136,11 @@ void CPlayerWalk::Update()
 			CVector p = mpParent->Position();
 			if (mInput.Key(MK_RBUTTON))
 			{
-				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * -VELOCITY * 0.5 * mDebuffSpeed);
+				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * -MoveSpeed()*0.5f);
 			}
 			else
 			{
-				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * -VELOCITY * mDebuffSpeed);
+				mpParent->Position(p + mpParent->MatrixRotate().VectorX() * -MoveSpeed());
 			}
 
 			//Dキーが押されているときは歩く状態にする
@@ -166,4 +166,11 @@ void CPlayerWalk::Update()
 		mState = EState::EIDLE;
 	}
 	
+}
+
+float CPlayerWalk::MoveSpeed()
+{
+	//計算式 (基礎移動速度+移動速度スキルのレベル*0.1)*デバフを受けた際のスピード倍率
+	//レベルMax時は通常の速度2倍
+	return (VELOCITY+ CPlayer::Instance()->GetSkillLevel(ESkillType::EMOVESPEED)*0.2) * mDebuffSpeed;
 }
