@@ -14,6 +14,8 @@ CModel CPlayer::msModel;
 #define MAX_HP 5
 //#define MAX_SHIELD 5
 #define MAX_CHASEBULLET_TIME 900//ミサイルを発射するまでの間隔
+//止める最大時間
+#define MAX_STOP_TIMER 120.0f
 CPlayer* CPlayer::spInstance = nullptr;
 
 CPlayer::CPlayer()
@@ -28,6 +30,7 @@ CPlayer::CPlayer()
 	, mMoveSpeedLevel(0)
 	, mDebuffLevel(0)
 	, mChaseBulletTime(MAX_CHASEBULLET_TIME)
+	, mTimeStopTimer(0)
 {
 	
 	//モデルポインタの設定
@@ -63,6 +66,8 @@ CPlayer::CPlayer()
 	CGameScene::Ui()->SetHp(EHpType::PLAYER_HP,MAX_HP);
 	//レベルに応じてシールドの残量も増えていく
 	CGameScene::Ui()->SetPlayerShield(0);
+	//止めれる最大時間を設定する
+	mTimeStopTimer = MAX_STOP_TIMER;
 }
 
 void CPlayer::Update()
@@ -170,11 +175,11 @@ void CPlayer::Update()
 		{
 			//クリア用のカメラ視点にする
 			CCamera::Instance()->Position(CVector(2.0f, 0.0f, -2.0f));
-			
+
 		}
-		
+
 	}
-	
+
 	/*
 	else
 	{
@@ -189,7 +194,52 @@ void CPlayer::Update()
 	CGameScene::Ui()->PosX(mPosition.X());
 	CGameScene::Ui()->PosY(mPosition.Y());
 	CGameScene::Ui()->PosZ(mPosition.Z());
+
+	//時間を止める
+
+	if (mInput.Key('E'))
+	{
+		if (!isPushStopTimer)
+		{
+			isPushStopTimer = true;
+
+			//時間停止していない場合
+			if (!mTimeStop && mTimeStopTimer > 0)
+			{
+				mTimeStop = true;
+				printf("時間を止める");
+			}
+		}
+	}
+	else
+	{
+		isPushStopTimer = false;
+	}
+
+	//時間停止中
+	if (mTimeStop)
+	{
+		mTimeStopTimer--;
+
+		if (mTimeStopTimer <= 0)
+		{
+			mTimeStopTimer = 0;
+			mTimeStop = false;
+
+			printf("時間停止終了");
+		}
+	}
+	// 時間停止していない場合
+	else
+	{
+		//最大値まで回復
+		if (mTimeStopTimer < MAX_STOP_TIMER)
+		{
+			mTimeStopTimer++;
+		}
+	}
 }
+
 
 void CPlayer::Collision(CCollider* m, CCollider* o)
 {
@@ -464,4 +514,9 @@ int CPlayer::GetSkillLevel(ESkillType type)
 		break;
 	}
 	return level;
+}
+
+bool CPlayer::GetStopFrag()
+{
+	return mTimeStop;
 }

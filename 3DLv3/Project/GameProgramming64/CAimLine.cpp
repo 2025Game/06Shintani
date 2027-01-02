@@ -32,6 +32,10 @@ CAimLine::~CAimLine()
 //更新
 void CAimLine::Update()
 {
+	if (CPlayer::Instance()->GetStopFrag()==true)
+	{
+		return;
+	}
 	//親クラスの更新
 	CTransform::Update();
 	//位置更新　進行方向へ１進む

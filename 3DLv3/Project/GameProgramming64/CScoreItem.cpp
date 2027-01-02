@@ -39,6 +39,10 @@ CScoreItem::~CScoreItem()
 
 void CScoreItem::Update()
 {
+	if (CPlayer::Instance()->GetStopFrag() == true)
+	{
+		return;
+	}
 	//ó‘Ô‚ÌXV
 	/*mpState->Update();
 

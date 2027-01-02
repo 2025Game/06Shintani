@@ -35,6 +35,10 @@ CDown::~CDown()
 
 void CDown::Update()
 {
+	if (CPlayer::Instance()->GetStopFrag() == true)
+	{
+		return;
+	}
 	//親クラスの更新
 	CTransform::Update();
 

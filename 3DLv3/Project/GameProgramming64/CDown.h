@@ -5,6 +5,7 @@
 #include"CCollisionManager.h"
 #include"CColliderTriangle.h"
 #include"CGameScene.h"
+#include"CPlayer.h"
 
 class CXCaracter;
 

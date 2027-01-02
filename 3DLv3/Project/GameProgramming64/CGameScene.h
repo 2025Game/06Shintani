@@ -22,7 +22,7 @@ public:
 	//シーンの更新処理
 	void Update();
 	static CUi* Ui();	//UIクラスのインスタンスを取得
-
+	
 private:
 	CModel mBackGround;//背景モデル
 	CColliderMesh mColliderMesh;//メッシュコライダ
@@ -30,5 +30,6 @@ private:
 	int mTime=1; //経過時間(フレーム)
 	CInput mInput;
 	CMeteo* meteo[MAX_METEO];
+	
 };
 #endif // !CGAMESCENE_H

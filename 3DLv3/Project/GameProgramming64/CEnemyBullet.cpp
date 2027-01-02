@@ -127,7 +127,12 @@ void CEnemyBullet::Set(float w, float d)
 }
 
 //更新
-void CEnemyBullet::Update() {
+void CEnemyBullet::Update() 
+{
+	if (CPlayer::Instance()->GetStopFrag() == true)
+	{
+		return;
+	}
 	//	CTransform::Update();
 		//位置更新　進行方向へ１進む
 		//mPosition = mPosition + CVector(0.0f, 0.0f, 1.0f) * mMatrixRotate;

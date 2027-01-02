@@ -28,6 +28,10 @@ CEnemySpawner * CEnemySpawner::Instance()
 
 void CEnemySpawner::Update()
 {
+	if (CPlayer::Instance()->GetStopFrag() == true)
+	{
+		return;
+	}
 	if (mTime <= 0)
 	{
 		if (mSpawnFrag == false)

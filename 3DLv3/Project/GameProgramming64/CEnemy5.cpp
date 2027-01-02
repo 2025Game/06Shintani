@@ -51,6 +51,10 @@ CEnemy5::~CEnemy5()
 
 void CEnemy5::Update()
 {
+	if (CPlayer::Instance()->GetStopFrag() == true)
+	{
+		return;
+	}
 	//ó‘Ô‚ÌXV
 	/*mpState->Update();
 

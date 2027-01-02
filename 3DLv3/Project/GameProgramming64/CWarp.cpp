@@ -19,6 +19,10 @@ CWarp::CWarp(EEnemyType type)
 
 void CWarp::Update()
 {
+	if (CPlayer::Instance()->GetStopFrag() == true)
+	{
+		return;
+	}
 	if (mMaxGateFrag == false)
 	{
 		if (GATE_TIME >= mGateTime)

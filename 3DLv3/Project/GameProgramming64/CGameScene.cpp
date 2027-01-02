@@ -26,10 +26,13 @@
 //背景モデルデータの指定
 #define MODEL_BACKGROUND "res\\Stage\\SpaceStage1.obj", "res\\Stage\\SpaceStage1.mtl"
 //#define MODEL_BACKGROUND "res\\sky.obj", "res\\sky.mtl"
+
+
+
 CGameScene::CGameScene()
 	:CSceneBase(EScene::eGame)
 {
-
+	
 }
 
 CUi* CGameScene::spUi = nullptr;
@@ -38,6 +41,8 @@ CUi* CGameScene::Ui()
 {
 	return spUi;	//インスタンスのポインタを返す
 }
+
+
 
 void CGameScene::Load()
 {
@@ -112,8 +117,8 @@ void CGameScene::Load()
 	//enemy4->Position(CVector(0.0f, 10.0f, -60.0f));
 	
     //エネミー5のインスタンスを生成
-	CCharacter3* enemy5 = new CEnemy5(CVector(0.0f, 0.0f, 0.0f));
-	enemy5->Position(CVector(0.0f, 10.0f, -30.0f));
+	//CCharacter3* enemy5 = new CEnemy5(CVector(0.0f, 0.0f, 0.0f));
+	//enemy5->Position(CVector(0.0f, 10.0f, -30.0f));
 	
 	//Bossのインスタンスを生成
 	//CBoss::Instance();
@@ -199,9 +204,8 @@ void CGameScene::Update()
 	}
 	
 	
-		spUi->Time(mTime++);
-		
-
+	
+	spUi->Time(mTime++);
 	spUi->Render();	//UIの描画
 	spUi->Update();//UIの更新
 }

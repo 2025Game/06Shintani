@@ -48,6 +48,8 @@ public:
 	void AddSkillLevel(ESkillType type);
 	//スキルレベルの取得
 	int GetSkillLevel(ESkillType type);
+	//時を止めるフラグを取得する
+	bool GetStopFrag();
 private:
 	CColliderLine mColliderLine;
 	//EState mState;//状態の保持
@@ -77,5 +79,9 @@ private:
 	int mMoveSpeedLevel;//移動速度レベル
 	int mDebuffLevel;//デバフレベル
 	int mChaseBulletTime;//ミサイルの発射間隔
+
+	bool mTimeStop = false;//時間を止めるフラグ
+	bool isPushStopTimer = false;
+	int mTimeStopTimer;//止めれる時間
 };
 #endif // !CXPLAYER_E
