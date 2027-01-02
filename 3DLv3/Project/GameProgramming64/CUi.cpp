@@ -102,7 +102,7 @@ void CUi::SetHp( EHpType type,int hp)
 	
 }
 
-int CUi::PlayerHp()
+int CUi::GetPlayerHp()
 {
 	return mPlayerHp;
 }
@@ -122,11 +122,11 @@ void CUi::SetPlayerShield(int shield)
 	mMaxPlayerShield = shield;
 	mViewPlayerShield = shield;
 }
-int CUi::Shield()
+int CUi::GetShield()
 {
 	return mPlayerShield;
 }
-bool CUi::DebbufFrag()
+bool CUi::GetDebbufFrag()
 {
 	return mPlayerDebuffFrag;
 }

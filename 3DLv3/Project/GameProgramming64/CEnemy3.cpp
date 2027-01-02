@@ -205,7 +205,7 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 						if (0.0f < dz && dz < 8.0f)
 						{
 							//ダメージ処理
-							if (CGameScene::Ui()->Shield() <= 0)
+							if (CGameScene::Ui()->GetShield() <= 0)
 							{
 								//残っているシールドが０以下だったらHPを減らす
 								CGameScene::Ui()->HpDamage(EHpType::PLAYER_HP,1);
@@ -262,7 +262,7 @@ void CEnemy3::Collision(CCollider* m, CCollider* o)
 			if (o->Tag() == ETag::EPLAYER)
 			{
 				//ダメージ処理
-				if (CGameScene::Ui()->Shield() <= 0)
+				if (CGameScene::Ui()->GetShield() <= 0)
 				{
 					//残っているシールドが０以下だったらHPを減らす
 					CGameScene::Ui()->HpDamage(EHpType::PLAYER_HP,1);

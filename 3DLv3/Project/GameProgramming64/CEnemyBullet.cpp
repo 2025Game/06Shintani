@@ -40,7 +40,7 @@ void CEnemyBullet::Collision(CCollider* m, CCollider* o)
 				o->Parent()->Debuff();
 			}
 			// //ダメージ処理
-			if (CGameScene::Ui()->Shield() <= 0)
+			if (CGameScene::Ui()->GetShield() <= 0)
 			{
 				//残っているシールドが０以下だったらHPを減らす
 				CGameScene::Ui()->HpDamage(EHpType::PLAYER_HP,1);

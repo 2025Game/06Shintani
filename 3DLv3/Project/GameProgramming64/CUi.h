@@ -33,15 +33,15 @@ public:
 	//HPをセットする
 	void SetHp(EHpType type,int hp);
 	//現在のプレイヤーのHPを返す
-	int PlayerHp();
+	int GetPlayerHp();
 	//プレイヤーのシールドダメージ処理
 	void ShieldDamage(int damage);
 	//プレイヤーのシールドをセットする
 	void SetPlayerShield(int shield);
 	//現在のシールドを返す
-	int Shield();
+	int GetShield();
 	//現在のデバフフラグを返す
-	bool DebbufFrag();
+	bool GetDebbufFrag();
 	//プレイヤーのHPを回復する
 	void AddPlayerHp(int hp);
 	//プレイヤーのシールドを回復する

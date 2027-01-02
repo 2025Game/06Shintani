@@ -19,7 +19,7 @@ void CPlayerWalk::Start(CCharacter3* parent)
 void CPlayerWalk::Update()
 {
 	//プレイヤーがデバフを受けていたら
-	if (CGameScene::Ui()->DebbufFrag() == true)
+	if (CGameScene::Ui()->GetDebbufFrag() == true)
 	{
 		//移動速度を低下させる
 		mDebuffSpeed = 0.5f;
